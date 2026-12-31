@@ -68,6 +68,6 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
 
 ## 上线说明
 
-- 商业模式：全功能免费、无第三方广告 SDK、无内购；官网已开放爱发电（<https://afdian.com/a/jianghg01>）与微信赞赏二维码（`assets/wxread-wechat-reward-qr.png`），GitHub Sponsors 因地区限制暂不可用；软件内赞助入口待后续版本同步。
+- 商业模式：全功能免费、无第三方广告 SDK、无内购；官网与软件内均已开放爱发电（<https://afdian.com/a/jianghg01>）与微信赞赏二维码（`assets/wxread-wechat-reward-qr.png`），GitHub Sponsors 因地区限制暂不可用。
 - 开源许可证：MIT，仓库 `main` 分支根目录 `LICENSE`；官网已补充 MIT 许可证入口。
 - 界面展示区为 HTML/CSS 还原的界面示意（虚构示例数据），未使用真实聊天截图。
