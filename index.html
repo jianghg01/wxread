@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wxread — 本地离线微信聊天记录阅读器</title>
+<meta name="description" content="wxread 是一款 Windows 本地离线微信聊天记录阅读器：离线解密本机微信 4.x 数据，查看会话、全文搜索、统计与导出。提供桌面版、CLI/TUI 版与 AI Agent（MCP）版下载；不联网、不登录、不发送消息。">
+<meta name="keywords" content="wxread,微信聊天记录,本地离线阅读,聊天记录备份,Windows工具,聊天记录导出,CLI,TUI,MCP,AI Agent">
+<meta name="theme-color" content="#0f7a55">
+<meta property="og:type" content="website">
+<meta property="og:title" content="wxread — 本地离线微信聊天记录阅读器">
+<meta property="og:description" content="把微信聊天记录，留在自己电脑里。Windows x64 · 单文件 · 不联网、不登录、不发送消息。">
+<link rel="icon" type="image/png" href="assets/wxread-256.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "wxread",
+  "version": "1.0.1",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "Windows 本地离线微信聊天记录阅读器：离线解密本机微信 4.x 数据，查看会话、全文搜索、统计与导出。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+<style>
+:root{
+  --bg:#f3f5f1; --bg-2:#edf2ed; --surface:#ffffff;
+  --ink:#101c16; --ink-2:#2c3d34; --muted:#5f7067; --faint:#8d9d93;
+  --line:#dbe5dd; --line-soft:#e9efea;
+  --accent:#0f7a55; --accent-hover:#0c6647; --accent-soft:#e4f2ea; --accent-line:#c5e2d3;
+  --dark:#0b1812; --dark-2:#10251b;
+  --radius:18px;
+  --shadow-sm:0 10px 28px -18px rgba(13,42,29,.28), 0 2px 8px rgba(13,42,29,.04);
+  --shadow-md:0 24px 60px -24px rgba(13,42,29,.32);
+  --font:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code","JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --container:1160px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+h1,h2,h3,h4,p{margin-top:0}
+::selection{background:#c9ecda;color:#0c2a1c}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.container{width:min(var(--container),calc(100% - 48px));margin:0 auto}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ic-sm{width:14px;height:14px}
+.ic-md{width:20px;height:20px}
+.ic-lg{width:22px;height:22px}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:999;background:var(--dark);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(243,245,241,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
+.site-header.scrolled{background:rgba(255,255,255,.9);border-bottom-color:var(--line)}
+.header-inner{display:flex;align-items:center;gap:26px;height:68px;position:relative}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink);flex-shrink:0}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 10px rgba(15,122,85,.18)}
+.brand-pill{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:99px;padding:2px 8px;letter-spacing:.02em;line-height:1.5}
+.nav{display:flex;align-items:center;gap:2px;margin-left:6px}
+.nav a{padding:8px 13px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink-2);transition:background .15s,color .15s}
+.nav a:hover{background:#e6ede7;color:var(--ink)}
+.nav a.active{color:var(--accent);background:var(--accent-soft)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.menu-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center;background:#fff;color:var(--ink)}
+.menu-btn .ic-close{display:none}
+.site-header.open .menu-btn .ic-menu{display:none}
+.site-header.open .menu-btn .ic-close{display:block}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:12px;font-size:14.5px;font-weight:700;letter-spacing:-.005em;white-space:nowrap;transition:transform .15s,background .15s,box-shadow .15s,border-color .15s,color .15s}
+.btn:active{transform:translateY(1px)}
+.btn-sm{height:38px;padding:0 15px;font-size:13.5px;border-radius:10px}
+.btn-lg{height:54px;padding:0 26px;font-size:16px;border-radius:14px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -6px rgba(15,122,85,.42)}
+.btn-primary:hover{background:var(--accent-hover);box-shadow:0 10px 24px -8px rgba(15,122,85,.5)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#b9cbc0;background:#fbfdfb}
+.btn-white{background:#fff;color:#0c2b1e;box-shadow:0 10px 24px -8px rgba(0,0,0,.3)}
+.btn-white:hover{background:#eaf7f1}
+.btn-outline-light{border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.04)}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:72px 0 12px}
+.hero::before{content:"";position:absolute;inset:-240px -120px auto;height:780px;pointer-events:none;background:
+  radial-gradient(620px 430px at 78% 34%,rgba(15,122,85,.17),transparent 66%),
+  radial-gradient(540px 380px at 10% 4%,rgba(90,190,140,.14),transparent 70%)}
+.hero::after{content:"";position:absolute;right:-6%;top:0;width:54%;height:620px;pointer-events:none;opacity:.55;background-image:radial-gradient(rgba(15,122,85,.22) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(115deg,transparent 12%,#000 55%,transparent 92%);mask-image:linear-gradient(115deg,transparent 12%,#000 55%,transparent 92%)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:50px;align-items:center;padding-bottom:66px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:99px;padding:6px 13px;margin-bottom:22px}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(15,122,85,.13);flex-shrink:0}
+.hero h1{font-size:clamp(38px,4.5vw,57px);line-height:1.15;letter-spacing:-.035em;font-weight:800;color:#0e1a14;margin:0 0 20px}
+.hl{position:relative;display:inline-block;color:var(--accent);white-space:nowrap;z-index:0}
+.hl::after{content:"";position:absolute;left:-1%;right:-1%;bottom:.07em;height:.27em;background:linear-gradient(90deg,rgba(72,196,141,.4),rgba(15,122,85,.16));border-radius:6px;z-index:-1}
+.hero .lead{font-size:17px;line-height:1.85;color:var(--muted);margin:0 0 30px;max-width:560px}
+.hero .lead strong{color:var(--ink-2);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:0;font-size:13px;font-weight:600;color:var(--ink-2)}
+.hero-trust li{display:flex;align-items:center;gap:6px}
+.hero-trust .ic{color:var(--accent);width:15px;height:15px}
+.hero-visual{position:relative;min-width:0}
+.hero-visual::before{content:"";position:absolute;inset:10% -7% -8% 8%;background:radial-gradient(closest-side,rgba(15,122,85,.22),transparent);filter:blur(14px);z-index:0;pointer-events:none}
+
+/* ---------- App window mockup ---------- */
+.app-win{position:relative;z-index:1;background:#fff;border:1px solid rgba(255,255,255,.9);border-radius:18px;box-shadow:0 36px 84px -20px rgba(12,42,29,.34),0 8px 24px rgba(12,42,29,.08);overflow:hidden;min-width:0}
+.app-bar{height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:#f7f9f6;border-bottom:1px solid #e7ece8;font-size:12px}
+.app-bar-left{display:flex;align-items:center;gap:8px;font-weight:800;color:#173126;font-size:12.5px}
+.app-logo{width:20px;height:20px;border-radius:6px}
+.ro-pill{font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);padding:1px 6px;border-radius:99px;line-height:1.5}
+.app-bar-meta{font-size:10.5px;color:#88968d;font-weight:600;letter-spacing:.02em;margin-left:auto;white-space:nowrap}
+.app-winbtns{display:flex;gap:6px;flex-shrink:0}
+.app-winbtns i{width:7px;height:7px;border-radius:50%;background:#d5ded7}
+.app-body{display:flex;height:470px;background:#f5f5f2;font-size:12px;color:#20262b;overflow:hidden}
+.mk-side{width:208px;flex-shrink:0;background:#fbfbf9;border-right:1px solid #e8ece8;display:flex;flex-direction:column;padding:10px 8px 0;min-height:0}
+.mk-search{display:flex;align-items:center;gap:6px;height:28px;background:#eef1ec;border-radius:7px;padding:0 9px;color:#8d9890;font-size:10.5px;margin-bottom:8px;flex-shrink:0}
+.mk-search .ic{width:12px;height:12px}
+.mk-tabs{display:flex;gap:14px;padding:0 4px;font-weight:700;font-size:11px;color:#8b958e;border-bottom:1px solid #edf0ec;margin-bottom:7px;flex-shrink:0}
+.mk-tabs span{padding-bottom:6px;position:relative;display:flex;align-items:center;gap:4px}
+.mk-tabs b{font-size:9px;background:#ecefe9;color:#7a857d;border-radius:99px;padding:0 5px;font-weight:700}
+.mk-tabs .on{color:var(--accent)}
+.mk-tabs .on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--accent)}
+.mk-tabs .red{background:#fde8e6;color:#d5483d}
+.mk-kinds{display:flex;background:#eef1ec;border-radius:7px;padding:2px;margin-bottom:7px;flex-shrink:0}
+.mk-kinds span{flex:1;text-align:center;font-size:9.5px;padding:3px 0;border-radius:5px;color:#6d7a72;white-space:nowrap}
+.mk-kinds .on{background:#fff;color:var(--accent);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+.mk-list{flex:1;display:flex;flex-direction:column;gap:1px;overflow:hidden;min-height:0}
+.mk-item{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:8px;flex-shrink:0}
+.mk-item.on{background:#e7f2ec}
+.mk-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;flex-shrink:0;background:var(--c,#dfeee8);color:var(--t,#137a57);line-height:1}
+.mk-av.sm{width:24px;height:24px;font-size:9.5px}
+.mk-av.lg{width:36px;height:36px;font-size:12.5px;border-radius:10px}
+.mk-it{flex:1;min-width:0}
+.mk-it-top{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.mk-it-top b{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#26312b}
+.mk-item.on .mk-it-top b{color:var(--accent)}
+.mk-it-top time{font-size:9px;color:#a2aca5;flex-shrink:0}
+.mk-it-bot{display:flex;align-items:center;gap:5px;margin-top:1px}
+.mk-it-bot span{font-size:10px;color:#8d9891;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.mk-badge{background:#e05252;color:#fff;font-size:8.5px;font-weight:700;min-width:14px;height:14px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;flex:0 0 auto;line-height:1}
+.mk-side-foot{padding:8px 6px;border-top:1px solid #edf0ec;font-size:9.5px;color:#8e9a92;display:flex;align-items:center;gap:5px;margin-top:auto;flex-shrink:0}
+.mk-side-foot i{width:6px;height:6px;border-radius:50%;background:#22a56f;flex-shrink:0}
+.mk-main{flex:1;min-width:0;display:flex;flex-direction:column;background:#f5f5f2;min-height:0}
+.mk-head{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #e8ebe6;background:#fbfbf9;flex-shrink:0}
+.mk-head strong{font-size:12.5px;color:#1d2923}
+.mk-head small{font-size:9.5px;color:#8d9891;margin-left:3px}
+.mk-tools{display:flex;gap:4px}
+.mk-tools span{font-size:9.5px;color:#5d6a62;background:#eef1ec;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.mk-msgs{flex:1;padding:10px 12px 6px;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
+.mk-day{text-align:center;font-size:9px;color:#99a39c;margin:0 0 1px;flex-shrink:0}
+.mk-row{display:flex;gap:7px;align-items:flex-start;max-width:90%;flex-shrink:0}
+.mk-row.me{align-self:flex-end}
+.mk-row .mk-body{min-width:0}
+.mk-row.me .mk-body{display:flex;flex-direction:column;align-items:flex-end}
+.mk-sender{font-size:9.5px;color:#8b968e;margin:0 0 2px 2px}
+.mk-bubble{background:#fff;border:1px solid #e5e8e2;border-radius:3px 10px 10px 10px;padding:6px 9px;font-size:11px;line-height:1.55;color:#26322b;width:fit-content;max-width:100%}
+.mk-bubble.me{background:#e4f3eb;border-color:#c8e3d5;border-radius:10px 3px 10px 10px}
+.mk-bubble.media{padding:3px;line-height:0;border-radius:8px}
+.mk-photo{width:132px;height:78px;border-radius:6px;overflow:hidden;background:#bfdccc}
+.mk-photo svg{width:100%;height:100%;display:block}
+.mk-bubble.voice{display:flex;align-items:center;gap:6px}
+.mk-bubble.voice span{font-size:10px;color:#3d7e64;font-weight:600}
+.mk-waves{display:flex;align-items:center;gap:2px;height:14px}
+.mk-waves i{width:2px;border-radius:2px;background:var(--accent);opacity:.72}
+.mk-sys{align-self:center;font-size:9px;color:#9aa39c;background:#eceee9;border-radius:99px;padding:2px 8px;flex-shrink:0}
+.mk-note{height:26px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#98a39b;border-top:1px solid #eaede8;background:#fbfbf9;flex-shrink:0;letter-spacing:.02em}
+.float-card{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(220,230,223,.9);border-radius:14px;padding:10px 13px;box-shadow:0 18px 40px -12px rgba(10,36,24,.28);font-size:12px;backdrop-filter:blur(8px)}
+.float-card strong{display:block;font-size:12px;color:#17271f;line-height:1.3;white-space:nowrap}
+.float-card small{display:block;font-size:10.5px;color:#7a8a80;margin-top:1px;white-space:nowrap}
+.fc-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);flex-shrink:0}
+.fc-1{top:-16px;right:-10px}
+.fc-2{bottom:-18px;left:-18px}
+
+/* ---------- Trust strip ---------- */
+.strip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);overflow:hidden}
+.strip-item{display:flex;gap:12px;align-items:flex-start;padding:21px 22px;border-right:1px solid var(--line-soft)}
+.strip-item:last-child{border-right:0}
+.strip-ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.strip-item b{display:block;font-size:14px;margin-bottom:2px;letter-spacing:-.01em}
+.strip-item span{font-size:12.5px;color:var(--muted);line-height:1.55;display:block}
+
+/* ---------- Sections ---------- */
+.section{padding:94px 0;position:relative;scroll-margin-top:68px}
+#privacy.privacy-band{scroll-margin-top:68px}
+.section.soft{background:var(--bg-2);border-top:1px solid #e0e8e1;border-bottom:1px solid #e0e8e1}
+.section-head{max-width:700px;margin-bottom:42px}
+.kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.13em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
+.section-head h2{font-size:clamp(28px,3.2vw,40px);line-height:1.22;letter-spacing:-.028em;margin:0 0 14px;font-weight:800;color:#0f1b15}
+.section-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.82}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(14,50,34,.28);border-color:#c6d9cd}
+.feature-ic{width:40px;height:40px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.feature-card h3{font-size:15.5px;margin:0 0 7px;letter-spacing:-.012em}
+.feature-card p{margin:0;font-size:13px;line-height:1.76;color:var(--muted)}
+
+/* ---------- Showcase bento ---------- */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.bento-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px;overflow:hidden;position:relative}
+.bento-card h3{margin:0 0 4px;font-size:19px;letter-spacing:-.018em}
+.bento-card>p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.72;max-width:460px}
+.mini-ui{margin-top:auto;background:#f6f9f6;border:1px solid #e1e9e2;border-radius:14px;padding:13px;font-size:11px;color:#26332b}
+.mui-searchbar{display:flex;align-items:center;gap:7px;height:34px;background:#fff;border:1px solid #d9e4db;border-radius:9px;padding:0 11px;font-size:12px;font-weight:600;color:#233229;box-shadow:0 1px 2px rgba(15,40,25,.04)}
+.mui-searchbar .ic{width:14px;height:14px;color:#7e8f85}
+.mui-searchbar kbd{margin-left:auto;font-family:var(--mono);font-size:9px;color:#84958a;background:#eef2ed;border:1px solid #dfe8e1;border-radius:4px;padding:1px 5px}
+.mui-scope{margin:8px 2px 9px;font-size:10.5px;color:#687a6f;font-weight:600}
+.mui-hit{background:#fff;border:1px solid #e4ebe5;border-radius:10px;padding:9px 11px;margin-bottom:6px}
+.mui-hit:last-child{margin-bottom:0}
+.mui-hit-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:3px}
+.mui-hit-top b{font-size:11px;color:#1d2c24}
+.mui-hit-top time{font-size:9.5px;color:#95a398;flex-shrink:0}
+.mui-hit p{margin:0;font-size:11px;line-height:1.6;color:#4a5c51}
+.mui-hit mark{background:#ffefad;color:#2d2a13;border-radius:3px;padding:0 2px}
+.mui-stat-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mui-stat-row span{width:34px;font-size:10.5px;color:#57695e;flex-shrink:0}
+.mui-stat-row b{width:34px;text-align:right;font-size:10.5px;color:#26362d;flex-shrink:0}
+.mui-bar{flex:1;height:7px;border-radius:99px;background:#e7eee8;overflow:hidden}
+.mui-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#39a97d,#0f7a55)}
+.mui-hist{display:flex;align-items:flex-end;gap:4px;height:62px;padding:10px 2px 0;margin-top:12px;border-top:1px dashed #dce6de}
+.mui-hist i{flex:1;background:linear-gradient(180deg,#8ed0b2,#48a983);border-radius:3px 3px 0 0;min-height:4px;opacity:.9}
+.mui-hist-labels{display:flex;justify-content:space-between;font-size:9px;color:#93a297;margin-top:5px}
+.mui-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mui-chips span{font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:7px;background:#fff;border:1px solid #dfe8e1;color:#5b6d62}
+.mui-chips span.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+.mui-row{display:flex;gap:8px;align-items:flex-start;margin-top:9px}
+.mui-label{font-size:10.5px;color:#7c8d82;width:48px;flex-shrink:0;padding-top:4px}
+.mui-range{font-size:10.5px;color:#415348;padding-top:4px;font-family:var(--mono)}
+.mui-exportbtn{margin-top:11px;height:31px;border-radius:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:5px}
+.mui-acc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e2eae3;border-radius:11px;padding:10px 11px;margin-bottom:7px}
+.mui-acc:last-child{margin-bottom:0}
+.mui-acc.on{border-color:var(--accent-line);background:#f0f9f4}
+.mui-acc>div:nth-child(2){flex:1;min-width:0}
+.mui-acc b{display:block;font-size:11px;color:#1e2d25}
+.mui-acc small{display:block;font-size:9.5px;color:#84958a;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mui-pill{font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:99px;flex-shrink:0}
+.mui-cur{background:var(--accent);color:#fff}
+.mui-switch{background:#fff;border:1px solid var(--line);color:#4e6156}
+.showcase-note{margin:18px 2px 0;font-size:12px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.showcase-note .ic{width:13px;height:13px}
+
+/* ---------- Download ---------- */
+.download-shell{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(135deg,#0b1d15 0%,#103024 55%,#0f3c2b 100%);color:#fff;padding:46px 46px 44px;display:grid;grid-template-columns:1.02fr .98fr;gap:42px;box-shadow:0 30px 70px -30px rgba(6,30,20,.55)}
+.download-shell::before{content:"";position:absolute;right:-160px;top:-220px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(38,178,124,.3),transparent 65%);pointer-events:none}
+.download-shell::after{content:"";position:absolute;left:-120px;bottom:-240px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(73,155,116,.16),transparent 68%);pointer-events:none}
+.dl-main,.dl-side{position:relative;z-index:1;min-width:0}
+.dl-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.13em;color:#8fe0bc;margin-bottom:12px}
+.dl-main h2{font-size:clamp(28px,3.2vw,38px);line-height:1.18;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.dl-main>p{color:#a9c4b5;font-size:14px;line-height:1.8;margin:0 0 22px;max-width:460px}
+.dl-badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.dl-badges span{font-size:11.5px;font-weight:600;color:#c6dfd2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);border-radius:99px;padding:4px 10px}
+.dl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.dl-note{font-size:12px;line-height:1.7;color:#88a698;display:flex;gap:7px;align-items:flex-start;margin:0}
+.dl-note .ic{width:15px;height:15px;color:#e6b85c;margin-top:2px}
+.sha-card{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:20px 20px 18px;backdrop-filter:blur(8px)}
+.sha-card h3{font-size:13px;font-weight:700;color:#d9ede2;letter-spacing:.02em;margin:0 0 12px;display:flex;align-items:center;gap:7px}
+.sha-rows{display:flex;flex-direction:column;gap:0}
+.sha-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px}
+.sha-row:last-of-type{border-bottom:0}
+.sha-row span{color:#8eab9c;flex-shrink:0}
+.sha-row b{color:#e7f4ec;font-weight:600;text-align:right;word-break:break-word}
+.sha-block{margin-top:10px}
+.sha-label{font-size:10.5px;color:#8eab9c;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.sha-code{display:flex;align-items:center;gap:8px;background:rgba(5,20,13,.55);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:8px 9px 8px 11px}
+.sha-code code{font-family:var(--mono);font-size:10px;line-height:1.5;color:#b7dfca;word-break:break-all;flex:1;min-width:0}
+.copy-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:#cfe7d9;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:7px;padding:4px 7px;transition:background .15s,color .15s}
+.copy-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.copy-btn.copied{background:rgba(66,206,146,.22);border-color:rgba(66,206,146,.4);color:#9ff0c4}
+.copy-btn .ic{width:11px;height:11px}
+.side-links{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.side-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:#cfe7d9;padding:8px 11px;border-radius:9px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);transition:background .15s}
+.side-links a:hover{background:rgba(255,255,255,.11)}
+.side-links a span{color:#8eab9c;font-family:var(--mono);font-size:10.5px;font-weight:500}
+.editions{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.edition-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 24px 22px;display:flex;flex-direction:column;min-width:0;box-shadow:var(--shadow-sm)}
+.edition-card.recommend{border-color:var(--accent-line);box-shadow:0 18px 44px -28px rgba(15,122,85,.35)}
+.edition-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.edition-head h3{margin:0;font-size:18px;letter-spacing:-.015em}
+.edition-badge{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:99px;padding:2px 9px}
+.edition-card>p{color:var(--muted);font-size:13.5px;line-height:1.75;margin:0 0 12px}
+.edition-list{list-style:none;padding:0;margin:0 0 14px;display:flex;flex-direction:column;gap:4px}
+.edition-list li{font-size:12.5px;color:var(--ink-2);display:flex;gap:7px;align-items:flex-start}
+.edition-list li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:7px;flex-shrink:0}
+.edition-meta{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.edition-meta span{font-size:11.5px;font-weight:600;color:var(--muted);background:#f0f5f1;border:1px solid var(--line-soft);border-radius:99px;padding:2px 9px}
+.edition-sha{background:#f5f8f5;border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.edition-sha code{font-family:var(--mono);font-size:10.5px;line-height:1.5;color:#315244;word-break:break-all;flex:1;min-width:0}
+.edition-sha .copy-btn{color:var(--accent);background:#fff;border-color:var(--accent-line)}
+.edition-sha .copy-btn:hover{background:var(--accent-soft);color:var(--accent)}
+.edition-sha .copy-btn.copied{background:var(--accent-soft);color:var(--accent)}
+.edition-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.edition-actions .btn{flex:1 1 auto;height:42px;font-size:13.5px;padding:0 14px}
+.edition-note{font-size:12px;color:var(--faint);margin-top:10px;line-height:1.6}
+.agent-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:start}
+.agent-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px;min-width:0}
+.agent-card h3{font-size:17px;margin:0 0 8px;letter-spacing:-.01em}
+.agent-card>p{font-size:13.5px;color:var(--muted);margin:0 0 14px;line-height:1.78}
+.agent-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.agent-link{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:11px;background:#f7faf8;border:1px solid var(--line-soft);font-size:13px;font-weight:700;color:var(--ink-2);transition:border-color .15s,color .15s}
+.agent-link:hover{border-color:var(--accent-line);color:var(--accent)}
+.agent-link small{font-family:var(--mono);font-weight:500;font-size:10.5px;color:var(--faint);word-break:break-all}
+.agent-prompt{background:#0f1c16;color:#d8f0e2;border-radius:12px;padding:14px 68px 14px 16px;font-family:var(--mono);font-size:12px;line-height:1.75;position:relative;margin:0 0 14px;white-space:pre-wrap;word-break:break-word;border:1px solid rgba(255,255,255,.06)}
+.agent-prompt .code-copy{top:9px;right:9px}
+.agent-steps{counter-reset:ag;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.agent-steps li{display:flex;gap:12px;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.agent-steps li::before{counter-increment:ag;content:counter(ag);width:23px;height:23px;border-radius:50%;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.agent-steps code{font-family:var(--mono);font-size:12px;background:#e8efe9;border:1px solid #d8e4db;border-radius:5px;padding:1px 5px;color:#1a4b36;word-break:break-word}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 24px 24px;display:flex;flex-direction:column;min-width:0}
+.step-num{font-size:11.5px;font-weight:800;letter-spacing:.09em;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:99px;padding:4px 10px;width:fit-content;margin-bottom:15px}
+.step-card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.015em}
+.step-card p{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.78}
+.code-block{position:relative;background:#0f1c16;color:#d8f0e2;border-radius:11px;padding:12px 52px 12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.7;overflow-x:auto;white-space:pre;margin-top:auto;border:1px solid rgba(255,255,255,.06)}
+.code-copy{position:absolute;top:7px;right:7px;height:25px;padding:0 8px;border-radius:6px;background:rgba(255,255,255,.09);color:#b9d4c5;font-size:10px;font-family:var(--font);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.code-copy:hover{background:rgba(255,255,255,.17);color:#fff}
+.code-copy.copied{color:#9ff0c4}
+.code-copy .ic{width:11px;height:11px}
+.step-file{margin-top:auto;display:flex;align-items:center;gap:8px;background:#f0f5f1;border:1px dashed #cfdfd4;border-radius:11px;padding:10px 13px;font-size:12.5px;color:#335345;font-weight:600}
+.step-file .ic{color:var(--accent)}
+.steps-note{margin-top:16px;padding:14px 18px;border-radius:13px;background:var(--accent-soft);border:1px solid var(--accent-line);color:#225743;font-size:13px;line-height:1.75}
+.steps-note code{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.6);border-radius:4px;padding:1px 5px}
+
+/* ---------- Compatibility ---------- */
+.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compat-card{border-radius:20px;padding:28px;border:1px solid var(--line);background:#fff;min-width:0}
+.compat-card h3{display:flex;align-items:center;gap:9px;margin:0 0 16px;font-size:18px;letter-spacing:-.015em}
+.compat-card h3 .ic{width:21px;height:21px;color:var(--accent)}
+.compat-card.bounds h3 .ic{color:#b27b1d}
+.compat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.compat-list li{display:flex;gap:9px;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.compat-list .ic{width:16px;height:16px;margin-top:3px}
+.compat-list .ok-ic{color:var(--accent)}
+.compat-list .warn-ic{color:#b27b1d}
+.compat-foot{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);line-height:1.7}
+
+/* ---------- Privacy band ---------- */
+.privacy-band{background:var(--dark);color:#fff;padding:86px 0;position:relative;overflow:hidden}
+.privacy-band::before{content:"";position:absolute;right:-160px;top:-240px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(24,150,104,.28),transparent 65%);pointer-events:none}
+.privacy-band::after{content:"";position:absolute;left:30%;bottom:-300px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(68,160,120,.1),transparent 68%);pointer-events:none}
+.privacy-grid{position:relative;z-index:1;display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+.privacy-band h2{font-size:clamp(30px,3.4vw,44px);line-height:1.2;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.privacy-band .lead{color:#a9c2b4;font-size:15px;line-height:1.85;margin:0 0 24px;max-width:430px}
+.privacy-band .link-light{display:inline-flex;align-items:center;gap:7px;color:#9ff0c4;font-size:14px;font-weight:700;padding-bottom:3px;border-bottom:1px solid rgba(159,240,196,.35);transition:gap .15s,color .15s}
+.privacy-band .link-light:hover{gap:11px;color:#fff}
+.privacy-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.privacy-item{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);border-radius:16px;padding:18px}
+.privacy-item b{display:block;font-size:14px;margin-bottom:5px;color:#f1faf5}
+.privacy-item p{margin:0;font-size:12.5px;line-height:1.72;color:#9fbcab}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.faq-item[open]{border-color:#c8dbd0;box-shadow:var(--shadow-sm)}
+.faq-item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink);letter-spacing:-.01em}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .plus{flex-shrink:0;width:24px;height:24px;border-radius:8px;background:#eef2ed;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.faq-item summary .plus .ic{width:13px;height:13px}
+.faq-item[open] summary .plus{transform:rotate(45deg);background:var(--accent-soft)}
+.faq-body{padding:0 22px 20px;font-size:13.8px;line-height:1.85;color:var(--muted)}
+.faq-body p{margin:0}
+.faq-body code{font-family:var(--mono);font-size:12px;background:#eef2ed;border:1px solid #e2e9e3;border-radius:5px;padding:1px 5px;color:#1e4b38}
+
+/* ---------- Footer ---------- */
+.site-footer{background:#08130e;color:#9db3a6;padding:56px 0 28px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.09)}
+.footer-brand .brand{color:#fff}
+.footer-brand .brand-pill{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#9fe0c2}
+.footer-brand p{font-size:13px;line-height:1.8;color:#8da698;max-width:310px;margin:14px 0 0}
+.footer-col h4{font-size:11.5px;letter-spacing:.1em;color:#d8e8de;margin:0 0 14px;font-weight:800;text-transform:uppercase}
+.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.footer-col a,.footer-col button{font-size:13px;color:#91aa9b;text-align:left;padding:0;transition:color .15s}
+.footer-col a:hover,.footer-col button:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:12px;color:#70897c;line-height:1.7}
+.footer-bottom span{max-width:640px}
+
+/* ---------- Views ---------- */
+.view{display:none}
+.view.active{display:block}
+.page-hero{padding:58px 0 36px;background:linear-gradient(180deg,#e8f0ea 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.crumbs{font-size:12.5px;color:var(--muted);margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.crumbs a{color:var(--accent);font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.page-hero h1{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.03em;margin:0 0 12px;line-height:1.2;font-weight:800}
+.page-hero p{max-width:720px;color:var(--muted);font-size:15px;line-height:1.85;margin:0}
+.doc-wrap{display:grid;grid-template-columns:210px 1fr;gap:48px;padding:48px 0 96px;align-items:start}
+.doc-toc{position:sticky;top:94px;display:flex;flex-direction:column;gap:3px}
+.doc-toc b{font-size:11px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase;margin-bottom:6px;padding-left:12px}
+.doc-toc button{text-align:left;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);transition:background .15s,color .15s}
+.doc-toc button:hover{background:#e6ede7;color:var(--ink)}
+.doc-toc button.active{background:var(--accent-soft);color:var(--accent)}
+.doc-content{min-width:0}
+.doc-section{scroll-margin-top:94px;margin-bottom:54px}
+.doc-section:last-child{margin-bottom:0}
+.doc-section h2{font-size:23px;letter-spacing:-.02em;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-weight:800}
+.doc-section h3{font-size:16px;margin:24px 0 10px;letter-spacing:-.01em}
+.doc-section p,.doc-section li{font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.doc-section ul,.doc-section ol{padding-left:22px;margin:8px 0 14px}
+.doc-section li{margin-bottom:6px}
+.doc-section code{font-family:var(--mono);font-size:12.5px;background:#e8efe9;border:1px solid #d8e4db;border-radius:5px;padding:1px 6px;color:#1a4b36;word-break:break-word}
+.doc-section pre{background:#0f1c16;color:#d8f0e2;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:15px 17px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.75;margin:12px 0 16px}
+.doc-section pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:12px 0 18px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:13.5px}
+th{text-align:left;background:#f2f6f2;color:#41554a;font-weight:700;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.65;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;border:1px solid #dfe9e2;border-radius:4px;padding:1px 5px;word-break:break-word}
+.callout{display:flex;gap:11px;padding:15px 17px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);color:#1f5640;font-size:13.5px;line-height:1.75;margin:14px 0}
+.callout.warn{background:#fdf6e7;border-color:#f0deaf;color:#6b5118}
+.callout .ic{width:18px;height:18px;margin-top:3px}
+.callout p{margin:0;font-size:13.5px;line-height:1.75;color:inherit}
+.log-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 30px 26px;margin-bottom:18px}
+.log-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:16px}
+.log-ver{font-size:24px;font-weight:800;letter-spacing:-.025em}
+.log-tag{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:99px;padding:3px 10px}
+.log-date{font-size:12.5px;color:var(--muted);margin-left:auto}
+.log-card ul{margin:0;padding-left:20px}
+.log-card li{font-size:14px;line-height:1.9;color:var(--ink-2);margin-bottom:5px}
+.log-sub{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin:24px 0 12px}
+.roadmap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.roadmap-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.roadmap-item b{display:block;font-size:14.5px;color:var(--accent);margin-bottom:6px;font-family:var(--mono)}
+.roadmap-item strong{display:block;font-size:13.5px;margin-bottom:5px}
+.roadmap-item p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.prose{max-width:820px;padding:46px 0 96px}
+.prose .updated{font-size:12.5px;color:var(--muted);margin-bottom:28px;display:inline-flex;align-items:center;gap:6px;background:#e8efe9;border:1px solid var(--line);border-radius:99px;padding:4px 12px}
+.prose h2{font-size:21px;letter-spacing:-.018em;margin:38px 0 12px;font-weight:800}
+.prose h2:first-of-type{margin-top:0}
+.prose p,.prose li{font-size:14.5px;line-height:1.95;color:var(--ink-2)}
+.prose ul,.prose ol{padding-left:22px;margin:10px 0 14px}
+.prose li{margin-bottom:6px}
+.prose code{font-family:var(--mono);font-size:12.5px;background:#e8efe9;border:1px solid #d8e4db;border-radius:5px;padding:1px 6px;color:#1a4b36}
+.prose .divider{border:0;border-top:1px solid var(--line);margin:34px 0}
+
+/* ---------- Subtle entrance (content stays visible without JS) ---------- */
+.reveal{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.001ms !important;animation-duration:.001ms !important}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .feature-grid{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip-item:nth-child(2){border-right:0}
+  .strip-item:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
+  .roadmap-grid{grid-template-columns:repeat(2,1fr)}
+  .app-body{height:470px}
+  .fc-1{right:-4px}
+  .fc-2{left:-8px}
+}
+@media (max-width:960px){
+  .nav{position:absolute;top:62px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 50px -18px rgba(10,35,22,.3);z-index:120}
+  .site-header.open .nav{display:flex}
+  .nav a{padding:11px 14px;font-size:14.5px}
+  .menu-btn{display:inline-flex}
+  .hero{padding-top:52px}
+  .hero-grid{grid-template-columns:1fr;gap:44px;padding-bottom:56px}
+  .hero .lead{max-width:620px}
+  .hero-visual{max-width:660px;width:100%;margin:0 auto}
+  .bento{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .compat-grid{grid-template-columns:1fr}
+  .privacy-grid{grid-template-columns:1fr;gap:32px}
+  .privacy-band .lead{max-width:600px}
+  .download-shell{grid-template-columns:1fr;gap:28px;padding:36px 32px}
+  .agent-grid{grid-template-columns:1fr}
+  .doc-wrap{grid-template-columns:1fr;gap:22px;padding-top:32px}
+  .doc-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .doc-toc b{display:none}
+  .doc-toc button{background:#fff;border:1px solid var(--line);padding:7px 12px;font-size:12.5px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .section{padding:76px 0}
+}
+@media (max-width:680px){
+  .container{width:calc(100% - 32px)}
+  .header-inner{height:62px;gap:12px}
+  .brand{font-size:18px;gap:8px}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .brand-pill{font-size:10px;padding:1px 7px}
+  .header-actions .btn span.hide-sm{display:none}
+  .nav{top:56px}
+  .hero{padding-top:38px}
+  .hero h1{font-size:clamp(33px,9.2vw,44px);letter-spacing:-.03em}
+  .hero .lead{font-size:15.5px;line-height:1.8}
+  .eyebrow{font-size:11.5px;padding:5px 11px;margin-bottom:18px}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{height:48px;padding:0 18px;font-size:14.5px;flex:1 1 auto}
+  .hero-trust{gap:7px 14px;font-size:12px}
+  .float-card{display:none}
+  .app-body{height:436px}
+  .mk-side{display:none}
+  .mk-msgs{gap:8px}
+  .strip{grid-template-columns:1fr}
+  .strip-item{border-right:0 !important;border-bottom:1px solid var(--line-soft)}
+  .strip-item:last-child{border-bottom:0}
+  .section{padding:62px 0}
+  .section-head{margin-bottom:30px}
+  .section-head p{font-size:14.5px}
+  .feature-grid{grid-template-columns:1fr;gap:12px}
+  .feature-card{padding:20px 18px}
+  .bento-card{padding:21px 18px 18px}
+  .bento-card h3{font-size:17.5px}
+  .mini-ui{padding:11px;overflow-x:auto}
+  .download-shell{padding:28px 20px 24px;border-radius:22px}
+  .dl-actions .btn{flex:1 1 auto}
+  .sha-card{padding:16px 14px}
+  .editions{grid-template-columns:1fr}
+  .edition-card{padding:20px 17px}
+  .agent-card{padding:20px 17px}
+  .agent-links{grid-template-columns:1fr}
+  .step-card{padding:22px 18px}
+  .compat-card{padding:22px 18px}
+  .privacy-band{padding:64px 0}
+  .privacy-list{grid-template-columns:1fr}
+  .faq-item summary{padding:16px 16px;font-size:14.2px}
+  .faq-body{padding:0 16px 17px;font-size:13.4px}
+  .footer-grid{grid-template-columns:1fr;gap:26px;padding-bottom:30px}
+  .page-hero{padding:40px 0 28px}
+  .roadmap-grid{grid-template-columns:1fr}
+  .log-card{padding:22px 18px}
+  .doc-section h2{font-size:20px}
+  .prose{padding:32px 0 72px}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<!-- ===================== Header ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#/home" aria-label="wxread 首页">
+      <img src="assets/wxread-256.png" alt="wxread 图标" width="34" height="34">
+      <span>wxread</span>
+      <span class="brand-pill">1.0.1</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#/home?to=features" data-scroll="features">功能</a>
+      <a href="#/home?to=showcase" data-scroll="showcase">界面</a>
+      <a href="#/home?to=download" data-scroll="download">下载</a>
+      <a href="#/home?to=agent" data-scroll="agent">AI Agent</a>
+      <a href="#/docs" data-nav="docs">文档</a>
+      <a href="#/changelog" data-nav="changelog">更新日志</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="#/home?to=download">
+        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+        下载<span class="hide-sm">&nbsp;v1.0.1</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav">
+        <svg class="ic ic-md ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ic ic-md ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===================== View: Home ===================== -->
+<div class="view active" data-view="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span>v1.0.1 · Windows x64 · 桌面 / CLI / AI Agent</div>
+        <h1>把微信聊天记录，<br>留在<span class="hl">自己电脑</span>里。</h1>
+        <p class="lead">wxread 是面向 Windows 与微信 4.x 的本地聊天记录阅读器：离线解密本机数据库，查看会话、全文搜索、统计与导出。<strong>不联网、不登录、不发送消息。</strong></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="downloads/wxread-desktop-1.0.1-windows-x64.zip" download>
+            <svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+            下载 wxread 1.0.1
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#/home?to=download">
+            全部版本与 AI Agent
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <ul class="hero-trust">
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>不发起外部网络请求</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>原库只读，不修改微信数据</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>桌面 / CLI / TUI / Agent 单文件内置</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="float-card fc-1" aria-hidden="true">
+          <span class="fc-icon"><svg class="ic ic-md" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <div><strong>密钥校验通过</strong><small>本机 20 / 20 个库</small></div>
+        </div>
+        <div class="float-card fc-2" aria-hidden="true">
+          <span class="fc-icon"><svg class="ic ic-md" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/></svg></span>
+          <div><strong>纯本地 · 只读</strong><small>仅监听 127.0.0.1</small></div>
+        </div>
+
+        <div class="app-win" role="img" aria-label="wxread 界面示意：左侧为会话列表，右侧为按天分组的聊天消息流，使用虚构示例数据">
+          <div class="app-bar">
+            <div class="app-bar-left">
+              <img class="app-logo" src="assets/wxread-256.png" alt="" width="20" height="20">
+              <span>wxread</span>
+              <span class="ro-pill">只读</span>
+            </div>
+            <div class="app-bar-meta">界面示意 · 虚构示例数据</div>
+            <div class="app-winbtns" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+          <div class="app-body">
+            <aside class="mk-side" aria-hidden="true">
+              <div class="mk-search">
+                <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <span>搜索全部聊天</span>
+              </div>
+              <div class="mk-tabs">
+                <span class="on">会话 <b>6</b></span>
+                <span>未读 <b class="red">2</b></span>
+              </div>
+              <div class="mk-kinds">
+                <span class="on">全部</span><span>群聊</span><span>私聊</span><span>文件</span>
+              </div>
+              <div class="mk-list">
+                <div class="mk-item on">
+                  <div class="mk-av" style="--c:#dff0e6;--t:#147a56">周</div>
+                  <div class="mk-it">
+                    <div class="mk-it-top"><b>周末徒步群</b><time>12:30</time></div>
+                    <div class="mk-it-bot"><span>林夏：[图片]</span><span class="mk-badge">2</span></div>
+                  </div>
+                </div>
+                <div class="mk-item">
+                  <div class="mk-av" style="--c:#e4ebf8;--t:#3d62a8">设</div>
+                  <div class="mk-it">
+                    <div class="mk-it-top"><b>设计评审组</b><time>11:52</time></div>
+                    <div class="mk-it-bot"><span>先按第二版改吧</span></div>
+                  </div>
+                </div>
+                <div class="mk-item">
+                  <div class="mk-av" style="--c:#fbeedd;--t:#a86a1d">妈</div>
+                  <div class="mk-it">
+                    <div class="mk-it-top"><b>妈妈</b><time>10:08</time></div>
+                    <div class="mk-it-bot"><span>周末回来吃饭吗？</span></div>
+                  </div>
+                </div>
+                <div class="mk-item">
+                  <div class="mk-av" style="--c:#efe8f8;--t:#6f4aa8">老</div>
+                  <div class="mk-it">
+                    <div class="mk-it-top"><b>老同学</b><time>昨天</time></div>
+                    <div class="mk-it-bot"><span>有空聚聚？</span></div>
+                  </div>
+                </div>
+                <div class="mk-item">
+                  <div class="mk-av" style="--c:#e2f2f1;--t:#1b7f7a">物</div>
+                  <div class="mk-it">
+                    <div class="mk-it-top"><b>物业通知</b><time>昨天</time></div>
+                    <div class="mk-it-bot"><span>电梯维护通知</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mk-side-foot"><i></i>2 个账号 · 已就绪</div>
+            </aside>
+
+            <div class="mk-main" aria-hidden="true">
+              <div class="mk-head">
+                <div><strong>周末徒步群</strong><small>12 人</small></div>
+                <div class="mk-tools"><span>查找</span><span>统计</span><span>导出</span></div>
+              </div>
+              <div class="mk-msgs">
+                <div class="mk-day">12月27日 周六 12:24</div>
+                <div class="mk-row">
+                  <div class="mk-av sm" style="--c:#dff0e6;--t:#147a56">林</div>
+                  <div class="mk-body">
+                    <div class="mk-sender">林夏</div>
+                    <div class="mk-bubble">周六早上七点集合，老地方见。</div>
+                  </div>
+                </div>
+                <div class="mk-row me">
+                  <div class="mk-body"><div class="mk-bubble me">收到，我带登山杖。</div></div>
+                  <div class="mk-av sm" style="--c:#0f7a55;--t:#ffffff">我</div>
+                </div>
+                <div class="mk-row">
+                  <div class="mk-av sm" style="--c:#dff0e6;--t:#147a56">林</div>
+                  <div class="mk-body">
+                    <div class="mk-sender">林夏</div>
+                    <div class="mk-bubble media">
+                      <div class="mk-photo">
+                        <svg viewBox="0 0 132 78" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                          <defs><linearGradient id="mkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8f5"/><stop offset="1" stop-color="#eef7ee"/></linearGradient></defs>
+                          <rect width="132" height="78" fill="url(#mkSky)"/>
+                          <circle cx="100" cy="22" r="10" fill="#ffe9a8"/>
+                          <path d="M0 62 L32 34 L54 54 L78 30 L132 66 V78 H0Z" fill="#7bb693"/>
+                          <path d="M0 70 L28 52 L52 68 L86 48 L132 74 V78 H0Z" fill="#3f8f6b"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-row me">
+                  <div class="mk-body">
+                    <div class="mk-bubble me voice">
+                      <span class="mk-waves"><i style="height:4px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:11px"></i><i style="height:5px"></i></span>
+                      <span>6″</span>
+                    </div>
+                  </div>
+                  <div class="mk-av sm" style="--c:#0f7a55;--t:#ffffff">我</div>
+                </div>
+                <div class="mk-sys">你撤回了一条消息</div>
+                <div class="mk-row">
+                  <div class="mk-av sm" style="--c:#e4ebf8;--t:#3d62a8">周</div>
+                  <div class="mk-body">
+                    <div class="mk-sender">周舟</div>
+                    <div class="mk-bubble">好的，周六见。</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mk-note">只读模式 · 不会发送任何消息</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="strip reveal">
+        <div class="strip-item">
+          <div class="strip-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+          <div><b>纯本地处理</b><span>解密、搜索、导出全部在本机完成，数据不上传。</span></div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 8.5a10.8 10.8 0 0113.2 2.1"/><path d="M5 12.55a11.7 11.7 0 013.3-2.2"/><path d="M2 8.82a15.8 15.8 0 014.17-2.61"/><path d="M10.7 5.06A15.9 15.9 0 0122 8.82"/><path d="M16.72 11.06a10.8 10.8 0 011.5 1.16"/><path d="M12 20h.01"/></svg></div>
+          <div><b>离线只读</b><span>不登录、不发消息、不实现微信协议，原库不改动。</span></div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <div><b>单文件免安装</b><span>一个 exe 即可运行，不捆绑运行时与浏览器内核。</span></div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <div><b>多账号切换</b><span>自动扫描本机微信账号，一键切换，密钥按账号隔离。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Features</span>
+        <h2>该有的都有，不该碰的不碰。</h2>
+        <p>围绕“读、找、看、导出”四件事设计，界面干净、路径短；同时守住本地工具的边界——不碰网络，不改原数据。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+          <h3>会话与消息流</h3>
+          <p>会话、未读、群聊/私聊/公众号筛选；消息按天分隔，连续消息紧凑合并，撤回与系统提示完整保留。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+          <h3>搜索与即时定位</h3>
+          <p>全局全文搜索（含 zstd 压缩内容）与“搜本聊”，命中高亮并直接跳到原消息；会话内 Ctrl+F 查找。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></div>
+          <h3>图片 · 语音 · 视频</h3>
+          <p>图片解密后在气泡内预览，点击放大灯箱；语音内嵌播放；视频定位本地 MP4 直接播放；wxgf 图片自动转码。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg></div>
+          <h3>聊天统计</h3>
+          <p>一键查看消息总数、消息类型分布、活跃发送者 TOP 10 与 24 小时活跃分布，快速了解一段关系的节奏。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></div>
+          <h3>多格式导出</h3>
+          <p>支持 TXT、Markdown、JSON 与带气泡样式的 HTML；可按消息类型、日期范围筛选，支持多会话批量导出与附件路径。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8M10 12h4"/></svg></div>
+          <h3>独立离线快照</h3>
+          <p>把明文数据库与可选附件归档为独立快照，换机或无微信环境也能用 wxread 打开阅读，不依赖原密钥。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+          <h3>多账号一键切换</h3>
+          <p>自动扫描本机 <code>xwechat_files</code> 下的全部微信账号，显示活跃时间与就绪状态；密钥与缓存按账号隔离。</p>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-ic"><svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></div>
+          <h3>CLI 与 TUI</h3>
+          <p>终端交互界面与稳定的命令行子命令：会话、历史、搜索、统计、导出、收藏与增量新消息，适合脚本自动化。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase -->
+  <section class="section soft" id="showcase">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Interface</span>
+        <h2>界面克制，信息一目了然。</h2>
+        <p>沿用微信阅读习惯：左侧会话、右侧消息流，绿色只标记重点。下面是核心界面的示意，看看它如何工作。</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card reveal">
+          <div>
+            <h3>全文搜索，直接定位到原消息</h3>
+            <p>跨会话搜索所有文字内容，包括压缩存储的消息；点击结果自动打开对应会话并高亮上下文。</p>
+          </div>
+          <div class="mini-ui" aria-hidden="true">
+            <div class="mui-searchbar">
+              <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <span>合同 盖章</span>
+              <kbd>Enter</kbd>
+            </div>
+            <div class="mui-scope">全局搜索 · 找到 3 条结果</div>
+            <div class="mui-hit">
+              <div class="mui-hit-top"><b>项目协作组</b><time>12-27 10:42</time></div>
+              <p>补充协议已经<mark>盖章</mark>，扫描件发你了。</p>
+            </div>
+            <div class="mui-hit">
+              <div class="mui-hit-top"><b>老同学</b><time>12-26 17:15</time></div>
+              <p>那份合同我先看下，明天去<mark>盖章</mark>。</p>
+            </div>
+            <div class="mui-hit">
+              <div class="mui-hit-top"><b>设计评审组</b><time>12-25 09:30</time></div>
+              <p><mark>合同</mark>附件已更新，记得<mark>盖章</mark>后回传。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div>
+            <h3>聊天统计，一眼看清</h3>
+            <p>消息类型占比、活跃发送者 TOP 10 和 24 小时分布，自动汇总当前会话。</p>
+          </div>
+          <div class="mini-ui" aria-hidden="true">
+            <div class="mui-stat-row"><span>文本</span><div class="mui-bar"><i style="width:72%"></i></div><b>72%</b></div>
+            <div class="mui-stat-row"><span>图片</span><div class="mui-bar"><i style="width:18%"></i></div><b>18%</b></div>
+            <div class="mui-stat-row"><span>语音</span><div class="mui-bar"><i style="width:4%"></i></div><b>4%</b></div>
+            <div class="mui-stat-row"><span>视频</span><div class="mui-bar"><i style="width:3%"></i></div><b>3%</b></div>
+            <div class="mui-stat-row"><span>其他</span><div class="mui-bar"><i style="width:3%"></i></div><b>3%</b></div>
+            <div class="mui-hist">
+              <i style="height:14%"></i><i style="height:8%"></i><i style="height:6%"></i><i style="height:9%"></i>
+              <i style="height:22%"></i><i style="height:38%"></i><i style="height:56%"></i><i style="height:74%"></i>
+              <i style="height:88%"></i><i style="height:100%"></i><i style="height:92%"></i><i style="height:84%"></i>
+              <i style="height:78%"></i><i style="height:81%"></i><i style="height:66%"></i><i style="height:58%"></i>
+              <i style="height:70%"></i><i style="height:86%"></i><i style="height:95%"></i><i style="height:90%"></i>
+              <i style="height:72%"></i><i style="height:44%"></i><i style="height:26%"></i><i style="height:16%"></i>
+            </div>
+            <div class="mui-hist-labels"><span>0 时</span><span>6 时</span><span>12 时</span><span>18 时</span><span>24 时</span></div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div>
+            <h3>导出，格式与范围都够用</h3>
+            <p>单会话或多会话批量导出，13 组消息类型精细筛选，可选附带图片、视频、语音与文件的本地路径。</p>
+          </div>
+          <div class="mini-ui" aria-hidden="true">
+            <div class="mui-chips"><span class="on">TXT</span><span class="on">Markdown</span><span class="on">JSON</span><span class="on">HTML</span></div>
+            <div class="mui-row">
+              <span class="mui-label">消息类型</span>
+              <div class="mui-chips"><span class="on">文本</span><span class="on">图片</span><span class="on">文件</span><span class="on">语音</span><span>+9</span></div>
+            </div>
+            <div class="mui-row">
+              <span class="mui-label">范围</span>
+              <span class="mui-range">2026-12-01 → 2026-12-31 · 全部消息</span>
+            </div>
+            <div class="mui-exportbtn">
+              <svg class="ic" style="width:12px;height:12px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              导出当前会话
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card reveal">
+          <div>
+            <h3>多个账号，一键切换</h3>
+            <p>自动发现本机登录过的微信账号，显示最近活跃时间与密钥状态；切换后自动刷新会话并记住选择。</p>
+          </div>
+          <div class="mini-ui" aria-hidden="true">
+            <div class="mui-acc on">
+              <div class="mk-av lg" style="--c:#0f7a55;--t:#ffffff">我</div>
+              <div><b>当前账号</b><small>db_storage · 密钥已就绪 · 刚刚活跃</small></div>
+              <span class="mui-pill mui-cur">当前</span>
+            </div>
+            <div class="mui-acc">
+              <div class="mk-av lg" style="--c:#e3ebf6;--t:#3b64a4">备</div>
+              <div><b>备用账号</b><small>db_storage · 密钥已就绪 · 12-27 活跃</small></div>
+              <span class="mui-pill mui-switch">切换</span>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="showcase-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>以上为界面示意，使用虚构示例数据；实际界面以软件内为准。</p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="download-shell reveal">
+        <div class="dl-main">
+          <div class="dl-kicker"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>DOWNLOAD · WINDOWS X64</div>
+          <h2>下载 wxread 1.0.1</h2>
+          <p>同一内核，多种形态：桌面版、CLI/TUI 版、AI Agent 版均可单独下载；单文件 exe 已内置全部形态。全功能免费，无内购、无广告 SDK、无需注册账号。</p>
+          <div class="dl-badges">
+            <span>版本 1.0.1</span>
+            <span>桌面版 2.33 MB</span>
+            <span>CLI 版 2.33 MB</span>
+            <span>Agent 版 2.34 MB</span>
+            <span>Windows 10 / 11 x64</span>
+            <span>发布日期 2026-12-31</span>
+          </div>
+          <div class="dl-actions">
+            <a class="btn btn-white btn-lg" href="downloads/wxread-desktop-1.0.1-windows-x64.zip" download>
+              <svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              下载桌面版 (.zip)
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="downloads/wxread-1.0.1-windows-x64.exe" download>单文件 exe（4.99 MB）</a>
+          </div>
+          <p class="dl-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>当前版本未做代码签名，Windows SmartScreen 或安全软件可能提示未知发布者。请先核对各卡片下方的 SHA-256 校验值，确认文件一致后再选择“仍要运行”。</p>
+        </div>
+        <div class="dl-side">
+          <div class="sha-card">
+            <h3><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>版本与校验入口</h3>
+            <div class="sha-rows">
+              <div class="sha-row"><span>当前版本</span><b>1.0.1（2026-12-31）</b></div>
+              <div class="sha-row"><span>提供版本</span><b>桌面版 · CLI/TUI 版 · AI Agent 版 · 单文件 exe</b></div>
+              <div class="sha-row"><span>系统要求</span><b>Windows 10 / 11 x64 · 微信 4.x</b></div>
+              <div class="sha-row"><span>内核</span><b>同一 wxread.exe · 单文件免安装</b></div>
+            </div>
+            <div class="side-links">
+              <a href="downloads/checksums.txt" target="_blank" rel="noopener">全部文件 SHA-256 校验值<span>checksums.txt</span></a>
+              <a href="agent.json" target="_blank" rel="noopener">AI Agent 下载清单<span>agent.json</span></a>
+              <a href="llms.txt" target="_blank" rel="noopener">纯文本说明与下载入口<span>llms.txt</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editions">
+        <article class="edition-card recommend reveal">
+          <div class="edition-head"><h3>桌面版</h3><span class="edition-badge">推荐</span></div>
+          <p>面向日常使用：图形界面阅读、搜索、统计、导出与快照；同一 exe 也包含 CLI、TUI 与 MCP。</p>
+          <ul class="edition-list">
+            <li>双击 wxread.exe 打开图形界面，免安装</li>
+            <li>包含图形界面、命令行、TUI、快照、MCP 全部能力</li>
+            <li>压缩包内含 wxread.exe 与桌面版说明</li>
+          </ul>
+          <div class="edition-meta"><span>wxread-desktop-1.0.1-windows-x64.zip</span><span>2.33 MB</span><span>2,446,913 字节</span></div>
+          <div class="edition-sha">
+            <code>b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d</code>
+            <button class="copy-btn" type="button" data-copy="b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d" aria-label="复制桌面版 SHA-256">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
+            </button>
+          </div>
+          <div class="edition-actions">
+            <a class="btn btn-primary" href="downloads/wxread-desktop-1.0.1-windows-x64.zip" download>
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              下载桌面版 (.zip)
+            </a>
+          </div>
+        </article>
+
+        <article class="edition-card reveal">
+          <div class="edition-head"><h3>CLI / TUI 版</h3><span class="edition-badge">终端与脚本</span></div>
+          <p>面向命令行、脚本与终端阅读：查询支持 JSON 输出，也可用 <code>wxread tui</code> 在终端里交互浏览。</p>
+          <ul class="edition-list">
+            <li>sessions / history / search / stats / export 等命令，多数支持 <code>--json</code></li>
+            <li><code>wxread.exe tui</code>：会话列表 + 消息流 + 搜索定位</li>
+            <li>压缩包内含 wxread.exe 与 README-CLI.md 命令速查</li>
+          </ul>
+          <div class="edition-meta"><span>wxread-cli-1.0.1-windows-x64.zip</span><span>2.33 MB</span><span>2,446,721 字节</span></div>
+          <div class="edition-sha">
+            <code>adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683</code>
+            <button class="copy-btn" type="button" data-copy="adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683" aria-label="复制 CLI 版 SHA-256">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
+            </button>
+          </div>
+          <div class="edition-actions">
+            <a class="btn btn-primary" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              下载 CLI / TUI 版 (.zip)
+            </a>
+          </div>
+        </article>
+
+        <article class="edition-card reveal">
+          <div class="edition-head"><h3>AI Agent 版</h3><span class="edition-badge">MCP · 只读</span></div>
+          <p>把 wxread 接入 AI Agent：内置本地 stdio MCP 服务（12 个只读工具），并附技能说明与配置示例。</p>
+          <ul class="edition-list">
+            <li><code>wxread.exe mcp</code>：本地 stdio MCP，只读、不监听端口、不联网</li>
+            <li>SKILL.md：告诉 Agent 何时使用、如何分页与安全边界</li>
+            <li>mcp-config.example.json：Claude Desktop / Cursor / Trae / Codex 等客户端可参考</li>
+            <li>支持让 AI Agent 读取 agent.json 自动下载并校验安装</li>
+          </ul>
+          <div class="edition-meta"><span>wxread-agent-1.0.1-windows-x64.zip</span><span>2.34 MB</span><span>2,449,481 字节</span></div>
+          <div class="edition-sha">
+            <code>f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0</code>
+            <button class="copy-btn" type="button" data-copy="f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0" aria-label="复制 Agent 版 SHA-256">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
+            </button>
+          </div>
+          <div class="edition-actions">
+            <a class="btn btn-primary" href="downloads/wxread-agent-1.0.1-windows-x64.zip" download>
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              下载 AI Agent 版 (.zip)
+            </a>
+            <a class="btn btn-ghost" href="agent.json" target="_blank" rel="noopener">agent.json</a>
+          </div>
+        </article>
+
+        <article class="edition-card reveal">
+          <div class="edition-head"><h3>单文件 exe</h3><span class="edition-badge">全形态内置</span></div>
+          <p>不想解压？只下载一个 <code>wxread.exe</code>，桌面界面、CLI、TUI、快照与 MCP 全部内置。</p>
+          <ul class="edition-list">
+            <li>适用于 Windows 10 / 11 x64，免安装、免额外运行时</li>
+            <li>双击打开界面，命令行加参数使用其他形态</li>
+            <li>独立快照不单独分发：由 <code>wxread snapshot</code> 在本机生成</li>
+          </ul>
+          <div class="edition-meta"><span>wxread-1.0.1-windows-x64.exe</span><span>4.99 MB</span><span>5,232,640 字节</span></div>
+          <div class="edition-sha">
+            <code>05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784</code>
+            <button class="copy-btn" type="button" data-copy="05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784" aria-label="复制单文件 exe SHA-256">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
+            </button>
+          </div>
+          <div class="edition-actions">
+            <a class="btn btn-primary" href="downloads/wxread-1.0.1-windows-x64.exe" download>
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              下载单文件 exe（4.99 MB）
+            </a>
+          </div>
+          <p class="edition-note">三个压缩包内是同一个 wxread.exe，只是随包说明与 Agent 配套文件不同；可按使用习惯选择。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Agent -->
+  <section class="section" id="agent" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">For AI Agents</span>
+        <h2>让 AI Agent 自己下载、校验并接入。</h2>
+        <p>官网提供机器可读清单 <code>agent.json</code>：任何能联网并执行本机命令的 AI Agent 都能读取版本号、下载地址与 SHA-256，完成下载、校验、解压与 MCP 配置。</p>
+      </div>
+      <div class="agent-grid">
+        <div class="agent-card reveal">
+          <h3>直接复制给 AI Agent</h3>
+          <p>把下面这段话发给支持联网与终端执行的 AI Agent（Codex、Claude Code、Cursor Agent 等）：</p>
+          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json ，按 packages.agent 下载 wxread 1.0.1 Agent 版，用 sha256 校验压缩包后解压到 %LOCALAPPDATA%\wxread，再按 mcp 字段把 wxread 接入本机 MCP 客户端。" aria-label="复制 Agent 指令"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json ，按 packages.agent 下载 wxread 1.0.1 Agent 版，用 sha256 校验压缩包后解压到 %LOCALAPPDATA%\wxread，再按 mcp 字段把 wxread 接入本机 MCP 客户端。</span></div>
+          <p style="margin-bottom:8px">或让 Agent 直接运行官网安装脚本：</p>
+          <div class="code-block"><button class="code-copy" type="button" data-copy-code="powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent" aria-label="复制安装命令"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</span></div>
+          <div class="agent-links">
+            <a class="agent-link" href="agent.json" target="_blank" rel="noopener">agent.json<small>/wxread/agent.json</small></a>
+            <a class="agent-link" href="agent/install.ps1" target="_blank" rel="noopener">install.ps1<small>/wxread/agent/install.ps1</small></a>
+            <a class="agent-link" href="agent/SKILL.md" target="_blank" rel="noopener">SKILL.md<small>/wxread/agent/SKILL.md</small></a>
+            <a class="agent-link" href="llms.txt" target="_blank" rel="noopener">llms.txt<small>/wxread/llms.txt</small></a>
+          </div>
+        </div>
+        <div class="agent-card reveal">
+          <h3>三步完成 Agent 接入</h3>
+          <ol class="agent-steps">
+            <li><span>Agent 读取 <code>agent.json</code>，按 <code>packages.agent</code> 获取下载地址与 SHA-256，下载并校验压缩包。</span></li>
+            <li><span>解压到 <code>%LOCALAPPDATA%\wxread</code>，保持电脑版微信已登录运行并执行一次 <code>wxread.exe init</code>。</span></li>
+            <li><span>在 MCP 客户端配置 <code>command</code> 为 wxread.exe 绝对路径、<code>args</code> 为 <code>["mcp"]</code>；Agent 即可调用 12 个只读工具。</span></li>
+          </ol>
+          <p style="margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--ink-2)">MCP 配置示例</p>
+          <div class="code-block" style="margin-top:0;white-space:pre"><button class="code-copy" type="button" data-copy-code='{"mcpServers":{"wxread":{"command":"C:\\Users\\你的用户名\\AppData\\Local\\wxread\\wxread.exe","args":["mcp"]}}}' aria-label="复制 MCP 配置"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">{
+  "mcpServers": {
+    "wxread": {
+      "command": "C:\\Users\\你的用户名\\AppData\\Local\\wxread\\wxread.exe",
+      "args": ["mcp"]
+    }
+  }
+}</span></div>
+          <p class="edition-note">MCP 服务只通过标准输入/输出与本机 Agent 通信，不监听端口、不联网、不修改微信原库；工具清单与参数见 <a href="agent/SKILL.md" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">SKILL.md</a>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick start -->
+  <section class="section soft" id="start">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Quick Start</span>
+        <h2>三步上手，开始阅读。</h2>
+        <p>首次使用只需初始化一次密钥。整个过程在本机完成，不需要登录任何额外账号。</p>
+      </div>
+      <div class="steps">
+        <article class="step-card reveal">
+          <span class="step-num">STEP 01</span>
+          <h3>保持微信登录并运行</h3>
+          <p>在 Windows 上登录电脑版微信 4.x，保持 <code>Weixin.exe</code> 处于运行状态。wxread 会从本机数据目录读取加密数据库。</p>
+          <div class="step-file"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12H2M5.5 5h13l3.5 7v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5l2.5-7z"/><path d="M6 16h.01M10 16h.01"/></svg>数据默认位于 xwechat_files\&lt;账号&gt;\db_storage</div>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-num">STEP 02</span>
+          <h3>初始化数据库密钥</h3>
+          <p>解压后在终端执行一次初始化命令；wxread 会提取候选密钥并用数据库首页 HMAC 校验，校验通过后按账号保存。</p>
+          <div class="code-block"><button class="code-copy" type="button" data-copy-code="wxread init" aria-label="复制命令"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">wxread init</span></div>
+        </article>
+        <article class="step-card reveal">
+          <span class="step-num">STEP 03</span>
+          <h3>双击 wxread.exe 打开界面</h3>
+          <p>程序会启动仅监听本机 <code>127.0.0.1</code> 的本地服务，并用 Edge 应用窗口打开图形界面。首次全库解密稍慢，之后自动使用缓存。</p>
+          <div class="step-file"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>默认进入图形界面 · 左下角可切换账号</div>
+        </article>
+      </div>
+      <div class="steps-note reveal">
+        <strong>提示：</strong><code>wxread init</code> 只在首次使用或微信密钥轮换后执行，不需要每次打开都运行。图形界面左下角「账号」按钮会自动扫描本机已就绪的全部微信账号。完整命令见 <a href="#/docs" style="color:var(--accent);font-weight:700;text-decoration:underline">使用文档</a>。
+      </div>
+    </div>
+  </section>
+
+  <!-- Compatibility -->
+  <section class="section" id="compat">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Compatibility</span>
+        <h2>先说清楚它能做什么，不能做什么。</h2>
+        <p>我们更愿意把边界写在前面：以下内容基于 1.0.1 的真实测试结果，不把未验证的能力写成“已支持”。</p>
+      </div>
+      <div class="compat-grid">
+        <div class="compat-card reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>已验证可用</h3>
+          <ul class="compat-list">
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Windows 10 / 11 x64 + 微信 4.1.15.13 环境实测通过，当前登录账号 20 / 20 个库密钥命中。</span></li>
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>图形界面：会话与未读、全局搜索、搜本聊、消息定位高亮、图片/语音/视频预览、统计、导出与快照。</span></li>
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>命令行与 TUI：会话、历史、搜索、统计、导出、群成员、收藏、未读与增量新消息。</span></li>
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>AI Agent：<code>wxread mcp</code> 本地 stdio MCP 服务，12 个只读工具；已逐项实测会话、搜索、历史、统计、收藏、联系人、群成员、未读、导出与快照。</span></li>
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>多账号：自动扫描并切换本机微信账号，密钥与缓存按账号隔离，微信退出后仍可离线读取。</span></li>
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>导出：TXT / Markdown / JSON / HTML，HTML 将解密图片以 data URI 内嵌；快照可脱离原密钥打开。</span></li>
+            <li><svg class="ic ok-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>测试：20 项单元测试通过，覆盖加解密、消息渲染、快照离线阅读、密钥回退与图片解密等。</span></li>
+          </ul>
+        </div>
+        <div class="compat-card bounds reveal">
+          <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>当前边界</h3>
+          <ul class="compat-list">
+            <li><svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>仅 Windows 支持内存密钥扫描；macOS / Linux 目前只能导入已有密钥或打开明文快照。</span></li>
+            <li><svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>仅适配微信 4.x 目录与表结构，目前只在 4.1.15.13 实测；微信改版可能导致密钥提取失效。</span></li>
+            <li><svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>提取密钥需要本机微信已登录并运行；密钥轮换后需重新执行 <code>wxread init</code>。</span></li>
+            <li><svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>图片解密依赖当前登录账号；旧账号未登录时 V2 图片显示 <code>[图片]</code>，文字不受影响。wxgf 图片需本机安装 ffmpeg。</span></li>
+            <li><svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>视频仅支持本地明文 MP4；已过期或加密视频无法播放。语音依赖内嵌解码器，已被清理的语音无法恢复。</span></li>
+            <li><svg class="ic warn-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg><span>快照与缓存均为明文，无加密保护；暂无 PDF / Word 导出、安装器与代码签名。</span></li>
+          </ul>
+          <div class="compat-foot">完整路线图与版本计划见 <a href="#/changelog" style="color:var(--accent);font-weight:700">更新日志</a>。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy band -->
+  <section class="privacy-band" id="privacy">
+    <div class="container privacy-grid">
+      <div class="reveal">
+        <span class="kicker" style="color:#8fe0bc">Privacy First</span>
+        <h2>你的聊天记录，<br>只属于你。</h2>
+        <p class="lead">隐私不是一句口号，而是 wxread 的架构前提：没有云端、没有账号、没有遥测，连外部网络请求都不需要发起。</p>
+        <a class="link-light" href="#/privacy">阅读完整隐私说明与免责声明 <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="privacy-list reveal">
+        <li class="privacy-item"><b>不联网，不上传</b><p>程序不发起外部网络请求；界面服务只监听 127.0.0.1 的随机端口，并带随机会话令牌校验。</p></li>
+        <li class="privacy-item"><b>只读本机原数据</b><p>只读取微信的数据文件，不修改原库、不注入、不登录、不发送消息，不实现微信私有协议。</p></li>
+        <li class="privacy-item"><b>无第三方 SDK</b><p>不集成广告、统计、崩溃上报或任何第三方 SDK；不收集设备标识与使用行为。</p></li>
+        <li class="privacy-item"><b>敏感文件可清理</b><p>密钥缓存与明文 SQLite 缓存保存在本机用户目录，可随时用 wxread clear-cache 清理。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+        <span class="kicker">FAQ</span>
+        <h2>常见问题</h2>
+        <p>关于隐私、密钥、兼容性与费用的几个直接回答。</p>
+      </div>
+      <div class="faq reveal">
+        <details class="faq-item" open>
+          <summary>wxread 会把我的聊天记录上传到网上吗？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>不会。解密、搜索、统计、导出与快照全部在本机完成，程序不发起外部网络请求，也没有云端服务。图形界面只通过本机回环地址 <code>127.0.0.1</code> 提供给本机窗口使用，并带随机会话令牌。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>使用它需要登录微信吗？会不会导致封号？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>wxread 本身不登录微信、不注入、不修改原库，也不调用微信私有接口；首次初始化密钥时需要本机电脑版微信 4.x 已登录并运行。请仅用于读取本人设备上的本人数据；任何第三方工具都存在平台规则风险，使用前请自行评估。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>为什么首次要执行 wxread init？以后每次都要吗？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p><code>wxread init</code> 负责从本机微信数据与进程中获取候选密钥，并用数据库首页的 HMAC 校验确认；通过后按账号保存到用户目录。之后日常打开不需要再执行，只有微信登录态变化导致密钥轮换时，保持微信运行重新执行一次即可。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>图片打不开、只显示“[图片]”怎么办？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>图片密钥按账号从当前已登录的微信进程提取。如果 wxread 指向的是未登录的旧账号，其 V2 图片会退回显示 <code>[图片]</code>，文字记录与导出不受影响。另外，微信 4.x 的部分图片解密后是 <code>wxgf</code> 私有封装，需要本机安装 <code>ffmpeg</code> 才能转成 JPG；可通过环境变量 <code>WXREAD_FFMPEG</code> 指定路径。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>wxread 收费吗？有广告吗？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>当前 1.0.1 版本全功能免费，无内购、无广告 SDK、无需注册账号。后续版本计划以更新日志中的路线图为准，不会通过出售或上传用户数据获利。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>桌面版、CLI 版、AI Agent 版有什么区别？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>三个压缩包里的主程序是同一个 <code>wxread.exe</code>，图形界面、CLI、TUI、独立快照与 MCP 服务全部内置；区别只在随包说明与 Agent 配套文件（SKILL.md、MCP 配置示例）。只想下载一个文件时选“单文件 exe”。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>AI Agent 如何自己下载并接入 wxread？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>把首页「AI Agent」区块中的指令复制给支持联网与终端执行的 Agent，它会读取 <code>agent.json</code> 清单，按其中的下载地址与 SHA-256 下载、校验并解压 Agent 版，然后按 <code>mcp</code> 字段把 <code>wxread.exe mcp</code> 接入 MCP 客户端。Agent 也可直接运行 <code>agent/install.ps1</code> 完成安装。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>支持哪些消息类型？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>已支持文本、图片、语音、视频、表情、位置、名片、链接、文件、引用、小程序、视频号、聊天记录、通话以及系统消息与撤回提示的呈现；未知类型会保留占位，不会导致界面报错。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>如何清理本机数据或彻底卸载？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>执行 <code>wxread clear-cache</code> 可删除解密后的明文 SQLite 缓存；wxread 生成的配置、密钥、图片密钥、快照与工具都位于 <code>%USERPROFILE%\.wxread\</code>，删除整个目录后再删除 wxread.exe 即为彻底卸载。已导出的 HTML / Markdown / TXT / JSON 文件与快照需自行保管或删除。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== View: Docs ===================== -->
+<div class="view" data-view="docs">
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><span>使用文档</span></div>
+      <h1>使用文档</h1>
+      <p>从首次初始化到日常阅读、导出与快照。wxread 1.0.1 适用于 Windows 10 / 11 x64 与微信 4.x，全部操作均在本机完成。</p>
+    </div>
+  </section>
+  <div class="container doc-wrap">
+    <aside class="doc-toc" aria-label="文档目录">
+      <b>目录</b>
+      <button type="button" data-doc="doc-quickstart" class="active">快速开始</button>
+      <button type="button" data-doc="doc-commands">命令速查</button>
+      <button type="button" data-doc="doc-gui">图形界面</button>
+      <button type="button" data-doc="doc-agent">AI Agent 接入</button>
+      <button type="button" data-doc="doc-data">数据与缓存</button>
+      <button type="button" data-doc="doc-notes">注意事项</button>
+    </aside>
+    <div class="doc-content">
+      <section class="doc-section" id="doc-quickstart">
+        <h2>快速开始</h2>
+        <ol>
+          <li>在 Windows 上登录电脑版微信 4.x，并保持微信运行。</li>
+          <li>下载并解压任一版本压缩包（桌面版 / CLI 版 / Agent 版，或直接下载单文件 exe），得到 <code>wxread.exe</code>。</li>
+          <li>在终端中进入所在目录，执行一次 <code>wxread init</code>；如果自动探测不到数据目录，可手动指定：</li>
+        </ol>
+        <pre><code>wxread init
+# 或手动指定 db_storage 目录
+wxread init --db-dir "D:\WeChatData\xwechat_files\&lt;账号&gt;\db_storage"</code></pre>
+        <p>初始化完成后，直接双击 <code>wxread.exe</code>（或执行 <code>wxread</code> / <code>wxread gui</code>）即可打开图形界面。之后不再需要每次执行 init；只有微信登录态变化导致密钥轮换时，保持微信运行重新执行一次。</p>
+        <div class="callout">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <p>多账号：图形界面左下角「账号」按钮会自动扫描本机 <code>xwechat_files\*\db_storage</code> 下的全部微信账号，显示最近活跃时间与密钥就绪状态，点击即可切换并记住选择。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="doc-commands">
+        <h2>命令速查</h2>
+        <p>全局参数 <code>--db-dir &lt;目录&gt;</code> 可覆盖自动探测的数据目录，也可用于指向一个独立快照目录。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>命令</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>wxread</code> / <code>wxread gui</code></td><td>打开图形界面（默认）。<code>--no-open</code> 只启动本地服务，<code>--port N</code> 指定端口。</td></tr>
+              <tr><td><code>wxread init [--db-dir &lt;目录&gt;]</code></td><td>初始化：扫描微信数据目录与数据库密钥，校验后按账号保存。</td></tr>
+              <tr><td><code>wxread tui</code></td><td>终端交互式阅读：左会话列表、右消息流，支持过滤、搜索、命中定位与加载更早消息。</td></tr>
+              <tr><td><code>wxread mcp [--db-dir &lt;目录&gt;]</code></td><td>启动本地 stdio MCP 服务，向 AI Agent 提供 12 个只读工具；不监听端口、不联网。</td></tr>
+              <tr><td><code>wxread sessions [--limit N] [--all] [--json]</code></td><td>最近会话列表，默认过滤折叠占位项。</td></tr>
+              <tr><td><code>wxread history "&lt;会话&gt;" [--limit N] [--offset N] [--start ...] [--end ...] [--type ...] [--media] [--json]</code></td><td>单聊或群聊消息记录，按时间升序返回，可按日期、类型过滤并翻页。</td></tr>
+              <tr><td><code>wxread search "&lt;关键词&gt;" [--chat &lt;对象&gt;] [--limit N] [--start ...] [--end ...] [--type ...] [--json]</code></td><td>全局或单会话全文搜索（含 zstd 压缩内容），按时间倒序。</td></tr>
+              <tr><td><code>wxread stats "&lt;对象&gt;" [--start ...] [--end ...] [--json]</code></td><td>消息总数、类型分布、发送者 TOP 10 与 24 小时分布。</td></tr>
+              <tr><td><code>wxread export "&lt;对象&gt;" [--format md|txt|json|html] [--output 文件] [--media] [--limit N]</code></td><td>导出聊天记录；<code>--limit 0</code> 导出全部，<code>--media</code> 附带附件本地路径。</td></tr>
+              <tr><td><code>wxread contacts [--query 关键词]</code></td><td>联系人 / 群列表查询。</td></tr>
+              <tr><td><code>wxread members "&lt;群名&gt;" [--json]</code></td><td>群成员列表，群主排最前，含备注、昵称与 wxid。</td></tr>
+              <tr><td><code>wxread unread [--limit N] [--json]</code></td><td>未读会话列表。</td></tr>
+              <tr><td><code>wxread new-messages [--json]</code></td><td>增量新消息：首次返回未读会话并记录状态，之后只返回比上次更新的会话。</td></tr>
+              <tr><td><code>wxread favorites [--limit N] [--type ...] [--query 关键词] [--json]</code></td><td>微信收藏列表与搜索。</td></tr>
+              <tr><td><code>wxread snapshot [--output 目录] [--with-media]</code></td><td>生成可脱离微信密钥的独立快照，可选复制附件目录。</td></tr>
+              <tr><td><code>wxread image-key [--code &lt;数字&gt;]</code></td><td>探测并缓存图片密钥。</td></tr>
+              <tr><td><code>wxread media &lt;file.dat&gt; -o out.jpg</code></td><td>解密单个 <code>.dat</code> 图片文件。</td></tr>
+              <tr><td><code>wxread clear-cache</code></td><td>删除 <code>~/.wxread/cache</code> 下的明文 SQLite 缓存。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section" id="doc-gui">
+        <h2>图形界面</h2>
+        <p>图形界面由纯 Rust 本机 HTTP 服务（只监听 <code>127.0.0.1</code> 随机端口并带会话 token）与内嵌单页前端组成，使用 Edge 应用窗口打开，不依赖网络与额外运行时。</p>
+        <ul>
+          <li><strong>左侧栏：</strong>会话与未读两个标签页，群聊 / 私聊 / 公众号类型筛选，可与搜索、未读页叠加；支持本地筛选。</li>
+          <li><strong>搜索：</strong>回车触发全局消息搜索并高亮关键词，点击结果定位到原消息；「搜本聊」只在当前会话内搜索并保留搜索上下文。</li>
+          <li><strong>消息流：</strong>按天分隔，发送者头像、时间与消息类型标签；自己的消息以绿色气泡显示；同一人 3 分钟内的连续同类消息紧凑合并；系统与撤回消息居中显示；悬停可复制正文，正文中的链接可直接点击。</li>
+          <li><strong>阅读设置：</strong>顶部 <code>Aa</code> 可实时切换正文字号与消息间距，并自动记住上次打开的会话与设置。</li>
+          <li><strong>顶部操作：</strong>群标题显示成员人数；群成员抽屉、聊天统计、导出 Markdown / 文本 / JSON / HTML、快照与查找（Ctrl+F）。</li>
+          <li><strong>导出弹窗：</strong>可勾选当前会话或多个会话，按 13 组消息类型、起止日期、格式、每会话条数上限与附件路径筛选；多会话文件名自动汇总。</li>
+          <li><strong>媒体预览：</strong>图片在气泡内缩略显示，点击进入灯箱放大；语音气泡内嵌播放；视频定位本地 MP4 播放。</li>
+          <li><strong>账号与退出：</strong>左下角「账号」扫描并切换本机微信账号；点击「退出」干净结束本地服务进程。直接关闭窗口后，服务在 10 分钟无请求后自动退出。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="doc-agent">
+        <h2>AI Agent 接入</h2>
+        <p>wxread 内置本地 MCP（Model Context Protocol）stdio 服务：用 <code>wxread.exe mcp</code> 启动，不监听端口、不联网、不修改微信原库，只向本机当前客户端返回只读查询结果。</p>
+        <h3>1. 配置 MCP 客户端</h3>
+        <p>把 <code>command</code> 改成 <code>wxread.exe</code> 的绝对路径，合并到客户端配置的 <code>mcpServers</code>（Claude Desktop、Cursor、Trae、Codex 等支持 MCP 的客户端均可参考）：</p>
+        <pre><code>{
+  "mcpServers": {
+    "wxread": {
+      "command": "C:\\Users\\你的用户名\\AppData\\Local\\wxread\\wxread.exe",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre>
+        <h3>2. 可用工具（12 个，全部只读）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>工具</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td><code>status</code></td><td>版本、当前微信账号与密钥是否就绪。</td></tr>
+              <tr><td><code>list_accounts</code></td><td>列出本机检测到的微信账号目录（只读，不切换账号）。</td></tr>
+              <tr><td><code>list_sessions</code></td><td>最近会话列表（<code>limit</code>、<code>all</code>）。</td></tr>
+              <tr><td><code>search_messages</code></td><td>全局或指定会话全文搜索（<code>keyword</code>、<code>chat</code>、<code>limit</code>、时间范围、类型）。</td></tr>
+              <tr><td><code>get_history</code></td><td>指定聊天的消息记录，按时间升序，支持 <code>limit</code> / <code>offset</code> 分页。</td></tr>
+              <tr><td><code>get_stats</code></td><td>消息总数、类型分布、活跃发送者与 24 小时分布。</td></tr>
+              <tr><td><code>list_members</code></td><td>群成员列表。</td></tr>
+              <tr><td><code>list_unread</code></td><td>未读会话列表。</td></tr>
+              <tr><td><code>list_favorites</code></td><td>微信收藏列表与关键词搜索。</td></tr>
+              <tr><td><code>list_contacts</code></td><td>联系人 / 群列表查询。</td></tr>
+              <tr><td><code>export_chat</code></td><td>导出 md / txt / json / html；不传 <code>output</code> 时直接返回内容。</td></tr>
+              <tr><td><code>create_snapshot</code></td><td>生成本机明文快照目录（会写明文文件，执行前先征得用户同意）。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>3. 让 AI Agent 自己下载并安装</h3>
+        <ul>
+          <li>机器可读清单：<a href="agent.json" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">agent.json</a>，包含版本号、各版本下载地址、SHA-256、大小、MCP 配置与安装脚本地址。</li>
+          <li>安装脚本：<a href="agent/install.ps1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">agent/install.ps1</a>，读取清单、下载对应版本、校验 SHA-256 并解压到 <code>%LOCALAPPDATA%\wxread</code>。</li>
+          <li>技能说明：<a href="agent/SKILL.md" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">agent/SKILL.md</a>，告诉 Agent 何时使用、工作流与安全边界。</li>
+          <li>纯文本入口：<a href="llms.txt" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">llms.txt</a>，列出全部版本下载与校验值。</li>
+        </ul>
+        <pre><code># 让 Agent 运行安装脚本（-Edition 可选 desktop / cli / agent）
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pre>
+        <div class="callout">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          <p>Agent 只能读取你本机有权访问的数据；它写入的导出文件与快照是明文，保存位置需由你确认。首次使用前请让 Agent 提示你保持电脑版微信已登录并运行，再执行 <code>wxread.exe init</code>。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="doc-data">
+        <h2>数据与缓存</h2>
+        <p>wxread 只读取微信原有数据，所有派生文件都保存在当前用户目录下，不会写入微信数据目录。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>本机路径（位于 %USERPROFILE%\.wxread\）</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><code>config.json</code></td><td>上次使用的 <code>db_storage</code> 目录。</td></tr>
+              <tr><td><code>keys_&lt;账号&gt;.json</code></td><td>按账号隔离的已校验数据库密钥；旧版全局 <code>keys.json</code> 保留为兼容回退。</td></tr>
+              <tr><td><code>cache\*.db</code></td><td>解密后的明文 SQLite 缓存（约等于消息库大小），可用 <code>wxread clear-cache</code> 清理。</td></tr>
+              <tr><td><code>image_keys.json</code></td><td>图片密钥缓存，按账号目录保存。</td></tr>
+              <tr><td><code>snapshots\</code></td><td>独立快照的默认输出位置。</td></tr>
+              <tr><td><code>tools\silkdec.exe</code></td><td>内嵌的语音 SILK 解码器释放位置，随 exe 分发。</td></tr>
+              <tr><td><code>last_check.json</code></td><td><code>new-messages</code> 的增量状态；删除可重置。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+          <p><code>keys_*.json</code>、<code>image_keys.json</code> 与 <code>cache\*.db</code> 均为本机明文敏感文件，请不要分享给他人。导出文件与快照同样包含聊天内容，请妥善保管。</p>
+        </div>
+      </section>
+
+      <section class="doc-section" id="doc-notes">
+        <h2>注意事项</h2>
+        <ul>
+          <li><strong>运行环境：</strong>Windows 10 / 11 x64，微信 4.x（在 4.1.15.13 上实测）。首次全库解密可能较慢，大账号的 <code>db_storage</code> 可达数百 MB。</li>
+          <li><strong>密钥：</strong>内存密钥扫描支持微信 4.1+ 的密钥混淆形式。切换微信登录态导致密钥轮换后，保持微信运行重新执行 <code>wxread init</code>。</li>
+          <li><strong>图片：</strong>图片密钥依赖当前登录账号；旧账号未登录时 V2 图片只能显示 <code>[图片]</code>。<code>wxgf</code> 私有格式需要本机安装 <code>ffmpeg</code>，可用环境变量 <code>WXREAD_FFMPEG</code> 指定路径。</li>
+          <li><strong>视频与语音：</strong>视频仅支持微信本地已落盘的明文 MP4；加密或已过期清理的语音、视频无法播放。</li>
+          <li><strong>快照：</strong>快照为明文 SQLite 与附件目录，无加密、无密码保护；<code>--with-media</code> 会全量复制附件目录，体积较大。</li>
+          <li><strong>兼容范围：</strong>仅适配微信 4.x 目录结构（<code>xwechat_files/&lt;账号&gt;/db_storage</code>、<code>Msg_&lt;md5&gt;</code> 表、<code>Name2Id</code> 映射）。</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== View: Changelog ===================== -->
+<div class="view" data-view="changelog">
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><span>更新日志</span></div>
+      <h1>更新日志</h1>
+      <p>版本变更、已确认的能力与后续计划。所有条目以实际发布与测试结果为准。</p>
+    </div>
+  </section>
+  <div class="container" style="padding:48px 0 96px">
+    <article class="log-card reveal">
+      <div class="log-head">
+        <span class="log-ver">v1.0.1</span>
+        <span class="log-tag">MCP 与多形态下载</span>
+        <span class="log-date">2026-12-31</span>
+      </div>
+      <ul>
+        <li>新增 <code>wxread mcp</code>：本地 stdio MCP（Model Context Protocol）服务，向 AI Agent 提供 12 个只读工具：status、list_accounts、list_sessions、search_messages、get_history、get_stats、list_members、list_unread、list_favorites、list_contacts、export_chat、create_snapshot。</li>
+        <li>官网提供三种版本包公开下载：桌面版、CLI / TUI 版、AI Agent 版（含 SKILL.md 与 MCP 配置示例）；保留单文件 exe，所有形态内置。</li>
+        <li>新增机器可读清单 <code>agent.json</code>、<code>llms.txt</code> 与安装脚本 <code>agent/install.ps1</code>，支持 AI Agent 自动读取清单、下载、校验 SHA-256、解压并完成 MCP 接入。</li>
+        <li>MCP 服务不监听端口、不联网、不修改微信原库；所有工具复用 wxread 自身的只读命令，调用结果只返回给当前本机客户端。</li>
+        <li>实测：MCP 初始化、工具列表与全部 12 个工具逐项调用通过；<code>cargo test</code> 20 项通过（1 项需本机数据的冒烟测试默认忽略）。</li>
+        <li>发布物：桌面版 / CLI 版 / Agent 版压缩包与单文件 exe，附 SHA-256 校验值（<code>downloads/checksums.txt</code>）。</li>
+      </ul>
+    </article>
+
+    <article class="log-card reveal">
+      <div class="log-head">
+        <span class="log-ver">v1.0.0</span>
+        <span class="log-tag">首个正式版本</span>
+        <span class="log-date">2026-12-31</span>
+      </div>
+      <ul>
+        <li>离线解密本机微信 4.x SQLCipher 数据库，兼容微信 4.1+ 的密钥混淆形式，并用数据库首页 HMAC 校验密钥。</li>
+        <li>本地图形界面：会话与未读、类型筛选、全局搜索与“搜本聊”、消息定位高亮、图片/语音/视频预览、聊天统计、阅读设置。</li>
+        <li>多账号支持：自动扫描本机登录过的微信账号，显示活跃时间与密钥就绪状态，一键切换并记住选择；密钥与缓存按账号隔离。</li>
+        <li>导出：TXT / Markdown / JSON / HTML，HTML 将解密图片以 data URI 内嵌；支持多会话批量导出、13 组消息类型筛选与起止日期。</li>
+        <li>独立快照：将明文数据库、可选附件与清单归档，换机或无密钥环境也可离线打开阅读。</li>
+        <li>命令行与 TUI：会话、历史、搜索、统计、导出、联系人、群成员、收藏、未读与增量新消息。</li>
+        <li>全量基线审计：修复明文快照离线阅读、多账号缓存隔离、图片密钥校验、导出与界面状态等 7 类问题；20 项单元测试通过。</li>
+        <li>发布物：<code>wxread.exe</code>（Windows x64，单文件）与压缩包，附 SHA-256 校验值。</li>
+      </ul>
+    </article>
+
+    <div class="log-sub reveal">后续计划</div>
+    <div class="roadmap-grid reveal">
+      <div class="roadmap-item"><b>v1.1.0</b><strong>安全与易用性</strong><p>本机敏感文件接入系统凭据加密，加密归档与增量快照，导出进度与取消；增量状态按账号隔离与缓存跨进程文件锁。</p></div>
+      <div class="roadmap-item"><b>v1.2.0</b><strong>搜索与性能</strong><p>SQLite FTS5 全文索引，类型 49 子类型 SQL 化过滤，大账号性能优化。</p></div>
+      <div class="roadmap-item"><b>v1.3.0</b><strong>跨平台与发布工程</strong><p>macOS / Linux 只读路径，安装包与自动更新，英文文档与 Windows CI。</p></div>
+      <div class="roadmap-item"><b>v1.4.0</b><strong>报告与集成</strong><p>定时报告模板、更多 MCP 工具与客户端接入示例、导出格式扩展。</p></div>
+    </div>
+    <div class="callout" style="margin-top:22px">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <p>路线图为计划而非承诺，可能随微信版本变化与用户反馈调整。当前已知限制见首页「兼容与边界」与使用文档。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== View: Privacy ===================== -->
+<div class="view" data-view="privacy">
+  <section class="page-hero">
+    <div class="container">
+      <div class="crumbs"><a href="#/home">首页</a><span>/</span><span>隐私说明与免责声明</span></div>
+      <h1>隐私说明与免责声明</h1>
+      <p>wxread 如何对待你的数据，以及使用本软件时的责任边界。</p>
+    </div>
+  </section>
+  <div class="container prose">
+    <span class="updated">更新日期：2026-12-31 · 适用于 wxread 1.0.1</span>
+    <p>wxread（下称“本软件”）是一款运行在用户本人 Windows 电脑上的本地微信聊天记录阅读工具。本说明解释本软件如何处理数据，以及使用本软件时的责任边界。使用本软件即表示你已阅读并理解本说明。</p>
+
+    <h2>一、我们如何处理数据</h2>
+    <ul>
+      <li>本软件不提供云端服务，不设账号体系，不收集、不上传、不分享任何聊天内容、联系人信息、数据库密钥或设备标识。</li>
+      <li>唯一的网络监听是本机回环地址 <code>127.0.0.1</code> 上的随机端口，用于在本机 Edge 应用窗口中显示界面；该服务带随机会话令牌校验，仅本机可访问，不会对外网开放。</li>
+      <li>解密、搜索、统计、导出与快照全部在您的电脑上完成，不依赖远程服务器。</li>
+      <li>可选的 <code>wxread mcp</code> 本地 MCP 服务只通过标准输入/输出与当前本机客户端通信，不监听端口、不联网；AI Agent 的每次调用同样只读，结果只返回给当前客户端。</li>
+    </ul>
+
+    <h2>二、本机留存的数据</h2>
+    <p>使用过程中会在 <code>%USERPROFILE%\.wxread\</code> 目录下生成以下本地文件：</p>
+    <ul>
+      <li><code>config.json</code>：上次使用的数据目录；</li>
+      <li><code>keys_&lt;账号&gt;.json</code> 与 <code>image_keys.json</code>：按账号保存的数据库密钥与图片密钥缓存；</li>
+      <li><code>cache\*.db</code>：解密后的明文 SQLite 缓存；</li>
+      <li><code>snapshots\</code>：用户主动生成的独立快照；</li>
+      <li><code>tools\silkdec.exe</code> 与 <code>last_check.json</code>：内嵌语音解码器释放文件与增量状态。</li>
+    </ul>
+    <p>其中 <code>keys_*.json</code>、<code>image_keys.json</code> 与 <code>cache\*.db</code> 为敏感明文数据，请勿分享给他人。你可以执行 <code>wxread clear-cache</code> 清理明文缓存；卸载时删除整个 <code>.wxread</code> 目录即可清除本软件生成的本地数据。通过本软件导出的 HTML / Markdown / TXT / JSON 文件与生成的快照同样包含聊天内容，请自行妥善保管。</p>
+
+    <h2>三、第三方组件</h2>
+    <ul>
+      <li>本软件内嵌语音解码器 <code>silkdec</code>，仅用于将微信语音数据转换为 WAV 供本地播放。</li>
+      <li>对于微信 4.x 的 <code>wxgf</code> 封装图片，本软件可能调用你本机已安装的 <code>ffmpeg</code> 进行首帧转码；本软件不随包附带 ffmpeg。</li>
+      <li>本软件不集成广告、统计、崩溃上报或任何第三方 SDK。</li>
+    </ul>
+
+    <h2>四、免责声明与使用边界</h2>
+    <ol>
+      <li>本软件是本地离线只读工具，不实现微信私有协议，不登录微信、不发送消息、不自动回复，不提供远程读取、破解或绕过平台风控的能力。</li>
+      <li>本软件仅用于读取你本人设备上、你本人有权访问的数据。请勿用于读取他人设备或未经授权的数据，不得违反所在地法律法规。</li>
+      <li>“微信”等名称仅用于说明数据格式兼容性。本软件为独立第三方工具，与腾讯公司无任何关联，未获腾讯授权或认可，不使用腾讯或微信官方标识。</li>
+      <li>本软件当前版本未进行代码签名，可能被 Windows SmartScreen 或安全软件提示为未知发布者；请从可信来源获取发布文件，并在运行前核对 SHA-256 校验值。</li>
+      <li>使用第三方工具读取微信本地数据可能涉及微信服务条款等平台规则，相关风险由使用者自行评估与承担。在法律允许的最大范围内，因使用本软件产生的任何直接或间接损失，由使用者自行承担。</li>
+    </ol>
+
+    <h2>五、说明变更</h2>
+    <p>本说明可能随版本更新而调整，最新版本以本页面为准。wxread 1.0.1 的说明生效日期为 2026-12-31。后续将在 GitHub 仓库提供 Issues 等反馈入口。</p>
+    <hr class="divider">
+    <p style="font-size:13px;color:var(--muted)">如需了解具体功能与已知限制，请查看 <a href="#/docs" style="color:var(--accent);font-weight:600">使用文档</a> 或返回 <a href="#/home" style="color:var(--accent);font-weight:600">首页</a>。</p>
+  </div>
+</div>
+
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/home" aria-label="wxread 首页">
+          <img src="assets/wxread-256.png" alt="wxread 图标" width="34" height="34">
+          <span>wxread</span>
+          <span class="brand-pill">1.0.1</span>
+        </a>
+        <p>Windows 本地离线微信聊天记录阅读器。不联网、不登录、不发送消息，把数据留在你自己的电脑里。</p>
+      </div>
+      <div class="footer-col">
+        <h4>产品</h4>
+        <ul>
+          <li><a href="#/home?to=features">功能特性</a></li>
+          <li><a href="#/home?to=showcase">界面一览</a></li>
+          <li><a href="#/home?to=download">下载 1.0.1（全部版本）</a></li>
+          <li><a href="#/home?to=agent">AI Agent 接入</a></li>
+          <li><a href="#/changelog">更新日志</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>文档</h4>
+        <ul>
+          <li><a href="#/docs">快速开始</a></li>
+          <li><a href="#/home?to=start">三步上手</a></li>
+          <li><a href="#/home?to=compat">兼容与边界</a></li>
+          <li><a href="#/home?to=faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>开发者</h4>
+        <ul>
+          <li><a href="agent.json" target="_blank" rel="noopener">agent.json 下载清单</a></li>
+          <li><a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></li>
+          <li><a href="agent/install.ps1" target="_blank" rel="noopener">install.ps1 安装脚本</a></li>
+          <li><a href="downloads/checksums.txt" target="_blank" rel="noopener">SHA-256 校验值</a></li>
+          <li><a href="#/privacy">隐私说明与免责声明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> wxread · 本地离线聊天记录阅读器</span>
+      <span>非微信官方产品，与腾讯公司无任何关联。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var docEl = document.documentElement;
+  docEl.classList.add('js');
+
+  /* ---------- Router ---------- */
+  var titles = {
+    home: 'wxread — 本地离线微信聊天记录阅读器',
+    docs: '使用文档 · wxread',
+    changelog: '更新日志 · wxread',
+    privacy: '隐私说明与免责声明 · wxread'
+  };
+  var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
+  var header = document.getElementById('siteHeader');
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function parseHash() {
+    var raw = (location.hash || '').replace(/^#\/?/, '');
+    if (!raw) return { name: 'home', to: '' };
+    var parts = raw.split('?');
+    var name = parts[0] || 'home';
+    var to = '';
+    if (parts[1]) {
+      var params = new URLSearchParams(parts[1]);
+      to = params.get('to') || '';
+    }
+    if (!titles[name]) { name = 'home'; to = ''; }
+    return { name: name, to: to };
+  }
+
+  function setActiveNav(name) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'), function (a) {
+      if (a.getAttribute('data-nav') === name) a.classList.add('active');
+      else a.classList.remove('active');
+    });
+  }
+
+  function closeMenu() {
+    header.classList.remove('open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function scrollToId(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  var currentView = 'home';
+  function render(scrollTop) {
+    var route = parseHash();
+    currentView = route.name;
+    views.forEach(function (v) {
+      v.classList.toggle('active', v.getAttribute('data-view') === route.name);
+    });
+    setActiveNav(route.name);
+    document.title = titles[route.name];
+    closeMenu();
+    if (route.to) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { scrollToId(route.to); });
+      });
+    } else if (scrollTop) {
+      /* Temporarily disable CSS smooth scrolling so view switches jump to the top immediately */
+      var prev = docEl.style.scrollBehavior;
+      docEl.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      docEl.style.scrollBehavior = prev;
+    }
+    observeReveals();
+  }
+
+  window.addEventListener('hashchange', function () { render(true); });
+
+  /* In-page scroll links: handle repeated clicks on the same hash */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#/home?to="]') : null;
+    if (!a) return;
+    var to = new URLSearchParams(a.getAttribute('href').split('?')[1] || '').get('to');
+    var route = parseHash();
+    if (route.name === 'home' && route.to === to) {
+      e.preventDefault();
+      scrollToId(to);
+      closeMenu();
+    }
+  });
+
+  /* ---------- Mobile menu ---------- */
+  if (menuBtn) {
+    menuBtn.addEventListener('click', function () {
+      var open = header.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!header.classList.contains('open')) return;
+    if (header.contains(e.target)) return;
+    closeMenu();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  /* ---------- Header shadow ---------- */
+  function onScroll() {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+    updateTocActive();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Copy buttons ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function flashCopied(btn) {
+    var label = btn.querySelector('span');
+    if (!label) return;
+    var old = label.textContent;
+    btn.classList.add('copied');
+    label.textContent = '已复制';
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () {
+      btn.classList.remove('copied');
+      label.textContent = old;
+    }, 1600);
+  }
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-copy],[data-copy-code]') : null;
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy') || btn.getAttribute('data-copy-code') || '';
+    if (!text) return;
+    copyText(text).then(function (ok) {
+      if (ok) flashCopied(btn);
+    });
+  });
+
+  /* ---------- Docs TOC ---------- */
+  var tocButtons = Array.prototype.slice.call(document.querySelectorAll('.doc-toc button[data-doc]'));
+  tocButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-doc'));
+      if (!target) return;
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      tocButtons.forEach(function (b) { b.classList.toggle('active', b === btn); });
+    });
+  });
+  function updateTocActive() {
+    if (currentView !== 'docs') return;
+    var sections = Array.prototype.slice.call(document.querySelectorAll('#doc-quickstart, #doc-commands, #doc-gui, #doc-agent, #doc-data, #doc-notes'));
+    if (!sections.length) return;
+    var pos = window.scrollY + 130;
+    var activeId = sections[0].id;
+    sections.forEach(function (s) { if (s.offsetTop <= pos) activeId = s.id; });
+    tocButtons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-doc') === activeId); });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealObserver = null;
+  function observeReveals() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.view.active .reveal:not(.in)'));
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    }
+    els.forEach(function (el) { revealObserver.observe(el); });
+  }
+
+  /* ---------- Year ---------- */
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Initial render ---------- */
+  render(false);
+  onScroll();
+})();
+</script>
+</body>
+</html>

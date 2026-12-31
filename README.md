@@ -1,0 +1,67 @@
+# wxread 官网（1.0.1）
+
+`wxread` 的静态产品官网：单文件 `index.html`（内联 CSS/JS，无构建步骤、无外部字体与 CDN 请求），hash 路由切换首页、使用文档、更新日志、隐私说明；同一目录同时作为公开下载站与 AI Agent 下载入口。
+
+## 目录
+
+```
+site/
+├─ index.html                                  官网全部页面与样式、脚本
+├─ assets/wxread-256.png                       品牌图标 / favicon
+├─ downloads/
+│  ├─ wxread-desktop-1.0.1-windows-x64.zip     桌面版（wxread.exe + README.txt）
+│  ├─ wxread-cli-1.0.1-windows-x64.zip         CLI / TUI 版（wxread.exe + README-CLI.md）
+│  ├─ wxread-agent-1.0.1-windows-x64.zip       AI Agent 版（wxread.exe + SKILL.md + mcp-config.example.json + README.md）
+│  ├─ wxread-1.0.1-windows-x64.exe             单文件 exe（全形态内置）
+│  └─ checksums.txt                            全部文件 SHA-256
+├─ agent.json                                  机器可读清单（版本、下载地址、SHA-256、MCP 配置、安装脚本）
+├─ llms.txt                                    给 AI Agent / LLM 的纯文本说明与下载表
+├─ agent/
+│  ├─ SKILL.md                                 给 AI Agent 的技能说明
+│  └─ install.ps1                              下载 + SHA-256 校验 + 解压安装脚本（UTF-8 BOM，兼容 PS 5.1）
+├─ robots.txt
+└─ .nojekyll                                   GitHub Pages 跳过 Jekyll
+```
+
+## 本地预览
+
+直接双击 `index.html`，或在 `wxread` 目录下执行：
+
+```powershell
+python -m http.server 8080 -d site
+# 打开 http://127.0.0.1:8080/
+```
+
+本地测试安装脚本：
+
+```powershell
+python -m http.server 8766 --bind 127.0.0.1 -d site
+powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent -BaseUrl http://127.0.0.1:8766 -InstallDir D:\temp\wxread-test
+```
+
+## 页面结构（hash 路由）
+
+- `#/home`：首页（Hero、功能、界面示意、下载与全部版本、AI Agent 自动下载、三步上手、兼容与边界、隐私、FAQ）
+- `#/home?to=download`：全部版本下载（桌面版 / CLI·TUI 版 / AI Agent 版 / 单文件 exe）
+- `#/home?to=agent`：AI Agent 自动下载与接入
+- `#/docs`：使用文档（快速开始、命令速查、图形界面、AI Agent 接入、数据与缓存、注意事项）
+- `#/changelog`：更新日志与后续版本计划
+- `#/privacy`：隐私说明与免责声明
+
+## 部署到 GitHub Pages
+
+目标地址：`https://jianghg01.github.io/wxread/`（仓库 `jianghg01/wxread`，分支 `gh-pages`，站点文件放在分支根目录；或 `main` 分支 `/site` 目录）。
+
+1. 仓库 Settings → Pages → Build and deployment：Source 选 **Deploy from a branch**，Branch 选 `gh-pages` / 根目录（或 `main` / `/site`）。
+2. `agent.json` 内的绝对地址、`llms.txt`、`index.html` 中的 Agent 提示词、安装脚本默认 `BaseUrl` 均按 `https://jianghg01.github.io/wxread` 编写；绑定自定义域名后需全站同步替换该前缀。
+3. 更新版本时同步：`index.html` 版本号/文件大小/SHA-256/更新日志、`agent.json`、`llms.txt`、`downloads/` 文件与 `checksums.txt`、`agent/SKILL.md` 与压缩包内 `SKILL.md`。
+4. 发布前验证：
+   - `shot.py site/index.html`：语法/HTML 完整性 PASS、0 console error、0 破图、无横向溢出；
+   - 本地 HTTP 下全部下载与 agent 文件 200；
+   - `install.ps1` 在 Windows PowerShell 5.1 实测下载、校验、解压成功。
+
+## 上线前待确认
+
+- 确认商业模式（当前文案按“全功能免费、无广告 SDK、无内购”表述）。
+- 选定许可证后再决定是否在页面/仓库补充“开源”声明；当前未声称开源。
+- 界面展示区为 HTML/CSS 还原的界面示意（虚构示例数据），未使用真实聊天截图。

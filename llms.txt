@@ -1,0 +1,77 @@
+# wxread
+
+> wxread 1.0.1 — Windows 本地离线微信聊天记录阅读器。只读、不联网、不登录、不发送消息。同一 `wxread.exe` 内置桌面 GUI、CLI、TUI、独立快照与 MCP 服务。
+
+官网：https://jianghg01.github.io/wxread/
+
+## 给 AI Agent 的下载与安装入口
+
+- 机器可读清单：https://jianghg01.github.io/wxread/agent.json
+- 安装脚本：https://jianghg01.github.io/wxread/agent/install.ps1
+- 技能说明：https://jianghg01.github.io/wxread/agent/SKILL.md
+- 校验值：https://jianghg01.github.io/wxread/downloads/checksums.txt
+
+推荐提示词：请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.agent 下载 wxread 1.0.1 Agent 版，校验 SHA-256 后解压到 `%LOCALAPPDATA%\wxread`，再按 `mcp` 字段把 wxread 接入本机 MCP 客户端。
+
+PowerShell 一键安装（默认 Agent 版，可改为 desktop / cli）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent
+```
+
+或直接手动：
+
+```powershell
+Invoke-WebRequest "https://jianghg01.github.io/wxread/downloads/wxread-agent-1.0.1-windows-x64.zip" -OutFile wxread-agent.zip
+Get-FileHash .\wxread-agent.zip -Algorithm SHA256   # f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0
+Expand-Archive .\wxread-agent.zip -DestinationPath "$env:LOCALAPPDATA\wxread" -Force
+```
+
+## 下载版本（Windows x64）
+
+| 版本 | 文件 | 大小 | SHA-256 |
+| --- | --- | --- | --- |
+| 桌面版（GUI + CLI + TUI + 快照） | `downloads/wxread-desktop-1.0.1-windows-x64.zip` | 2.33 MB | `b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d` |
+| CLI / TUI 版 | `downloads/wxread-cli-1.0.1-windows-x64.zip` | 2.33 MB | `adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683` |
+| AI Agent 版 | `downloads/wxread-agent-1.0.1-windows-x64.zip` | 2.34 MB | `f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0` |
+| 单文件 exe（全形态内置） | `downloads/wxread-1.0.1-windows-x64.exe` | 4.99 MB | `05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784` |
+
+## 使用
+
+```powershell
+wxread.exe init                              # 首次初始化（保持电脑版微信已登录运行）
+wxread.exe                                   # 打开图形界面
+wxread.exe tui                               # 终端界面
+wxread.exe sessions --limit 20 --json        # 会话列表
+wxread.exe history "联系人/群名" --limit 50 --json
+wxread.exe search "关键词" --limit 30 --json
+wxread.exe stats "对象" --json
+wxread.exe export "对象" --format md --limit 500
+wxread.exe snapshot --output "D:\wxread-snapshot"
+wxread.exe mcp                               # 启动本地 stdio MCP 服务（只读）
+```
+
+MCP 客户端配置：
+
+```json
+{
+  "mcpServers": {
+    "wxread": {
+      "command": "C:\\Users\\你的用户名\\AppData\\Local\\wxread\\wxread.exe",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+## 文档
+
+- 官网文档：https://jianghg01.github.io/wxread/#/docs
+- 更新日志：https://jianghg01.github.io/wxread/#/changelog
+- 隐私说明：https://jianghg01.github.io/wxread/#/privacy
+
+## 边界
+
+- 只读、不联网、不登录、不发送消息；不修改微信原始数据库。
+- 仅用于读取本人设备上本人有权访问的数据；独立第三方工具，与腾讯公司无任何关联。
+- 未做代码签名，运行前请核对 SHA-256。

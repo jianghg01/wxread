@@ -1,0 +1,100 @@
+{
+  "schema": "wxread-agent-manifest-v1",
+  "name": "wxread",
+  "version": "1.0.1",
+  "updated": "2026-12-31",
+  "platform": "windows-x64",
+  "homepage": "https://jianghg01.github.io/wxread/",
+  "description": "wxread 是 Windows 本地离线微信聊天记录阅读器：只读、不联网、不登录、不发送消息。同一 wxread.exe 内置桌面 GUI、CLI、TUI、独立快照与 MCP 服务。",
+  "checksums_url": "https://jianghg01.github.io/wxread/downloads/checksums.txt",
+  "llms_txt": "https://jianghg01.github.io/wxread/llms.txt",
+  "agent_skill": "https://jianghg01.github.io/wxread/agent/SKILL.md",
+  "install_script": "https://jianghg01.github.io/wxread/agent/install.ps1",
+  "agent_prompt": "请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.agent 下载 wxread 1.0.1 Agent 版，校验 SHA-256 后解压到 %LOCALAPPDATA%\\wxread，再按 mcp 字段把 wxread 接入本机 MCP 客户端。",
+  "mcp": {
+    "server_name": "wxread",
+    "transport": "stdio",
+    "command": "wxread.exe",
+    "args": ["mcp"],
+    "config_example": {
+      "mcpServers": {
+        "wxread": {
+          "command": "C:\\Users\\你的用户名\\AppData\\Local\\wxread\\wxread.exe",
+          "args": ["mcp"]
+        }
+      }
+    },
+    "tools": [
+      "status",
+      "list_accounts",
+      "list_sessions",
+      "search_messages",
+      "get_history",
+      "get_stats",
+      "list_members",
+      "list_unread",
+      "list_favorites",
+      "list_contacts",
+      "export_chat",
+      "create_snapshot"
+    ],
+    "read_only": true,
+    "network_access": false
+  },
+  "install": {
+    "powershell": "powershell -ExecutionPolicy Bypass -File install.ps1 -Edition agent",
+    "install_script_url": "https://jianghg01.github.io/wxread/agent/install.ps1",
+    "default_install_dir": "%LOCALAPPDATA%\\wxread",
+    "post_install": "wxread.exe init"
+  },
+  "packages": {
+    "desktop": {
+      "edition": "desktop",
+      "label": "桌面版（GUI + CLI + TUI + 快照）",
+      "filename": "wxread-desktop-1.0.1-windows-x64.zip",
+      "path": "downloads/wxread-desktop-1.0.1-windows-x64.zip",
+      "url": "https://jianghg01.github.io/wxread/downloads/wxread-desktop-1.0.1-windows-x64.zip",
+      "sha256": "b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d",
+      "size_bytes": 2446913,
+      "contains": ["wxread.exe", "README.txt"],
+      "notes": "解压后双击 wxread.exe 打开图形界面；同一 exe 内置 CLI、TUI、快照与 MCP。"
+    },
+    "cli": {
+      "edition": "cli",
+      "label": "CLI / TUI 版（命令行 + 终端界面）",
+      "filename": "wxread-cli-1.0.1-windows-x64.zip",
+      "path": "downloads/wxread-cli-1.0.1-windows-x64.zip",
+      "url": "https://jianghg01.github.io/wxread/downloads/wxread-cli-1.0.1-windows-x64.zip",
+      "sha256": "adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683",
+      "size_bytes": 2446721,
+      "contains": ["wxread.exe", "README-CLI.md"],
+      "notes": "适合终端与脚本用户：sessions/history/search/stats/export 等命令，多数支持 --json；wxread.exe tui 进入终端界面。"
+    },
+    "agent": {
+      "edition": "agent",
+      "label": "AI Agent 版（MCP 服务 + SKILL.md + 配置示例）",
+      "filename": "wxread-agent-1.0.1-windows-x64.zip",
+      "path": "downloads/wxread-agent-1.0.1-windows-x64.zip",
+      "url": "https://jianghg01.github.io/wxread/downloads/wxread-agent-1.0.1-windows-x64.zip",
+      "sha256": "f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0",
+      "size_bytes": 2449481,
+      "contains": ["wxread.exe", "SKILL.md", "mcp-config.example.json", "README.md"],
+      "notes": "解压后执行 wxread.exe init，再在 MCP 客户端配置 command=wxread.exe 绝对路径、args=[\"mcp\"]。"
+    }
+  },
+  "single_exe": {
+    "label": "单文件 exe（全形态内置）",
+    "filename": "wxread-1.0.1-windows-x64.exe",
+    "path": "downloads/wxread-1.0.1-windows-x64.exe",
+    "url": "https://jianghg01.github.io/wxread/downloads/wxread-1.0.1-windows-x64.exe",
+    "sha256": "05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784",
+    "size_bytes": 5232640
+  },
+  "requirements": {
+    "os": "Windows 10 / 11 x64",
+    "wechat": "微信 4.x（实测 4.1.15.13）",
+    "network": false,
+    "admin": false
+  },
+  "privacy": "所有聊天数据只在本机读取和处理；wxread 不联网、不上传、不需要注册账号。"
+}
