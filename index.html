@@ -548,6 +548,11 @@ body{background:#070b14;color:var(--ink)}
 .sponsor-item b{display:block;font-size:13.5px;color:#eef4ff}
 .sponsor-item small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 .sponsor-item .edition-badge{margin-left:auto}
+.sponsor-item.sponsor-link{text-decoration:none;color:inherit;transition:border-color .15s,background .15s,transform .15s}
+.sponsor-item.sponsor-link:hover{border-color:var(--accent-line);background:rgba(20,55,45,.8);transform:translateY(-1px)}
+.sponsor-qr{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(15,27,48,.65)}
+.sponsor-qr img{width:150px;height:auto;border-radius:10px;display:block;flex-shrink:0}
+.sponsor-qr p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
 
 /* Mini UI inside bento cards */
 .mini-ui{background:#0a1324;border-color:var(--line);color:#dbe7fa}
@@ -1415,20 +1420,24 @@ td code{background:rgba(120,170,255,.1);border-color:rgba(120,170,255,.18);color
             <div class="sponsor-item">
               <span class="sponsor-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-7-10a4 4 0 017-2.65A4 4 0 0119 11c0 5.65-7 10-7 10z"/></svg></span>
               <div><b>GitHub Sponsors</b><small>每月或一次性赞助</small></div>
-              <span class="edition-badge">即将开放</span>
+              <span class="edition-badge">暂不可用</span>
             </div>
-            <div class="sponsor-item">
+            <a class="sponsor-item sponsor-link" href="https://afdian.com/a/jianghg01" target="_blank" rel="noopener">
               <span class="sponsor-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7"/></svg></span>
-              <div><b>爱发电</b><small>一次性支持</small></div>
-              <span class="edition-badge">即将开放</span>
-            </div>
+              <div><b>爱发电</b><small>按月赞助，也可自选金额</small></div>
+              <span class="edition-badge">前往支持</span>
+            </a>
             <div class="sponsor-item">
               <span class="sponsor-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 20h2M20 14h-1"/></svg></span>
               <div><b>微信赞赏</b><small>扫码赞赏</small></div>
-              <span class="edition-badge">即将开放</span>
+              <span class="edition-badge">见下方二维码</span>
             </div>
           </div>
-          <p class="edition-note">赞助链接准备中；当前页面不发起任何赞助请求。软件内同样只展示本地静态赞助入口，点击后才会在系统浏览器打开外部页面。</p>
+          <div class="sponsor-qr">
+            <img src="assets/wxread-wechat-reward-qr.png" alt="微信赞赏二维码" width="150" height="204" loading="lazy">
+            <p><b>微信扫码赞赏</b><br>打开微信扫一扫，或长按识别二维码。赞助完全自愿，不影响任何功能。</p>
+          </div>
+          <p class="edition-note">爱发电与微信赞赏通道已开放；GitHub Sponsors 因地区限制暂不可用。当前页面不发起任何自动赞助请求；软件内同样只展示本地静态赞助入口，点击后才会在系统浏览器打开外部页面。</p>
         </div>
         <div class="agent-card reveal">
           <h3>非资金支持</h3>
