@@ -99,7 +99,12 @@ h1,h2,h3,h4,p{margin-top:0}
 .hl::after{content:"";position:absolute;left:-1%;right:-1%;bottom:.07em;height:.27em;background:linear-gradient(90deg,rgba(72,196,141,.4),rgba(15,122,85,.16));border-radius:6px;z-index:-1}
 .hero .lead{font-size:17px;line-height:1.85;color:var(--muted);margin:0 0 30px;max-width:560px}
 .hero .lead strong{color:var(--ink-2);font-weight:700}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.hero-agent{max-width:560px;background:linear-gradient(180deg,#f4fbf7,#fff);border:1px solid var(--accent-line);border-radius:16px;padding:13px 14px 14px;margin:0 0 18px;box-shadow:0 16px 36px -28px rgba(15,122,85,.5)}
+.hero-agent-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13px;font-weight:800;color:var(--ink)}
+.hero-agent-head .edition-badge{margin-left:auto}
+.hero-agent .agent-prompt{margin:0;font-size:11.5px;line-height:1.7;padding:12px 104px 12px 13px}
+.hero-agent-note{font-size:11.5px;color:var(--faint);margin:8px 0 0;line-height:1.6}
 .hero-trust{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:0;font-size:13px;font-weight:600;color:var(--ink-2)}
 .hero-trust li{display:flex;align-items:center;gap:6px}
 .hero-trust .ic{color:var(--accent);width:15px;height:15px}
@@ -570,13 +575,18 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span>v1.0.1 · Windows x64 · AI Agent / 桌面 / CLI</div>
+        <div class="eyebrow"><span class="dot"></span>v1.0.1 · Windows x64 · CLI / MCP / AI Agent / 桌面</div>
         <h1>把微信聊天记录，<br>留在<span class="hl">自己电脑</span>里。</h1>
         <p class="lead">wxread 是面向 Windows 与微信 4.x 的本地聊天记录阅读器：离线解密本机数据库，查看会话、全文搜索、统计与导出。<strong>不联网、不登录、不发送消息。</strong></p>
+        <div class="hero-agent">
+          <div class="hero-agent-head"><span>核心用法：把这段发给你的 AI Agent</span><span class="edition-badge">一键复制</span></div>
+          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 AI Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制提示词</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
+          <p class="hero-agent-note">复制后直接发给 Codex、Claude Code、Cursor、Trae 等能联网并执行本机命令的 AI Agent，它会自动下载、校验、安装并接入 wxread。</p>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="downloads/wxread-agent-1.0.1-windows-x64.zip" download>
+          <a class="btn btn-primary btn-lg" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
             <svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-            下载 AI Agent 版 (1.0.1)
+            下载 CLI 版 (1.0.1)
           </a>
           <a class="btn btn-ghost btn-lg" href="#/home?to=download">
             全部版本与通用提示词
@@ -586,7 +596,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         <ul class="hero-trust">
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>不发起外部网络请求</li>
           <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>原库只读，不修改微信数据</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>桌面 / CLI / TUI / Agent 单文件内置</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>CLI / TUI / MCP / 桌面同一 exe 内置</li>
         </ul>
       </div>
 
@@ -908,29 +918,29 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
     <div class="container">
       <div class="agent-card" id="agent-prompt-top" style="margin-bottom:22px;border-color:var(--accent-line)">
         <div class="edition-head"><h3>AI Agent 通用提示词</h3><span class="edition-badge">复制即用 · 任意 Agent</span></div>
-        <p>把下面这段话发给任意支持联网与终端执行的 AI Agent（Codex、Claude Code、Cursor、Trae、OpenClaw 等）：它会自动下载、校验并安装 wxread AI Agent 版，再接入本机 MCP 客户端。</p>
-        <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json 和 https://jianghg01.github.io/wxread/agent/SKILL.md，帮我安装并接入 wxread 1.0.1 AI Agent 版：按 packages.agent 的 url 下载压缩包，用 sha256 校验后解压到 %LOCALAPPDATA%\wxread（下载失败可运行 agent/install.ps1 -Edition agent）；保持电脑版微信已登录运行并执行 wxread.exe init，再按 mcp 字段把 wxread.exe mcp 接入本机 MCP 客户端。之后用 wxread 的只读工具查询、搜索、统计或导出我本机有权访问的微信聊天记录；不要修改原始数据，不要上传或外传聊天内容。" aria-label="复制 AI Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json 和 https://jianghg01.github.io/wxread/agent/SKILL.md，帮我安装并接入 wxread 1.0.1 AI Agent 版：按 packages.agent 的 url 下载压缩包，用 sha256 校验后解压到 %LOCALAPPDATA%\wxread（下载失败可运行 agent/install.ps1 -Edition agent）；保持电脑版微信已登录运行并执行 wxread.exe init，再按 mcp 字段把 wxread.exe mcp 接入本机 MCP 客户端。之后用 wxread 的只读工具查询、搜索、统计或导出我本机有权访问的微信聊天记录；不要修改原始数据，不要上传或外传聊天内容。</span></div>
+        <p>把下面这段话发给任意支持联网与终端执行的 AI Agent（Codex、Claude Code、Cursor、Trae、OpenClaw 等）：它会自动下载、校验并安装 wxread CLI 版，再接入本机 MCP 客户端。</p>
+        <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 AI Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
         <p class="edition-note" style="margin:0">提示词已包含下载、SHA-256 校验、安装、微信初始化、MCP 接入与只读安全边界；Agent 也可直接读取 <a href="agent.json" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">agent.json</a> 或运行 <a href="agent/install.ps1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">install.ps1</a>。</p>
       </div>
       <div class="download-shell reveal">
         <div class="dl-main">
           <div class="dl-kicker"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>DOWNLOAD · WINDOWS X64</div>
           <h2>下载 wxread 1.0.1</h2>
-          <p>优先提供 AI Agent 版（MCP）：让任意 AI Agent 读取清单后自动下载、校验、安装并接入。桌面版、CLI/TUI 版与单文件 exe 同样可下载。全功能免费，无内购、无广告 SDK、无需注册账号。</p>
+          <p>AI 操作优先：首选 CLI 版（命令行 + TUI + MCP，同一 exe 内置），适合直接交给 AI Agent 与脚本调用；AI Agent 版附 SKILL.md 与 MCP 配置示例；桌面版与单文件 exe 作为图形界面备用。全功能免费，无内购、无广告 SDK、无需注册账号。</p>
           <div class="dl-badges">
             <span>版本 1.0.1</span>
-            <span>Agent 版 2.34 MB · 推荐</span>
-            <span>桌面版 2.33 MB</span>
-            <span>CLI 版 2.33 MB</span>
+            <span>CLI 版 2.33 MB · 核心</span>
+            <span>Agent 版 2.34 MB · MCP 配套</span>
+            <span>桌面版 2.33 MB · 备用</span>
             <span>Windows 10 / 11 x64</span>
             <span>发布日期 2026-12-31</span>
           </div>
           <div class="dl-actions">
-            <a class="btn btn-white btn-lg" href="downloads/wxread-agent-1.0.1-windows-x64.zip" download>
+            <a class="btn btn-white btn-lg" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
               <svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-              下载 AI Agent 版 (.zip)
+              下载 CLI 版 (.zip)
             </a>
-            <a class="btn btn-outline-light btn-lg" href="downloads/wxread-1.0.1-windows-x64.exe" download>单文件 exe（4.99 MB）</a>
+            <a class="btn btn-outline-light btn-lg" href="downloads/wxread-agent-1.0.1-windows-x64.zip" download>AI Agent 版（2.34 MB）</a>
           </div>
           <p class="dl-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>当前版本未做代码签名，Windows SmartScreen 或安全软件可能提示未知发布者。请先核对各卡片下方的 SHA-256 校验值，确认文件一致后再选择“仍要运行”。</p>
         </div>
@@ -939,7 +949,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
             <h3><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>版本与校验入口</h3>
             <div class="sha-rows">
               <div class="sha-row"><span>当前版本</span><b>1.0.1（2026-12-31）</b></div>
-              <div class="sha-row"><span>提供版本</span><b>AI Agent 版 · 桌面版 · CLI/TUI 版 · 单文件 exe</b></div>
+              <div class="sha-row"><span>提供版本</span><b>CLI/TUI 版 · AI Agent 版 · 桌面版 · 单文件 exe</b></div>
               <div class="sha-row"><span>系统要求</span><b>Windows 10 / 11 x64 · 微信 4.x</b></div>
               <div class="sha-row"><span>内核</span><b>同一 wxread.exe · 单文件免安装</b></div>
             </div>
@@ -947,6 +957,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
               <a href="downloads/checksums.txt" target="_blank" rel="noopener">全部文件 SHA-256 校验值<span>checksums.txt</span></a>
               <a href="agent.json" target="_blank" rel="noopener">AI Agent 下载清单<span>agent.json</span></a>
               <a href="llms.txt" target="_blank" rel="noopener">纯文本说明与下载入口<span>llms.txt</span></a>
+              <a href="https://github.com/jianghg01/wxread" target="_blank" rel="noopener">GitHub 仓库<span>github.com/jianghg01/wxread</span></a>
             </div>
           </div>
         </div>
@@ -954,8 +965,32 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
 
       <div class="editions">
         <article class="edition-card recommend reveal">
-          <div class="edition-head"><h3>AI Agent 版</h3><span class="edition-badge">推荐 · MCP 只读</span></div>
-          <p>把 wxread 接入 AI Agent：内置本地 stdio MCP 服务（12 个只读工具），并附技能说明与配置示例。</p>
+          <div class="edition-head"><h3>CLI / TUI 版</h3><span class="edition-badge">推荐 · AI 操作核心</span></div>
+          <p>核心形态，面向 AI Agent、脚本与终端操作：命令行查询支持 JSON 输出，同一 exe 内置只读 MCP 服务；需要人工浏览时也可用 <code>wxread tui</code>。</p>
+          <ul class="edition-list">
+            <li>sessions / history / search / stats / export 等命令，多数支持 <code>--json</code></li>
+            <li><code>wxread.exe tui</code>：会话列表 + 消息流 + 搜索定位</li>
+            <li><code>wxread.exe mcp</code>：供 AI Agent 调用的 12 个只读 MCP 工具</li>
+            <li>压缩包内含 wxread.exe 与 README-CLI.md 命令速查</li>
+          </ul>
+          <div class="edition-meta"><span>wxread-cli-1.0.1-windows-x64.zip</span><span>2.33 MB</span><span>2,446,721 字节</span></div>
+          <div class="edition-sha">
+            <code>adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683</code>
+            <button class="copy-btn" type="button" data-copy="adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683" aria-label="复制 CLI 版 SHA-256">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
+            </button>
+          </div>
+          <div class="edition-actions">
+            <a class="btn btn-primary" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              下载 CLI / TUI 版 (.zip)
+            </a>
+          </div>
+        </article>
+
+        <article class="edition-card reveal">
+          <div class="edition-head"><h3>AI Agent 版</h3><span class="edition-badge">MCP 配套</span></div>
+          <p>CLI 版的 Agent 配套包：主程序与 CLI 版相同，另附技能说明与 MCP 配置示例，便于 AI Agent 快速接入。</p>
           <ul class="edition-list">
             <li><code>wxread.exe mcp</code>：本地 stdio MCP，只读、不监听端口、不联网</li>
             <li>SKILL.md：告诉 Agent 何时使用、如何分页与安全边界</li>
@@ -979,8 +1014,8 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         </article>
 
         <article class="edition-card reveal">
-          <div class="edition-head"><h3>桌面版</h3><span class="edition-badge">图形界面</span></div>
-          <p>面向日常使用：图形界面阅读、搜索、统计、导出与快照；同一 exe 也包含 CLI、TUI 与 MCP。</p>
+          <div class="edition-head"><h3>桌面版</h3><span class="edition-badge">图形界面 · 备用</span></div>
+          <p>需要手动浏览时再用：图形界面阅读、搜索、统计、导出与快照；核心能力仍以 CLI / MCP 为主。</p>
           <ul class="edition-list">
             <li>双击 wxread.exe 打开图形界面，免安装</li>
             <li>包含图形界面、命令行、TUI、快照、MCP 全部能力</li>
@@ -1002,31 +1037,8 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         </article>
 
         <article class="edition-card reveal">
-          <div class="edition-head"><h3>CLI / TUI 版</h3><span class="edition-badge">终端与脚本</span></div>
-          <p>面向命令行、脚本与终端阅读：查询支持 JSON 输出，也可用 <code>wxread tui</code> 在终端里交互浏览。</p>
-          <ul class="edition-list">
-            <li>sessions / history / search / stats / export 等命令，多数支持 <code>--json</code></li>
-            <li><code>wxread.exe tui</code>：会话列表 + 消息流 + 搜索定位</li>
-            <li>压缩包内含 wxread.exe 与 README-CLI.md 命令速查</li>
-          </ul>
-          <div class="edition-meta"><span>wxread-cli-1.0.1-windows-x64.zip</span><span>2.33 MB</span><span>2,446,721 字节</span></div>
-          <div class="edition-sha">
-            <code>adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683</code>
-            <button class="copy-btn" type="button" data-copy="adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683" aria-label="复制 CLI 版 SHA-256">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
-            </button>
-          </div>
-          <div class="edition-actions">
-            <a class="btn btn-primary" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
-              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-              下载 CLI / TUI 版 (.zip)
-            </a>
-          </div>
-        </article>
-
-        <article class="edition-card reveal">
-          <div class="edition-head"><h3>单文件 exe</h3><span class="edition-badge">全形态内置</span></div>
-          <p>不想解压？只下载一个 <code>wxread.exe</code>，桌面界面、CLI、TUI、快照与 MCP 全部内置。</p>
+          <div class="edition-head"><h3>单文件 exe</h3><span class="edition-badge">备用 · 全形态内置</span></div>
+          <p>最省事的备用单文件：不想解压时使用；同样内置 CLI、TUI、MCP 与图形界面，默认入口是图形界面，AI 操作仍建议直接用 CLI 版。</p>
           <ul class="edition-list">
             <li>适用于 Windows 10 / 11 x64，免安装、免额外运行时</li>
             <li>双击打开界面，命令行加参数使用其他形态</li>
@@ -1063,7 +1075,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         <div class="agent-card reveal">
           <h3>直接复制给 AI Agent</h3>
           <p>把下面这段话发给支持联网与终端执行的 AI Agent（Codex、Claude Code、Cursor Agent 等）：</p>
-          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json 和 https://jianghg01.github.io/wxread/agent/SKILL.md，帮我安装并接入 wxread 1.0.1 AI Agent 版：按 packages.agent 的 url 下载压缩包，用 sha256 校验后解压到 %LOCALAPPDATA%\wxread（下载失败可运行 agent/install.ps1 -Edition agent）；保持电脑版微信已登录运行并执行 wxread.exe init，再按 mcp 字段把 wxread.exe mcp 接入本机 MCP 客户端。之后用 wxread 的只读工具查询、搜索、统计或导出我本机有权访问的微信聊天记录；不要修改原始数据，不要上传或外传聊天内容。" aria-label="复制 Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json 和 https://jianghg01.github.io/wxread/agent/SKILL.md，帮我安装并接入 wxread 1.0.1 AI Agent 版：按 packages.agent 的 url 下载压缩包，用 sha256 校验后解压到 %LOCALAPPDATA%\wxread（下载失败可运行 agent/install.ps1 -Edition agent）；保持电脑版微信已登录运行并执行 wxread.exe init，再按 mcp 字段把 wxread.exe mcp 接入本机 MCP 客户端。之后用 wxread 的只读工具查询、搜索、统计或导出我本机有权访问的微信聊天记录；不要修改原始数据，不要上传或外传聊天内容。</span></div>
+          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
           <p style="margin-bottom:8px">或让 Agent 直接运行官网安装脚本：</p>
           <div class="code-block"><button class="code-copy" type="button" data-copy-code="powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent" aria-label="复制安装命令"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</span></div>
           <div class="agent-links">
@@ -1214,12 +1226,12 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
           <div class="faq-body"><p>当前 1.0.1 版本全功能免费，无内购、无广告 SDK、无需注册账号。后续版本计划以更新日志中的路线图为准，不会通过出售或上传用户数据获利。</p></div>
         </details>
         <details class="faq-item">
-          <summary>桌面版、CLI 版、AI Agent 版有什么区别？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>三个压缩包里的主程序是同一个 <code>wxread.exe</code>，图形界面、CLI、TUI、独立快照与 MCP 服务全部内置；区别只在随包说明与 Agent 配套文件（SKILL.md、MCP 配置示例）。只想下载一个文件时选“单文件 exe”。</p></div>
+          <summary>CLI 版、AI Agent 版、桌面版有什么区别？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="faq-body"><p>四个安装包里的主程序都是同一个 <code>wxread.exe</code>，命令行、TUI、只读 MCP、独立快照与图形界面全部内置。AI 操作优先选 <strong>CLI / TUI 版</strong>（核心形态）；<strong>AI Agent 版</strong>额外附 SKILL.md 与 MCP 配置示例，便于 Agent 接入；<strong>桌面版</strong>是图形界面备用；<strong>单文件 exe</strong>是不想解压时的备用单文件。</p></div>
         </details>
         <details class="faq-item">
           <summary>AI Agent 如何自己下载并接入 wxread？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>把首页「AI Agent」区块中的指令复制给支持联网与终端执行的 Agent，它会读取 <code>agent.json</code> 清单，按其中的下载地址与 SHA-256 下载、校验并解压 Agent 版，然后按 <code>mcp</code> 字段把 <code>wxread.exe mcp</code> 接入 MCP 客户端。Agent 也可直接运行 <code>agent/install.ps1</code> 完成安装。</p></div>
+          <div class="faq-body"><p>把首页首屏的通用提示词复制给支持联网与终端执行的 Agent，它会读取 <code>agent.json</code> 清单，按 <code>packages.cli</code> 下载并校验 CLI 版压缩包（同一个 exe 已内置 MCP），解压后执行 <code>wxread init</code>，再按 <code>mcp</code> 字段把 <code>wxread.exe mcp</code> 接入 MCP 客户端。Agent 也可直接运行 <code>agent/install.ps1 -Edition cli</code> 完成安装。</p></div>
         </details>
         <details class="faq-item">
           <summary>支持哪些消息类型？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -1555,6 +1567,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
           <li><a href="llms.txt" target="_blank" rel="noopener">llms.txt</a></li>
           <li><a href="agent/install.ps1" target="_blank" rel="noopener">install.ps1 安装脚本</a></li>
           <li><a href="downloads/checksums.txt" target="_blank" rel="noopener">SHA-256 校验值</a></li>
+          <li><a href="https://github.com/jianghg01/wxread" target="_blank" rel="noopener">GitHub 仓库</a></li>
           <li><a href="#/privacy">隐私说明与免责声明</a></li>
         </ul>
       </div>

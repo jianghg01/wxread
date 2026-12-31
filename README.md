@@ -1,5 +1,9 @@
 # wxread 官网（1.0.1）
 
+- 公开访问：`https://jianghg01.github.io/wxread/`
+- GitHub 仓库：`https://github.com/jianghg01/wxread`
+- 站点分支：`gh-pages`（仓库根目录即本站全部静态文件）
+
 `wxread` 的静态产品官网：单文件 `index.html`（内联 CSS/JS，无构建步骤、无外部字体与 CDN 请求），hash 路由切换首页、使用文档、更新日志、隐私说明；同一目录同时作为公开下载站与 AI Agent 下载入口。
 
 ## 目录
