@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent
 
 ```powershell
 Invoke-WebRequest "https://jianghg01.github.io/wxread/downloads/wxread-agent-1.0.0-windows-x64.zip" -OutFile wxread-agent.zip
-Get-FileHash .\wxread-agent.zip -Algorithm SHA256   # e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca
+Get-FileHash .\wxread-agent.zip -Algorithm SHA256   # 1cc64a985e35465a95b601bfbaa1af85feadd669b486481a757a34ff63cdba82
 Expand-Archive .\wxread-agent.zip -DestinationPath "$env:LOCALAPPDATA\wxread" -Force
 ```
 
@@ -31,10 +31,10 @@ Expand-Archive .\wxread-agent.zip -DestinationPath "$env:LOCALAPPDATA\wxread" -F
 
 | 版本 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- | --- |
-| CLI / TUI 版 | `downloads/wxread-cli-1.0.0-windows-x64.zip` | 2.34 MB | `8727c781fc14d568041f76f30162c336af6f897b56035d230abdf31f19af2f76` |
-| AI Agent 版（推荐，MCP 服务 + SKILL.md + 配置示例） | `downloads/wxread-agent-1.0.0-windows-x64.zip` | 2.34 MB | `e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca` |
-| 桌面版（GUI + CLI + TUI + 快照） | `downloads/wxread-desktop-1.0.0-windows-x64.zip` | 2.34 MB | `f0c63bfe40581101651a3994122de46ed40c02b3540a264537a43f2857a00233` |
-| 单文件 exe（全形态内置） | `downloads/wxread-1.0.0-windows-x64.exe` | 5.01 MB | `63acab1cab74c3aac10a73508610304e71ae6e8a58aaba78e397fa0c6044a5d5` |
+| CLI / TUI 版 | `downloads/wxread-cli-1.0.0-windows-x64.zip` | 2.26 MB | `de2ab3a02b2f7f3c1ab2d52cdcb567b26222a32d1a876c3f78901377b7d06bee` |
+| AI Agent 版（推荐，MCP 服务 + SKILL.md + 配置示例） | `downloads/wxread-agent-1.0.0-windows-x64.zip` | 2.26 MB | `1cc64a985e35465a95b601bfbaa1af85feadd669b486481a757a34ff63cdba82` |
+| 桌面版（GUI + CLI + TUI + 快照） | `downloads/wxread-desktop-1.0.0-windows-x64.zip` | 2.26 MB | `b1b66afd23057eb0818dd415b67cc07ba1cf1e9de3978c6e3dea3efd62518fd8` |
+| 单文件 exe（全形态内置） | `downloads/wxread-1.0.0-windows-x64.exe` | 5.01 MB | `a1dde362e23a871fd2a6ec803886bcf93481bd2bf001edf110b728bdc238a1de` |
 
 ## 使用
 

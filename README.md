@@ -66,8 +66,8 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
    - 核对 `agent.json`、`llms.txt`、`checksums.txt` 与页面中的文件名、大小、SHA-256 一致；
    - `install.ps1` 在 Windows PowerShell 5.1 实测下载、校验、解压成功。
 
-## 上线前待确认
+## 上线说明
 
 - 商业模式：全功能免费、无第三方广告 SDK、无内购；官网与软件内提供自愿赞助入口，当前为占位（GitHub Sponsors / 爱发电 / 微信赞赏真实链接待填写，未编造链接）。
-- 选定许可证后再决定是否在页面/仓库补充“开源”声明；当前未声称开源。
+- 开源许可证：MIT，仓库 `main` 分支根目录 `LICENSE`；官网已补充 MIT 许可证入口。
 - 界面展示区为 HTML/CSS 还原的界面示意（虚构示例数据），未使用真实聊天截图。

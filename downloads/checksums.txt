@@ -1,4 +1,4 @@
-f0c63bfe40581101651a3994122de46ed40c02b3540a264537a43f2857a00233  wxread-desktop-1.0.0-windows-x64.zip
-8727c781fc14d568041f76f30162c336af6f897b56035d230abdf31f19af2f76  wxread-cli-1.0.0-windows-x64.zip
-e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca  wxread-agent-1.0.0-windows-x64.zip
-63acab1cab74c3aac10a73508610304e71ae6e8a58aaba78e397fa0c6044a5d5  wxread-1.0.0-windows-x64.exe
+b1b66afd23057eb0818dd415b67cc07ba1cf1e9de3978c6e3dea3efd62518fd8  wxread-desktop-1.0.0-windows-x64.zip
+de2ab3a02b2f7f3c1ab2d52cdcb567b26222a32d1a876c3f78901377b7d06bee  wxread-cli-1.0.0-windows-x64.zip
+1cc64a985e35465a95b601bfbaa1af85feadd669b486481a757a34ff63cdba82  wxread-agent-1.0.0-windows-x64.zip
+a1dde362e23a871fd2a6ec803886bcf93481bd2bf001edf110b728bdc238a1de  wxread-1.0.0-windows-x64.exe

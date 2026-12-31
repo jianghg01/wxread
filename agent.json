@@ -54,8 +54,8 @@
       "filename": "wxread-desktop-1.0.0-windows-x64.zip",
       "path": "downloads/wxread-desktop-1.0.0-windows-x64.zip",
       "url": "https://jianghg01.github.io/wxread/downloads/wxread-desktop-1.0.0-windows-x64.zip",
-      "sha256": "f0c63bfe40581101651a3994122de46ed40c02b3540a264537a43f2857a00233",
-      "size_bytes": 2450945,
+      "sha256": "b1b66afd23057eb0818dd415b67cc07ba1cf1e9de3978c6e3dea3efd62518fd8",
+      "size_bytes": 2371700,
       "contains": ["wxread.exe", "README.txt"],
       "notes": "解压后双击 wxread.exe 打开图形界面；同一 exe 内置 CLI、TUI、快照与 MCP。"
     },
@@ -65,8 +65,8 @@
       "filename": "wxread-cli-1.0.0-windows-x64.zip",
       "path": "downloads/wxread-cli-1.0.0-windows-x64.zip",
       "url": "https://jianghg01.github.io/wxread/downloads/wxread-cli-1.0.0-windows-x64.zip",
-      "sha256": "8727c781fc14d568041f76f30162c336af6f897b56035d230abdf31f19af2f76",
-      "size_bytes": 2450775,
+      "sha256": "de2ab3a02b2f7f3c1ab2d52cdcb567b26222a32d1a876c3f78901377b7d06bee",
+      "size_bytes": 2371534,
       "contains": ["wxread.exe", "README-CLI.md"],
       "notes": "适合终端与脚本用户：sessions/history/search/stats/export 等命令，多数支持 --json；wxread.exe tui 进入终端界面。"
     },
@@ -76,8 +76,8 @@
       "filename": "wxread-agent-1.0.0-windows-x64.zip",
       "path": "downloads/wxread-agent-1.0.0-windows-x64.zip",
       "url": "https://jianghg01.github.io/wxread/downloads/wxread-agent-1.0.0-windows-x64.zip",
-      "sha256": "e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca",
-      "size_bytes": 2453534,
+      "sha256": "1cc64a985e35465a95b601bfbaa1af85feadd669b486481a757a34ff63cdba82",
+      "size_bytes": 2374202,
       "contains": ["wxread.exe", "SKILL.md", "mcp-config.example.json", "README.md"],
       "notes": "解压后执行 wxread.exe init，再在 MCP 客户端配置 command=wxread.exe 绝对路径、args=[\"mcp\"]。"
     }
@@ -87,8 +87,8 @@
     "filename": "wxread-1.0.0-windows-x64.exe",
     "path": "downloads/wxread-1.0.0-windows-x64.exe",
     "url": "https://jianghg01.github.io/wxread/downloads/wxread-1.0.0-windows-x64.exe",
-    "sha256": "63acab1cab74c3aac10a73508610304e71ae6e8a58aaba78e397fa0c6044a5d5",
-    "size_bytes": 5250048
+    "sha256": "a1dde362e23a871fd2a6ec803886bcf93481bd2bf001edf110b728bdc238a1de",
+    "size_bytes": 5248512
   },
   "requirements": {
     "os": "Windows 10 / 11 x64",
