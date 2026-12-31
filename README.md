@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
 - `#/home`：首页（Hero、功能、界面示意、下载与全部版本、AI Agent 自动下载、赞助与支持、三步上手、兼容与边界、隐私、FAQ）
 - `#/home?to=download`：全部版本下载（桌面版 / CLI·TUI 版 / AI Agent 版 / 单文件 exe）
 - `#/home?to=agent`：AI Agent 自动下载与接入
-- `#/home?to=sponsor`：赞助与支持（全功能免费说明、GitHub Sponsors / 爱发电 / 微信赞赏入口占位、非资金支持）
+- `#/home?to=sponsor`：赞助与支持（全功能免费说明、GitHub Sponsors 暂不可用、爱发电入口、微信赞赏二维码、非资金支持）
 - `#/docs`：使用文档（快速开始、命令速查、图形界面、AI Agent 接入、数据与缓存、注意事项）
 - `#/changelog`：更新日志与后续版本计划
 - `#/privacy`：隐私说明与免责声明
@@ -68,6 +68,6 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
 
 ## 上线说明
 
-- 商业模式：全功能免费、无第三方广告 SDK、无内购；官网与软件内提供自愿赞助入口，当前为占位（GitHub Sponsors / 爱发电 / 微信赞赏真实链接待填写，未编造链接）。
+- 商业模式：全功能免费、无第三方广告 SDK、无内购；官网已开放爱发电（<https://afdian.com/a/jianghg01>）与微信赞赏二维码（`assets/wxread-wechat-reward-qr.png`），GitHub Sponsors 因地区限制暂不可用；软件内赞助入口待后续版本同步。
 - 开源许可证：MIT，仓库 `main` 分支根目录 `LICENSE`；官网已补充 MIT 许可证入口。
 - 界面展示区为 HTML/CSS 还原的界面示意（虚构示例数据），未使用真实聊天截图。
