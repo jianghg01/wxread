@@ -1,7 +1,7 @@
 {
   "schema": "wxread-agent-manifest-v1",
   "name": "wxread",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "updated": "2026-12-31",
   "platform": "windows-x64",
   "homepage": "https://jianghg01.github.io/wxread/",
@@ -10,7 +10,7 @@
   "llms_txt": "https://jianghg01.github.io/wxread/llms.txt",
   "agent_skill": "https://jianghg01.github.io/wxread/agent/SKILL.md",
   "install_script": "https://jianghg01.github.io/wxread/agent/install.ps1",
-  "agent_prompt": "请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。",
+  "agent_prompt": "请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.0 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。",
   "mcp": {
     "server_name": "wxread",
     "transport": "stdio",
@@ -51,44 +51,44 @@
     "desktop": {
       "edition": "desktop",
       "label": "桌面版（GUI + CLI + TUI + 快照）",
-      "filename": "wxread-desktop-1.0.1-windows-x64.zip",
-      "path": "downloads/wxread-desktop-1.0.1-windows-x64.zip",
-      "url": "https://jianghg01.github.io/wxread/downloads/wxread-desktop-1.0.1-windows-x64.zip",
-      "sha256": "b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d",
-      "size_bytes": 2446913,
+      "filename": "wxread-desktop-1.0.0-windows-x64.zip",
+      "path": "downloads/wxread-desktop-1.0.0-windows-x64.zip",
+      "url": "https://jianghg01.github.io/wxread/downloads/wxread-desktop-1.0.0-windows-x64.zip",
+      "sha256": "f0c63bfe40581101651a3994122de46ed40c02b3540a264537a43f2857a00233",
+      "size_bytes": 2450945,
       "contains": ["wxread.exe", "README.txt"],
       "notes": "解压后双击 wxread.exe 打开图形界面；同一 exe 内置 CLI、TUI、快照与 MCP。"
     },
     "cli": {
       "edition": "cli",
       "label": "CLI / TUI 版（命令行 + 终端界面）",
-      "filename": "wxread-cli-1.0.1-windows-x64.zip",
-      "path": "downloads/wxread-cli-1.0.1-windows-x64.zip",
-      "url": "https://jianghg01.github.io/wxread/downloads/wxread-cli-1.0.1-windows-x64.zip",
-      "sha256": "adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683",
-      "size_bytes": 2446721,
+      "filename": "wxread-cli-1.0.0-windows-x64.zip",
+      "path": "downloads/wxread-cli-1.0.0-windows-x64.zip",
+      "url": "https://jianghg01.github.io/wxread/downloads/wxread-cli-1.0.0-windows-x64.zip",
+      "sha256": "8727c781fc14d568041f76f30162c336af6f897b56035d230abdf31f19af2f76",
+      "size_bytes": 2450775,
       "contains": ["wxread.exe", "README-CLI.md"],
       "notes": "适合终端与脚本用户：sessions/history/search/stats/export 等命令，多数支持 --json；wxread.exe tui 进入终端界面。"
     },
     "agent": {
       "edition": "agent",
       "label": "AI Agent 版（MCP 服务 + SKILL.md + 配置示例）",
-      "filename": "wxread-agent-1.0.1-windows-x64.zip",
-      "path": "downloads/wxread-agent-1.0.1-windows-x64.zip",
-      "url": "https://jianghg01.github.io/wxread/downloads/wxread-agent-1.0.1-windows-x64.zip",
-      "sha256": "f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0",
-      "size_bytes": 2449481,
+      "filename": "wxread-agent-1.0.0-windows-x64.zip",
+      "path": "downloads/wxread-agent-1.0.0-windows-x64.zip",
+      "url": "https://jianghg01.github.io/wxread/downloads/wxread-agent-1.0.0-windows-x64.zip",
+      "sha256": "e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca",
+      "size_bytes": 2453534,
       "contains": ["wxread.exe", "SKILL.md", "mcp-config.example.json", "README.md"],
       "notes": "解压后执行 wxread.exe init，再在 MCP 客户端配置 command=wxread.exe 绝对路径、args=[\"mcp\"]。"
     }
   },
   "single_exe": {
     "label": "单文件 exe（全形态内置）",
-    "filename": "wxread-1.0.1-windows-x64.exe",
-    "path": "downloads/wxread-1.0.1-windows-x64.exe",
-    "url": "https://jianghg01.github.io/wxread/downloads/wxread-1.0.1-windows-x64.exe",
-    "sha256": "05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784",
-    "size_bytes": 5232640
+    "filename": "wxread-1.0.0-windows-x64.exe",
+    "path": "downloads/wxread-1.0.0-windows-x64.exe",
+    "url": "https://jianghg01.github.io/wxread/downloads/wxread-1.0.0-windows-x64.exe",
+    "sha256": "63acab1cab74c3aac10a73508610304e71ae6e8a58aaba78e397fa0c6044a5d5",
+    "size_bytes": 5250048
   },
   "requirements": {
     "os": "Windows 10 / 11 x64",

@@ -1,4 +1,4 @@
-# wxread 官网（1.0.1）
+# wxread 官网（1.0.0）
 
 - 公开访问：`https://jianghg01.github.io/wxread/`
 - GitHub 仓库：`https://github.com/jianghg01/wxread`
@@ -13,10 +13,10 @@ site/
 ├─ index.html                                  官网全部页面与样式、脚本
 ├─ assets/wxread-256.png                       品牌图标 / favicon
 ├─ downloads/
-│  ├─ wxread-desktop-1.0.1-windows-x64.zip     桌面版（wxread.exe + README.txt）
-│  ├─ wxread-cli-1.0.1-windows-x64.zip         CLI / TUI 版（wxread.exe + README-CLI.md）
-│  ├─ wxread-agent-1.0.1-windows-x64.zip       AI Agent 版（wxread.exe + SKILL.md + mcp-config.example.json + README.md）
-│  ├─ wxread-1.0.1-windows-x64.exe             单文件 exe（全形态内置）
+│  ├─ wxread-desktop-1.0.0-windows-x64.zip     桌面版（wxread.exe + README.txt）
+│  ├─ wxread-cli-1.0.0-windows-x64.zip         CLI / TUI 版（wxread.exe + README-CLI.md）
+│  ├─ wxread-agent-1.0.0-windows-x64.zip       AI Agent 版（wxread.exe + SKILL.md + mcp-config.example.json + README.md）
+│  ├─ wxread-1.0.0-windows-x64.exe             单文件 exe（全形态内置）
 │  └─ checksums.txt                            全部文件 SHA-256
 ├─ agent.json                                  机器可读清单（版本、下载地址、SHA-256、MCP 配置、安装脚本）
 ├─ llms.txt                                    给 AI Agent / LLM 的纯文本说明与下载表
@@ -45,9 +45,10 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
 
 ## 页面结构（hash 路由）
 
-- `#/home`：首页（Hero、功能、界面示意、下载与全部版本、AI Agent 自动下载、三步上手、兼容与边界、隐私、FAQ）
+- `#/home`：首页（Hero、功能、界面示意、下载与全部版本、AI Agent 自动下载、赞助与支持、三步上手、兼容与边界、隐私、FAQ）
 - `#/home?to=download`：全部版本下载（桌面版 / CLI·TUI 版 / AI Agent 版 / 单文件 exe）
 - `#/home?to=agent`：AI Agent 自动下载与接入
+- `#/home?to=sponsor`：赞助与支持（全功能免费说明、GitHub Sponsors / 爱发电 / 微信赞赏入口占位、非资金支持）
 - `#/docs`：使用文档（快速开始、命令速查、图形界面、AI Agent 接入、数据与缓存、注意事项）
 - `#/changelog`：更新日志与后续版本计划
 - `#/privacy`：隐私说明与免责声明
@@ -60,12 +61,13 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
 2. `agent.json` 内的绝对地址、`llms.txt`、`index.html` 中的 Agent 提示词、安装脚本默认 `BaseUrl` 均按 `https://jianghg01.github.io/wxread` 编写；绑定自定义域名后需全站同步替换该前缀。
 3. 更新版本时同步：`index.html` 版本号/文件大小/SHA-256/更新日志、`agent.json`、`llms.txt`、`downloads/` 文件与 `checksums.txt`、`agent/SKILL.md` 与压缩包内 `SKILL.md`。
 4. 发布前验证：
-   - `shot.py site/index.html`：语法/HTML 完整性 PASS、0 console error、0 破图、无横向溢出；
-   - 本地 HTTP 下全部下载与 agent 文件 200；
+   - 检查 `index.html` 内联 JS 语法（Node）与本地资源/锚点完整性；
+   - 本地 HTTP 下首页、文档、下载文件与 agent 文件全部 200；
+   - 核对 `agent.json`、`llms.txt`、`checksums.txt` 与页面中的文件名、大小、SHA-256 一致；
    - `install.ps1` 在 Windows PowerShell 5.1 实测下载、校验、解压成功。
 
 ## 上线前待确认
 
-- 确认商业模式（当前文案按“全功能免费、无广告 SDK、无内购”表述）。
+- 商业模式：全功能免费、无第三方广告 SDK、无内购；官网与软件内提供自愿赞助入口，当前为占位（GitHub Sponsors / 爱发电 / 微信赞赏真实链接待填写，未编造链接）。
 - 选定许可证后再决定是否在页面/仓库补充“开源”声明；当前未声称开源。
 - 界面展示区为 HTML/CSS 还原的界面示意（虚构示例数据），未使用真实聊天截图。

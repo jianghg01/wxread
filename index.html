@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>wxread — 本地离线微信聊天记录阅读器</title>
-<meta name="description" content="wxread 是一款 Windows 本地离线微信聊天记录阅读器：离线解密本机微信 4.x 数据，查看会话、全文搜索、统计与导出。提供桌面版、CLI/TUI 版与 AI Agent（MCP）版下载；不联网、不登录、不发送消息。">
+<title>wxread — 给 AI Agent 用的本地微信记录阅读器</title>
+<meta name="description" content="wxread 是面向 Windows 与微信 4.x 的本地离线微信聊天记录阅读器。首页复制 AI 安装提示词，即可让 AI Agent 自动下载、校验并接入 CLI / MCP 版；不联网、不登录、不发送消息。">
 <meta name="keywords" content="wxread,微信聊天记录,本地离线阅读,聊天记录备份,Windows工具,聊天记录导出,CLI,TUI,MCP,AI Agent">
-<meta name="theme-color" content="#0f7a55">
+<meta name="theme-color" content="#070b14">
 <meta property="og:type" content="website">
-<meta property="og:title" content="wxread — 本地离线微信聊天记录阅读器">
-<meta property="og:description" content="把微信聊天记录，留在自己电脑里。Windows x64 · 单文件 · 不联网、不登录、不发送消息。">
+<meta property="og:title" content="wxread — 给 AI Agent 用的本地微信记录阅读器">
+<meta property="og:description" content="把微信聊天记录留在自己电脑里。复制 AI 安装提示词，Agent 自动装好 CLI / MCP；不联网、不登录、不发送消息。">
 <link rel="icon" type="image/png" href="assets/wxread-256.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "wxread",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "operatingSystem": "Windows 10, Windows 11",
   "applicationCategory": "UtilitiesApplication",
   "description": "Windows 本地离线微信聊天记录阅读器：离线解密本机微信 4.x 数据，查看会话、全文搜索、统计与导出。",
@@ -442,6 +442,299 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
 .prose code{font-family:var(--mono);font-size:12.5px;background:#e8efe9;border:1px solid #d8e4db;border-radius:5px;padding:1px 6px;color:#1a4b36}
 .prose .divider{border:0;border-top:1px solid var(--line);margin:34px 0}
 
+/* ================================================================
+   Theme refresh: deep navy + cyan / violet AI-tool aesthetic
+   ================================================================ */
+:root{
+  --bg:#070b14; --bg-2:#090f1c; --surface:#0d1628; --surface-2:#111d34;
+  --ink:#f2f6ff; --ink-2:#cbd8ec; --muted:#8ea2be; --faint:#647895;
+  --line:rgba(139,170,255,.17); --line-soft:rgba(139,170,255,.09);
+  --accent:#4fe3ff; --accent-hover:#7deeff; --accent-soft:rgba(79,227,255,.1); --accent-line:rgba(79,227,255,.28);
+  --dark:#050912; --dark-2:#0b1324;
+  --shadow-sm:0 18px 50px -30px rgba(0,0,0,.8);
+  --shadow-md:0 30px 80px -30px rgba(0,0,0,.85);
+}
+html{background:#070b14}
+body{background:#070b14;color:var(--ink)}
+::selection{background:rgba(79,227,255,.28);color:#fff}
+:focus-visible{outline-color:#6fe8ff}
+
+/* Header */
+.site-header{background:rgba(7,11,20,.72);border-bottom:1px solid transparent}
+.site-header.scrolled{background:rgba(7,11,20,.92);border-bottom-color:var(--line)}
+.brand{color:#f4f8ff}
+.brand img{box-shadow:0 6px 18px rgba(79,227,255,.22)}
+.brand-pill{color:#8eeaff;background:rgba(79,227,255,.1);border-color:rgba(79,227,255,.24)}
+.nav a{color:#a9bad3}
+.nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav a.active{color:#7feaff;background:rgba(79,227,255,.1)}
+.menu-btn{background:#0e172a;border-color:var(--line);color:#e7efff}
+
+/* Buttons */
+.btn-primary{background:linear-gradient(135deg,#4be2ff 0%,#6fa5ff 48%,#a182ff 100%);color:#05101e;box-shadow:0 10px 26px -10px rgba(89,172,255,.65);font-weight:800}
+.btn-primary:hover{background:linear-gradient(135deg,#4be2ff 0%,#6fa5ff 48%,#a182ff 100%);filter:brightness(1.08);box-shadow:0 14px 34px -12px rgba(89,172,255,.8)}
+.btn-ghost{background:rgba(16,27,48,.72);color:#e7efff;border-color:rgba(145,175,255,.22)}
+.btn-ghost:hover{background:rgba(27,42,72,.85);border-color:rgba(120,210,255,.38);color:#fff}
+.btn-white{background:#f4f8ff;color:#0a1424}
+.btn-white:hover{background:#fff}
+.btn-outline-light{border-color:rgba(154,184,255,.25);background:rgba(255,255,255,.04);color:#e8f0ff}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:rgba(154,184,255,.42)}
+
+/* Hero */
+.hero{padding:80px 0 26px;background:
+  radial-gradient(1000px 620px at 78% 12%,rgba(93,102,255,.26),transparent 62%),
+  radial-gradient(820px 520px at 10% 12%,rgba(40,208,255,.17),transparent 65%),
+  linear-gradient(180deg,#070b14 0%,#080e1c 100%);border-bottom:1px solid rgba(255,255,255,.04)}
+.hero::before{inset:0;height:auto;background:
+  radial-gradient(760px 420px at 85% 20%,rgba(120,100,255,.18),transparent 65%),
+  radial-gradient(580px 360px at 18% 8%,rgba(64,214,255,.13),transparent 70%)}
+.hero::after{right:-10%;top:-40px;width:62%;height:680px;opacity:.35;
+  background-image:linear-gradient(rgba(120,160,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.12) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(circle at 60% 35%,#000 0%,transparent 70%);
+  mask-image:radial-gradient(circle at 60% 35%,#000 0%,transparent 70%)}
+.hero-grid{gap:54px;padding-bottom:68px}
+.hero-copy{min-width:0}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.01em;color:#b7c8e2;background:rgba(12,21,39,.82);border:1px solid rgba(132,166,255,.22);border-radius:99px;padding:7px 14px 7px 7px;margin-bottom:26px;backdrop-filter:blur(10px)}
+.hero-pill .pill-version{font-family:var(--mono);font-size:11.5px;font-weight:800;color:#07121f;background:linear-gradient(135deg,#5ce8ff,#8d9dff);border-radius:99px;padding:3px 9px;letter-spacing:0}
+.hero h1{font-size:clamp(40px,4.4vw,58px);line-height:1.14;letter-spacing:-.045em;font-weight:800;color:#f6f9ff;margin:0 0 22px}
+.hero-grad{background:linear-gradient(100deg,#5ce8ff 0%,#6d9cff 48%,#b58aff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.hero .lead{font-size:17.5px;line-height:1.85;color:#9fb3cd;margin:0 0 32px;max-width:620px}
+.hero .lead strong{color:#eef4ff;font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:16px}
+.btn-hero-primary,.btn-hero-secondary{height:62px;padding:0 26px;border-radius:16px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.btn-hero-primary{background:linear-gradient(135deg,#4fe4ff 0%,#69a8ff 46%,#9b84ff 100%);color:#04101f;border:1px solid rgba(255,255,255,.3);box-shadow:0 18px 44px -14px rgba(87,169,255,.68),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-hero-primary:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 22px 52px -14px rgba(87,169,255,.85)}
+.btn-hero-primary.copied{background:linear-gradient(135deg,#57f0c4,#5ee0ff);color:#03151a}
+.btn-hero-primary .ic{width:21px;height:21px;stroke-width:2}
+.btn-hero-secondary{background:rgba(13,23,42,.8);color:#e7efff;border:1px solid rgba(143,177,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.btn-hero-secondary:hover{background:rgba(25,39,69,.9);border-color:rgba(131,209,255,.42);transform:translateY(-2px)}
+.hero-prompt-hint{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.65;color:#7287a5;margin:0 0 24px;max-width:580px}
+.hero-prompt-hint i{width:6px;height:6px;border-radius:50%;background:#5ce8ff;box-shadow:0 0 0 4px rgba(92,232,255,.12);margin-top:7px;flex-shrink:0}
+.hero-trust{gap:10px 22px;font-size:13px;font-weight:600;color:#b7c8e0}
+.hero-trust .ic{color:#5ce8ff}
+.hero-visual::before{inset:6% -8% -10% 6%;background:radial-gradient(closest-side,rgba(82,128,255,.32),transparent);filter:blur(20px)}
+.app-win{border:1px solid rgba(140,180,255,.22);border-radius:20px;box-shadow:0 50px 110px -30px rgba(0,0,0,.85),0 0 90px -30px rgba(77,170,255,.45)}
+.app-bar{background:#f4f7fb;border-bottom-color:#e6ecf4}
+.float-card{background:rgba(10,18,34,.9);border:1px solid rgba(114,166,255,.26);box-shadow:0 22px 50px -18px rgba(0,0,0,.75);backdrop-filter:blur(14px);color:#e7efff}
+.float-card strong{color:#f2f7ff}
+.float-card small{color:#8fa6c6}
+.fc-icon{background:rgba(79,227,255,.12);color:#67e8ff}
+
+/* Trust strip */
+.strip{background:rgba(11,19,36,.78);border-color:var(--line);box-shadow:0 24px 60px -30px rgba(0,0,0,.8);backdrop-filter:blur(12px)}
+.strip-item{border-right-color:var(--line-soft)}
+.strip-ic{background:rgba(79,227,255,.1);color:#67e8ff}
+.strip-item b{color:#eef4ff}
+.strip-item span{color:var(--muted)}
+
+/* Sections & cards */
+.section.soft{background:#090f1c;border-top-color:var(--line-soft);border-bottom-color:var(--line-soft)}
+.section-head h2{color:#f4f8ff}
+.section-head p{color:var(--muted)}
+.kicker{color:#66e5ff}
+.feature-card{background:linear-gradient(180deg,rgba(16,28,51,.92),rgba(11,19,36,.92));border-color:var(--line);box-shadow:0 18px 40px -30px rgba(0,0,0,.8)}
+.feature-card:hover{border-color:rgba(98,213,255,.35);box-shadow:0 26px 54px -26px rgba(0,0,0,.9),0 0 0 1px rgba(79,227,255,.08)}
+.feature-ic{background:rgba(79,227,255,.1);color:#67e8ff}
+.feature-card h3{color:#f1f6ff}
+.feature-card p{color:var(--muted)}
+.bento-card{background:var(--surface);border-color:var(--line);box-shadow:0 24px 56px -36px rgba(0,0,0,.8)}
+.bento-card h3{color:#f2f7ff}
+.bento-card>p{color:var(--muted)}
+.showcase-note{color:var(--faint)}
+.sponsor-list{display:grid;gap:9px;margin-top:4px}
+.sponsor-item{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(15,27,48,.65)}
+.sponsor-ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:#67e8ff;flex-shrink:0}
+.sponsor-item b{display:block;font-size:13.5px;color:#eef4ff}
+.sponsor-item small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.sponsor-item .edition-badge{margin-left:auto}
+
+/* Mini UI inside bento cards */
+.mini-ui{background:#0a1324;border-color:var(--line);color:#dbe7fa}
+.mui-searchbar{background:#0f1b30;border-color:var(--line);color:#dbe7fa;box-shadow:none}
+.mui-searchbar .ic{color:#7f95b5}
+.mui-searchbar kbd{background:#16233a;border-color:var(--line);color:#8fa5c4}
+.mui-scope{color:#8fa5c4}
+.mui-hit{background:#0e1a2e;border-color:var(--line-soft)}
+.mui-hit-top b{color:#eaf2ff}
+.mui-hit-top time{color:#6f86a6}
+.mui-hit p{color:#a7b9d2}
+.mui-hit mark{background:rgba(255,214,102,.22);color:#ffe39a}
+.mui-stat-row span{color:#8fa5c4}
+.mui-stat-row b{color:#dbe7fa}
+.mui-bar{background:#17243b}
+.mui-hist{border-top-color:var(--line-soft)}
+.mui-hist-labels{color:#6f86a6}
+.mui-chips span{background:#101b2f;border-color:var(--line);color:#a6b8d2}
+.mui-chips span.on{background:rgba(79,227,255,.1);border-color:var(--accent-line);color:#7feaff}
+.mui-label{color:#8096b5}
+.mui-range{color:#b7c8e0}
+.mui-acc{background:#0e1a2e;border-color:var(--line-soft)}
+.mui-acc.on{border-color:var(--accent-line);background:rgba(79,227,255,.08)}
+.mui-acc b{color:#eaf2ff}
+.mui-acc small{color:#7f95b5}
+.mui-switch{background:#132039;border-color:var(--line);color:#b9cae2}
+
+/* Download */
+.download-shell{background:
+  radial-gradient(720px 380px at 92% 0%,rgba(98,91,255,.3),transparent 64%),
+  radial-gradient(560px 340px at 0% 100%,rgba(42,200,255,.14),transparent 65%),
+  linear-gradient(135deg,#0a1124 0%,#0e1832 52%,#151a42 100%);
+  border:1px solid rgba(130,160,255,.2);box-shadow:0 40px 100px -38px rgba(0,0,0,.85)}
+.dl-kicker{color:#77e8ff}
+.dl-main>p{color:#a9bcd8}
+.dl-badges span{background:rgba(255,255,255,.05);border-color:rgba(150,180,255,.16);color:#b7c9e3}
+.dl-note{color:#849ab8}
+.sha-card{background:rgba(8,15,30,.62);border-color:rgba(130,160,255,.18)}
+.sha-card h3{color:#cfe0f5}
+.sha-row{border-bottom-color:rgba(255,255,255,.07)}
+.sha-row span{color:#8298b8}
+.sha-row b{color:#e6f0ff}
+.sha-label{color:#8298b8}
+.sha-code{background:rgba(4,10,22,.7);border-color:rgba(130,160,255,.15)}
+.sha-code code{color:#9fdcff}
+.copy-btn{background:rgba(255,255,255,.07);border-color:rgba(150,180,255,.18);color:#c6dcf5}
+.side-links a{background:rgba(255,255,255,.045);border-color:rgba(150,180,255,.12);color:#cfe0f5}
+.side-links a:hover{background:rgba(255,255,255,.09)}
+.side-links a span{color:#7f97b8}
+
+/* Edition cards */
+.edition-card{background:var(--surface);border-color:var(--line);box-shadow:0 24px 50px -34px rgba(0,0,0,.8)}
+.edition-card.recommend{border-color:rgba(79,227,255,.36);box-shadow:0 26px 60px -30px rgba(54,194,255,.35),0 0 0 1px rgba(79,227,255,.08);background:linear-gradient(180deg,rgba(18,33,58,.95),rgba(12,21,38,.95))}
+.edition-head h3{color:#f3f7ff}
+.edition-badge{color:#83ebff;background:rgba(79,227,255,.1);border-color:rgba(79,227,255,.25)}
+.edition-card>p{color:var(--muted)}
+.edition-list li{color:var(--ink-2)}
+.edition-list li::before{background:#5fe7ff}
+.edition-meta span{background:rgba(120,160,255,.07);border-color:var(--line);color:#9eb4d2}
+.edition-sha{background:#091223;border-color:var(--line-soft)}
+.edition-sha code{color:#9fdcff}
+.edition-sha .copy-btn{background:#0f1e36;border-color:rgba(79,227,255,.2);color:#78e7ff}
+.edition-sha .copy-btn:hover{background:rgba(79,227,255,.13);color:#9ff0ff}
+.edition-note{color:var(--faint)}
+.edition-card code,.step-card code,.compat-card code,.faq-body code,.steps-note code,.agent-steps code,.doc-section code,.prose code{font-family:var(--mono);background:rgba(120,170,255,.1);border:1px solid rgba(120,170,255,.18);border-radius:5px;color:#9fdcff}
+.doc-section pre code{background:none;border:0;color:inherit}
+
+/* Agent */
+#agent-prompt-top{border-color:rgba(110,170,255,.28) !important;background:radial-gradient(600px 240px at 90% 0%,rgba(123,98,255,.18),transparent 65%),linear-gradient(180deg,rgba(16,28,52,.96),rgba(11,19,36,.96))}
+.agent-card{background:var(--surface);border-color:var(--line)}
+.agent-card h3{color:#f2f7ff}
+.agent-card>p{color:var(--muted)}
+.agent-link{background:#0a1324;border-color:var(--line-soft);color:#dbe7fa}
+.agent-link:hover{border-color:rgba(79,227,255,.35);color:#7feaff}
+.agent-link small{color:var(--faint)}
+.agent-prompt{background:#081120;color:#c7dcf5;border-color:rgba(130,160,255,.18)}
+.agent-prompt .code-copy{background:rgba(255,255,255,.08);color:#bcd0ea}
+.agent-steps li{color:var(--ink-2)}
+.agent-steps li::before{background:rgba(79,227,255,.1);color:#7feaff;border-color:rgba(79,227,255,.25)}
+
+/* Steps */
+.steps-note{background:rgba(79,227,255,.07);border-color:rgba(79,227,255,.2);color:#a9cfe0}
+.step-num{background:rgba(79,227,255,.1);border-color:rgba(79,227,255,.24);color:#7feaff}
+.step-file{background:#0a1324;border-color:rgba(120,160,255,.2);color:#b9cce6}
+.code-block{background:#081120;color:#c7dcf5;border-color:rgba(130,160,255,.16)}
+.code-copy{background:rgba(255,255,255,.08);color:#b6cbe6}
+.code-copy:hover{background:rgba(255,255,255,.15);color:#fff}
+.step-card{background:var(--surface);border-color:var(--line)}
+.step-card h3{color:#f2f7ff}
+.step-card p{color:var(--muted)}
+
+/* Compatibility */
+.compat-card{background:var(--surface);border-color:var(--line)}
+.compat-card h3{color:#f2f7ff}
+.compat-card.bounds h3 .ic{color:#f3b95f}
+.compat-list li{color:var(--ink-2)}
+.compat-list .ok-ic{color:#4fe3c0}
+.compat-list .warn-ic{color:#f3b95f}
+.compat-foot{border-top-color:var(--line-soft);color:var(--muted)}
+
+/* Privacy band */
+.privacy-band{background:
+  radial-gradient(700px 400px at 85% 10%,rgba(88,76,255,.26),transparent 62%),
+  radial-gradient(500px 360px at 10% 100%,rgba(40,200,255,.12),transparent 65%),#050a15;
+  border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
+.privacy-band .lead{color:#a8bcd8}
+.privacy-item{background:rgba(255,255,255,.04);border-color:rgba(145,175,255,.14)}
+.privacy-item b{color:#f0f6ff}
+.privacy-item p{color:#91a8c7}
+.privacy-band .link-light{color:#7feaff;border-bottom-color:rgba(127,234,255,.35)}
+
+/* FAQ */
+.faq-item{background:var(--surface);border-color:var(--line)}
+.faq-item[open]{border-color:rgba(79,227,255,.27);box-shadow:0 20px 44px -30px rgba(0,0,0,.8)}
+.faq-item summary{color:#f1f6ff}
+.faq-item summary .plus{background:rgba(79,227,255,.08);color:#7feaff}
+.faq-item[open] summary .plus{background:rgba(79,227,255,.15)}
+.faq-body{color:var(--muted)}
+
+/* Footer */
+.site-footer{background:#040810;border-top:1px solid rgba(255,255,255,.05)}
+.footer-col h4{color:#cbd9ed}
+.footer-col a,.footer-col button{color:#859dbb}
+.footer-bottom{color:#637896}
+
+/* Inner views & docs */
+.page-hero{background:radial-gradient(600px 260px at 85% 0%,rgba(95,100,255,.16),transparent 65%),linear-gradient(180deg,#0a1222 0%,#070b14 100%);border-bottom-color:var(--line-soft)}
+.page-hero h1{color:#f4f8ff}
+.page-hero p{color:var(--muted)}
+.crumbs{color:var(--muted)}
+.crumbs a{color:#6fe8ff}
+.doc-toc b{color:var(--faint)}
+.doc-toc button{color:var(--muted)}
+.doc-toc button:hover{background:rgba(255,255,255,.06);color:#fff}
+.doc-toc button.active{background:rgba(79,227,255,.1);color:#7feaff}
+.doc-section h2{color:#f2f7ff;border-bottom-color:var(--line-soft)}
+.doc-section h3{color:#eaf2ff}
+.doc-section p,.doc-section li{color:var(--ink-2)}
+.doc-section pre{background:#081120;color:#c7dcf5;border-color:rgba(130,160,255,.16)}
+.table-wrap{background:var(--surface);border-color:var(--line)}
+th{background:#0c162a;color:#a9bfdd;border-bottom-color:var(--line)}
+td{border-bottom-color:var(--line-soft);color:var(--ink-2)}
+td code{background:rgba(120,170,255,.1);border-color:rgba(120,170,255,.18);color:#9fdcff}
+.callout{background:rgba(79,227,255,.07);border-color:rgba(79,227,255,.2);color:#a8cfe0}
+.callout.warn{background:rgba(243,185,95,.08);border-color:rgba(243,185,95,.24);color:#e8c489}
+.log-card{background:var(--surface);border-color:var(--line)}
+.log-ver{color:#f2f7ff}
+.log-tag{color:#7feaff;background:rgba(79,227,255,.1);border-color:rgba(79,227,255,.24)}
+.log-date{color:var(--muted)}
+.log-card li{color:var(--ink-2)}
+.log-sub{color:var(--faint)}
+.roadmap-item{background:var(--surface);border-color:var(--line)}
+.roadmap-item b{color:#7feaff}
+.roadmap-item strong{color:#ecf3ff}
+.roadmap-item p{color:var(--muted)}
+.prose .updated{background:#0c162a;border-color:var(--line);color:var(--muted)}
+.prose p,.prose li{color:var(--ink-2)}
+.prose .divider{border-top-color:var(--line-soft)}
+
+.copy-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:500;background:rgba(8,16,31,.94);color:#dff2ff;border:1px solid rgba(100,215,255,.3);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:0 20px 50px -18px rgba(0,0,0,.8);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.copy-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Legal / personal-use notice */
+.dl-legal{font-size:12px;line-height:1.7;color:#e2bd82;background:rgba(243,185,95,.07);border:1px solid rgba(243,185,95,.18);border-radius:10px;padding:9px 12px;margin:12px 0 0}
+.legal-banner{background:#080d18;border-top:1px solid rgba(243,185,95,.16);padding:22px 0}
+.legal-banner-inner{display:flex;gap:14px;align-items:flex-start}
+.legal-badge{flex-shrink:0;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#f3c777;background:rgba(243,185,95,.1);border:1px solid rgba(243,185,95,.26);border-radius:8px;padding:4px 9px;margin-top:1px}
+.legal-banner p{margin:0;font-size:12.5px;line-height:1.8;color:#91a5c2;max-width:1020px}
+.legal-banner p strong{color:#e8d2a2}
+@media (max-width:680px){
+  .legal-banner{padding:18px 0}
+  .legal-banner-inner{display:block}
+  .legal-badge{display:inline-block;margin-bottom:8px}
+  .legal-banner p{font-size:12px}
+}
+@media (max-width:680px){
+  .hero{padding-top:34px}
+  .hero-pill{font-size:11.5px;padding:6px 11px 6px 6px;margin-bottom:20px}
+  .hero h1{font-size:clamp(34px,10vw,46px);line-height:1.16;margin-bottom:18px}
+  .hero .lead{font-size:15.5px;margin-bottom:24px}
+  .hero-actions{gap:10px;margin-bottom:14px}
+  .hero-actions .btn-hero-primary,.hero-actions .btn-hero-secondary{height:54px;width:100%;flex:1 1 100%;font-size:15.5px;padding:0 16px}
+  .hero-prompt-hint{font-size:12px;margin-bottom:20px}
+  .hero-trust{gap:8px 14px;font-size:12px}
+  .copy-toast{bottom:18px;font-size:12.5px;padding:9px 15px;white-space:normal}
+}
+
 /* ---------- Subtle entrance (content stays visible without JS) ---------- */
 .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -460,7 +753,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
   .fc-2{left:-8px}
 }
 @media (max-width:960px){
-  .nav{position:absolute;top:62px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 50px -18px rgba(10,35,22,.3);z-index:120}
+  .nav{position:absolute;top:62px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;background:#0b1426;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6);z-index:120}
   .site-header.open .nav{display:flex}
   .nav a{padding:11px 14px;font-size:14.5px}
   .menu-btn{display:inline-flex}
@@ -478,7 +771,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
   .doc-wrap{grid-template-columns:1fr;gap:22px;padding-top:32px}
   .doc-toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}
   .doc-toc b{display:none}
-  .doc-toc button{background:#fff;border:1px solid var(--line);padding:7px 12px;font-size:12.5px}
+  .doc-toc button{background:#0b1426;border:1px solid var(--line);padding:7px 12px;font-size:12.5px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
   .section{padding:76px 0}
 }
@@ -543,20 +836,21 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
     <a class="brand" href="#/home" aria-label="wxread 首页">
       <img src="assets/wxread-256.png" alt="wxread 图标" width="34" height="34">
       <span>wxread</span>
-      <span class="brand-pill">1.0.1</span>
+      <span class="brand-pill">1.0.0</span>
     </a>
     <nav class="nav" id="nav" aria-label="主导航">
       <a href="#/home?to=features" data-scroll="features">功能</a>
       <a href="#/home?to=showcase" data-scroll="showcase">界面</a>
       <a href="#/home?to=download" data-scroll="download">下载</a>
       <a href="#/home?to=agent" data-scroll="agent">AI Agent</a>
+      <a href="#/home?to=sponsor" data-scroll="sponsor">赞助</a>
       <a href="#/docs" data-nav="docs">文档</a>
       <a href="#/changelog" data-nav="changelog">更新日志</a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-sm" href="#/home?to=download">
         <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-        下载<span class="hide-sm">&nbsp;v1.0.1</span>
+        下载<span class="hide-sm">&nbsp;v1.0.0</span>
       </a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="nav">
         <svg class="ic ic-md ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -575,28 +869,25 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span>v1.0.1 · Windows x64 · CLI / MCP / AI Agent / 桌面</div>
-        <h1>把微信聊天记录，<br>留在<span class="hl">自己电脑</span>里。</h1>
-        <p class="lead">wxread 是面向 Windows 与微信 4.x 的本地聊天记录阅读器：离线解密本机数据库，查看会话、全文搜索、统计与导出。<strong>不联网、不登录、不发送消息。</strong></p>
-        <div class="hero-agent">
-          <div class="hero-agent-head"><span>核心用法：把这段发给你的 AI Agent</span><span class="edition-badge">一键复制</span></div>
-          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 AI Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制提示词</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
-          <p class="hero-agent-note">复制后直接发给 Codex、Claude Code、Cursor、Trae 等能联网并执行本机命令的 AI Agent，它会自动下载、校验、安装并接入 wxread。</p>
-        </div>
+        <div class="hero-pill"><span class="pill-version">v1.0.0</span><span>Windows x64 正式版 · CLI / MCP / 桌面</span></div>
+        <h1>给 <span class="hero-grad">AI Agent</span> 用的<br>本地微信记录阅读器</h1>
+        <p class="lead">真实本机数据、离线解密、只读查询。<strong>任何能执行命令或接入 MCP 的 AI Agent</strong> 都能直接调用你的微信聊天记录；每个任务都在本机完成，不上传任何内容。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
+          <button class="btn btn-hero-primary" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.0 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" data-copied-label="已复制，直接发给 AI" data-copy-toast="提示词已复制，发给 AI Agent 即可自动安装" aria-label="复制 AI 安装提示词">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <span>复制 AI 安装提示词</span>
+          </button>
+          <a class="btn btn-hero-secondary" href="#/home?to=download">
             <svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-            下载 CLI 版 (1.0.1)
-          </a>
-          <a class="btn btn-ghost btn-lg" href="#/home?to=download">
-            全部版本与通用提示词
-            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            手动下载 Windows 版
           </a>
         </div>
+        <p class="hero-prompt-hint"><i></i>复制后发给 Codex、Claude Code、Cursor、Trae 等能联网并执行本机命令的 AI Agent，自动下载、校验 SHA-256、安装并接入 MCP。</p>
         <ul class="hero-trust">
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>不发起外部网络请求</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>原库只读，不修改微信数据</li>
-          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>CLI / TUI / MCP / 桌面同一 exe 内置</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>全部功能免费 · 无内购、无广告 SDK</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>不限 AI 客户端</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>本地优先，数据留在本机</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Windows 1.0.0 已发布 · 全形态同一 exe</li>
         </ul>
       </div>
 
@@ -919,36 +1210,37 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
       <div class="agent-card" id="agent-prompt-top" style="margin-bottom:22px;border-color:var(--accent-line)">
         <div class="edition-head"><h3>AI Agent 通用提示词</h3><span class="edition-badge">复制即用 · 任意 Agent</span></div>
         <p>把下面这段话发给任意支持联网与终端执行的 AI Agent（Codex、Claude Code、Cursor、Trae、OpenClaw 等）：它会自动下载、校验并安装 wxread CLI 版，再接入本机 MCP 客户端。</p>
-        <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 AI Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
+        <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.0 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 AI Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.0 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
         <p class="edition-note" style="margin:0">提示词已包含下载、SHA-256 校验、安装、微信初始化、MCP 接入与只读安全边界；Agent 也可直接读取 <a href="agent.json" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">agent.json</a> 或运行 <a href="agent/install.ps1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">install.ps1</a>。</p>
       </div>
       <div class="download-shell reveal">
         <div class="dl-main">
           <div class="dl-kicker"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>DOWNLOAD · WINDOWS X64</div>
-          <h2>下载 wxread 1.0.1</h2>
+          <h2>下载 wxread 1.0.0</h2>
           <p>AI 操作优先：首选 CLI 版（命令行 + TUI + MCP，同一 exe 内置），适合直接交给 AI Agent 与脚本调用；AI Agent 版附 SKILL.md 与 MCP 配置示例；桌面版与单文件 exe 作为图形界面备用。全功能免费，无内购、无广告 SDK、无需注册账号。</p>
           <div class="dl-badges">
-            <span>版本 1.0.1</span>
-            <span>CLI 版 2.33 MB · 核心</span>
+            <span>版本 1.0.0</span>
+            <span>CLI 版 2.34 MB · 核心</span>
             <span>Agent 版 2.34 MB · MCP 配套</span>
-            <span>桌面版 2.33 MB · 备用</span>
+            <span>桌面版 2.34 MB · 备用</span>
             <span>Windows 10 / 11 x64</span>
             <span>发布日期 2026-12-31</span>
           </div>
           <div class="dl-actions">
-            <a class="btn btn-white btn-lg" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
+            <a class="btn btn-white btn-lg" href="downloads/wxread-cli-1.0.0-windows-x64.zip" download>
               <svg class="ic ic-md" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
               下载 CLI 版 (.zip)
             </a>
-            <a class="btn btn-outline-light btn-lg" href="downloads/wxread-agent-1.0.1-windows-x64.zip" download>AI Agent 版（2.34 MB）</a>
+            <a class="btn btn-outline-light btn-lg" href="downloads/wxread-agent-1.0.0-windows-x64.zip" download>AI Agent 版（2.34 MB）</a>
           </div>
           <p class="dl-note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>当前版本未做代码签名，Windows SmartScreen 或安全软件可能提示未知发布者。请先核对各卡片下方的 SHA-256 校验值，确认文件一致后再选择“仍要运行”。</p>
+          <p class="dl-legal"><strong>仅限个人合法使用：</strong>只可用于读取你本人在自己设备上有权访问的微信数据；严禁读取他人数据、未经授权访问、破解或绕过平台风控、商业转售及其他违法用途。</p>
         </div>
         <div class="dl-side">
           <div class="sha-card">
             <h3><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>版本与校验入口</h3>
             <div class="sha-rows">
-              <div class="sha-row"><span>当前版本</span><b>1.0.1（2026-12-31）</b></div>
+              <div class="sha-row"><span>当前版本</span><b>1.0.0（2026-12-31）</b></div>
               <div class="sha-row"><span>提供版本</span><b>CLI/TUI 版 · AI Agent 版 · 桌面版 · 单文件 exe</b></div>
               <div class="sha-row"><span>系统要求</span><b>Windows 10 / 11 x64 · 微信 4.x</b></div>
               <div class="sha-row"><span>内核</span><b>同一 wxread.exe · 单文件免安装</b></div>
@@ -973,15 +1265,15 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
             <li><code>wxread.exe mcp</code>：供 AI Agent 调用的 12 个只读 MCP 工具</li>
             <li>压缩包内含 wxread.exe 与 README-CLI.md 命令速查</li>
           </ul>
-          <div class="edition-meta"><span>wxread-cli-1.0.1-windows-x64.zip</span><span>2.33 MB</span><span>2,446,721 字节</span></div>
+          <div class="edition-meta"><span>wxread-cli-1.0.0-windows-x64.zip</span><span>2.34 MB</span><span>2,450,775 字节</span></div>
           <div class="edition-sha">
-            <code>adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683</code>
-            <button class="copy-btn" type="button" data-copy="adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683" aria-label="复制 CLI 版 SHA-256">
+            <code>8727c781fc14d568041f76f30162c336af6f897b56035d230abdf31f19af2f76</code>
+            <button class="copy-btn" type="button" data-copy="8727c781fc14d568041f76f30162c336af6f897b56035d230abdf31f19af2f76" aria-label="复制 CLI 版 SHA-256">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
             </button>
           </div>
           <div class="edition-actions">
-            <a class="btn btn-primary" href="downloads/wxread-cli-1.0.1-windows-x64.zip" download>
+            <a class="btn btn-primary" href="downloads/wxread-cli-1.0.0-windows-x64.zip" download>
               <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
               下载 CLI / TUI 版 (.zip)
             </a>
@@ -997,15 +1289,15 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
             <li>mcp-config.example.json：Claude Desktop / Cursor / Trae / Codex 等客户端可参考</li>
             <li>支持让 AI Agent 读取 agent.json 自动下载、校验并安装</li>
           </ul>
-          <div class="edition-meta"><span>wxread-agent-1.0.1-windows-x64.zip</span><span>2.34 MB</span><span>2,449,481 字节</span></div>
+          <div class="edition-meta"><span>wxread-agent-1.0.0-windows-x64.zip</span><span>2.34 MB</span><span>2,453,534 字节</span></div>
           <div class="edition-sha">
-            <code>f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0</code>
-            <button class="copy-btn" type="button" data-copy="f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0" aria-label="复制 Agent 版 SHA-256">
+            <code>e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca</code>
+            <button class="copy-btn" type="button" data-copy="e6ea000feb427e00c0f32cc5b677780c89bdb579d6be8aaa84bb133219501eca" aria-label="复制 Agent 版 SHA-256">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
             </button>
           </div>
           <div class="edition-actions">
-            <a class="btn btn-primary" href="downloads/wxread-agent-1.0.1-windows-x64.zip" download>
+            <a class="btn btn-primary" href="downloads/wxread-agent-1.0.0-windows-x64.zip" download>
               <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
               下载 AI Agent 版 (.zip)
             </a>
@@ -1021,15 +1313,15 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
             <li>包含图形界面、命令行、TUI、快照、MCP 全部能力</li>
             <li>压缩包内含 wxread.exe 与桌面版说明</li>
           </ul>
-          <div class="edition-meta"><span>wxread-desktop-1.0.1-windows-x64.zip</span><span>2.33 MB</span><span>2,446,913 字节</span></div>
+          <div class="edition-meta"><span>wxread-desktop-1.0.0-windows-x64.zip</span><span>2.34 MB</span><span>2,450,945 字节</span></div>
           <div class="edition-sha">
-            <code>b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d</code>
-            <button class="copy-btn" type="button" data-copy="b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d" aria-label="复制桌面版 SHA-256">
+            <code>f0c63bfe40581101651a3994122de46ed40c02b3540a264537a43f2857a00233</code>
+            <button class="copy-btn" type="button" data-copy="f0c63bfe40581101651a3994122de46ed40c02b3540a264537a43f2857a00233" aria-label="复制桌面版 SHA-256">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
             </button>
           </div>
           <div class="edition-actions">
-            <a class="btn btn-primary" href="downloads/wxread-desktop-1.0.1-windows-x64.zip" download>
+            <a class="btn btn-primary" href="downloads/wxread-desktop-1.0.0-windows-x64.zip" download>
               <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
               下载桌面版 (.zip)
             </a>
@@ -1044,17 +1336,17 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
             <li>双击打开界面，命令行加参数使用其他形态</li>
             <li>独立快照不单独分发：由 <code>wxread snapshot</code> 在本机生成</li>
           </ul>
-          <div class="edition-meta"><span>wxread-1.0.1-windows-x64.exe</span><span>4.99 MB</span><span>5,232,640 字节</span></div>
+          <div class="edition-meta"><span>wxread-1.0.0-windows-x64.exe</span><span>5.01 MB</span><span>5,250,048 字节</span></div>
           <div class="edition-sha">
-            <code>05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784</code>
-            <button class="copy-btn" type="button" data-copy="05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784" aria-label="复制单文件 exe SHA-256">
+            <code>63acab1cab74c3aac10a73508610304e71ae6e8a58aaba78e397fa0c6044a5d5</code>
+            <button class="copy-btn" type="button" data-copy="63acab1cab74c3aac10a73508610304e71ae6e8a58aaba78e397fa0c6044a5d5" aria-label="复制单文件 exe SHA-256">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span>
             </button>
           </div>
           <div class="edition-actions">
-            <a class="btn btn-primary" href="downloads/wxread-1.0.1-windows-x64.exe" download>
+            <a class="btn btn-primary" href="downloads/wxread-1.0.0-windows-x64.exe" download>
               <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
-              下载单文件 exe（4.99 MB）
+              下载单文件 exe（5.01 MB）
             </a>
           </div>
           <p class="edition-note">三个压缩包内是同一个 wxread.exe，只是随包说明与 Agent 配套文件不同；可按使用习惯选择。</p>
@@ -1075,9 +1367,9 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         <div class="agent-card reveal">
           <h3>直接复制给 AI Agent</h3>
           <p>把下面这段话发给支持联网与终端执行的 AI Agent（Codex、Claude Code、Cursor Agent 等）：</p>
-          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.1 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
+          <div class="agent-prompt"><button class="code-copy" type="button" data-copy-code="请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.0 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。" aria-label="复制 Agent 通用提示词"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.cli 下载 wxread 1.0.0 CLI 版并用 sha256 校验，解压到 %LOCALAPPDATA%\wxread，执行 wxread.exe init，再按 mcp 字段和 agent_skill 接入本机 MCP 客户端。优先用 CLI/MCP 只读查询本机微信记录，不上传聊天内容。</span></div>
           <p style="margin-bottom:8px">或让 Agent 直接运行官网安装脚本：</p>
-          <div class="code-block"><button class="code-copy" type="button" data-copy-code="powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent" aria-label="复制安装命令"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</span></div>
+          <div class="code-block"><button class="code-copy" type="button" data-copy-code="powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli" aria-label="复制安装命令"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>复制</span></button><span class="code-text">powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</span></div>
           <div class="agent-links">
             <a class="agent-link" href="agent.json" target="_blank" rel="noopener">agent.json<small>/wxread/agent.json</small></a>
             <a class="agent-link" href="agent/install.ps1" target="_blank" rel="noopener">install.ps1<small>/wxread/agent/install.ps1</small></a>
@@ -1088,7 +1380,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         <div class="agent-card reveal">
           <h3>三步完成 Agent 接入</h3>
           <ol class="agent-steps">
-            <li><span>Agent 读取 <code>agent.json</code>，按 <code>packages.agent</code> 获取下载地址与 SHA-256，下载并校验压缩包。</span></li>
+            <li><span>Agent 读取 <code>agent.json</code>，按 <code>packages.cli</code> 获取下载地址与 SHA-256，下载并校验 CLI 版压缩包。</span></li>
             <li><span>解压到 <code>%LOCALAPPDATA%\wxread</code>，保持电脑版微信已登录运行并执行一次 <code>wxread.exe init</code>。</span></li>
             <li><span>在 MCP 客户端配置 <code>command</code> 为 wxread.exe 绝对路径、<code>args</code> 为 <code>["mcp"]</code>；Agent 即可调用 12 个只读工具。</span></li>
           </ol>
@@ -1102,6 +1394,54 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
   }
 }</span></div>
           <p class="edition-note">MCP 服务只通过标准输入/输出与本机 Agent 通信，不监听端口、不联网、不修改微信原库；工具清单与参数见 <a href="agent/SKILL.md" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">SKILL.md</a>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsor -->
+  <section class="section" id="sponsor" style="padding-top:0;padding-bottom:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Support wxread</span>
+        <h2>全部功能免费，赞助完全自愿。</h2>
+        <p>不设付费墙、不卖功能、不接第三方广告 SDK，也不收集聊天数据。如果 wxread 对你有帮助，欢迎通过以下方式支持它持续更新。</p>
+      </div>
+      <div class="agent-grid">
+        <div class="agent-card reveal">
+          <h3>赞助与打赏</h3>
+          <p>赞助用于后续微信版本兼容维护、测试设备与发布打包；不影响任何功能，也不提供付费特权。</p>
+          <div class="sponsor-list">
+            <div class="sponsor-item">
+              <span class="sponsor-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-7-10a4 4 0 017-2.65A4 4 0 0119 11c0 5.65-7 10-7 10z"/></svg></span>
+              <div><b>GitHub Sponsors</b><small>每月或一次性赞助</small></div>
+              <span class="edition-badge">即将开放</span>
+            </div>
+            <div class="sponsor-item">
+              <span class="sponsor-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v18M17 7H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H7"/></svg></span>
+              <div><b>爱发电</b><small>一次性支持</small></div>
+              <span class="edition-badge">即将开放</span>
+            </div>
+            <div class="sponsor-item">
+              <span class="sponsor-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 20h2M20 14h-1"/></svg></span>
+              <div><b>微信赞赏</b><small>扫码赞赏</small></div>
+              <span class="edition-badge">即将开放</span>
+            </div>
+          </div>
+          <p class="edition-note">赞助链接准备中；当前页面不发起任何赞助请求。软件内同样只展示本地静态赞助入口，点击后才会在系统浏览器打开外部页面。</p>
+        </div>
+        <div class="agent-card reveal">
+          <h3>非资金支持</h3>
+          <p>关注、反馈与分享同样重要：</p>
+          <ul class="edition-list">
+            <li>在 GitHub 提交 Issue，附上微信版本、系统版本与复现步骤</li>
+            <li>把 wxread 分享给需要本地备份和检索聊天记录的朋友</li>
+            <li>告诉我们优先需要适配的微信版本或使用场景</li>
+          </ul>
+          <div class="edition-actions" style="margin-top:16px">
+            <a class="btn btn-primary" href="https://github.com/jianghg01/wxread" target="_blank" rel="noopener">前往 GitHub 仓库</a>
+          </div>
+          <p class="edition-note">wxread 不通过出售或上传用户数据获利；聊天数据始终留在本机。</p>
         </div>
       </div>
     </div>
@@ -1147,7 +1487,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
       <div class="section-head reveal">
         <span class="kicker">Compatibility</span>
         <h2>先说清楚它能做什么，不能做什么。</h2>
-        <p>我们更愿意把边界写在前面：以下内容基于 1.0.1 的真实测试结果，不把未验证的能力写成“已支持”。</p>
+        <p>我们更愿意把边界写在前面：以下内容基于 1.0.0 的真实测试结果，不把未验证的能力写成“已支持”。</p>
       </div>
       <div class="compat-grid">
         <div class="compat-card reveal">
@@ -1182,7 +1522,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
   <section class="privacy-band" id="privacy">
     <div class="container privacy-grid">
       <div class="reveal">
-        <span class="kicker" style="color:#8fe0bc">Privacy First</span>
+        <span class="kicker" style="color:#7feaff">Privacy First</span>
         <h2>你的聊天记录，<br>只属于你。</h2>
         <p class="lead">隐私不是一句口号，而是 wxread 的架构前提：没有云端、没有账号、没有遥测，连外部网络请求都不需要发起。</p>
         <a class="link-light" href="#/privacy">阅读完整隐私说明与免责声明 <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -1223,7 +1563,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
         </details>
         <details class="faq-item">
           <summary>wxread 收费吗？有广告吗？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-          <div class="faq-body"><p>当前 1.0.1 版本全功能免费，无内购、无广告 SDK、无需注册账号。后续版本计划以更新日志中的路线图为准，不会通过出售或上传用户数据获利。</p></div>
+          <div class="faq-body"><p>当前 1.0.0 版本全功能免费，无内购、无第三方广告 SDK、无需注册账号。软件内只有一个本地静态赞助入口，点击后才会在系统浏览器打开外部赞助页面；不收集聊天数据，也不会通过出售或上传用户数据获利。</p></div>
         </details>
         <details class="faq-item">
           <summary>CLI 版、AI Agent 版、桌面版有什么区别？<span class="plus"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -1252,7 +1592,7 @@ td code{font-family:var(--mono);font-size:12px;color:#145c42;background:#edf3ee;
     <div class="container">
       <div class="crumbs"><a href="#/home">首页</a><span>/</span><span>使用文档</span></div>
       <h1>使用文档</h1>
-      <p>从首次初始化到日常阅读、导出与快照。wxread 1.0.1 适用于 Windows 10 / 11 x64 与微信 4.x，全部操作均在本机完成。</p>
+      <p>从首次初始化到日常阅读、导出与快照。wxread 1.0.0 适用于 Windows 10 / 11 x64 与微信 4.x，全部操作均在本机完成。</p>
     </div>
   </section>
   <div class="container doc-wrap">
@@ -1369,7 +1709,7 @@ wxread init --db-dir "D:\WeChatData\xwechat_files\&lt;账号&gt;\db_storage"</co
           <li>纯文本入口：<a href="llms.txt" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">llms.txt</a>，列出全部版本下载与校验值。</li>
         </ul>
         <pre><code># 让 Agent 运行安装脚本（-Edition 可选 desktop / cli / agent）
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pre>
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</code></pre>
         <div class="callout">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
           <p>Agent 只能读取你本机有权访问的数据；它写入的导出文件与快照是明文，保存位置需由你确认。首次使用前请让 Agent 提示你保持电脑版微信已登录并运行，再执行 <code>wxread.exe init</code>。</p>
@@ -1426,44 +1766,28 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
   <div class="container" style="padding:48px 0 96px">
     <article class="log-card reveal">
       <div class="log-head">
-        <span class="log-ver">v1.0.1</span>
-        <span class="log-tag">MCP 与多形态下载</span>
-        <span class="log-date">2026-12-31</span>
-      </div>
-      <ul>
-        <li>新增 <code>wxread mcp</code>：本地 stdio MCP（Model Context Protocol）服务，向 AI Agent 提供 12 个只读工具：status、list_accounts、list_sessions、search_messages、get_history、get_stats、list_members、list_unread、list_favorites、list_contacts、export_chat、create_snapshot。</li>
-        <li>官网提供三种版本包公开下载：桌面版、CLI / TUI 版、AI Agent 版（含 SKILL.md 与 MCP 配置示例）；保留单文件 exe，所有形态内置。</li>
-        <li>新增机器可读清单 <code>agent.json</code>、<code>llms.txt</code> 与安装脚本 <code>agent/install.ps1</code>，支持 AI Agent 自动读取清单、下载、校验 SHA-256、解压并完成 MCP 接入。</li>
-        <li>MCP 服务不监听端口、不联网、不修改微信原库；所有工具复用 wxread 自身的只读命令，调用结果只返回给当前本机客户端。</li>
-        <li>实测：MCP 初始化、工具列表与全部 12 个工具逐项调用通过；<code>cargo test</code> 20 项通过（1 项需本机数据的冒烟测试默认忽略）。</li>
-        <li>发布物：桌面版 / CLI 版 / Agent 版压缩包与单文件 exe，附 SHA-256 校验值（<code>downloads/checksums.txt</code>）。</li>
-      </ul>
-    </article>
-
-    <article class="log-card reveal">
-      <div class="log-head">
         <span class="log-ver">v1.0.0</span>
-        <span class="log-tag">首个正式版本</span>
+        <span class="log-tag">首个正式版本 · 全功能免费</span>
         <span class="log-date">2026-12-31</span>
       </div>
       <ul>
-        <li>离线解密本机微信 4.x SQLCipher 数据库，兼容微信 4.1+ 的密钥混淆形式，并用数据库首页 HMAC 校验密钥。</li>
-        <li>本地图形界面：会话与未读、类型筛选、全局搜索与“搜本聊”、消息定位高亮、图片/语音/视频预览、聊天统计、阅读设置。</li>
-        <li>多账号支持：自动扫描本机登录过的微信账号，显示活跃时间与密钥就绪状态，一键切换并记住选择；密钥与缓存按账号隔离。</li>
-        <li>导出：TXT / Markdown / JSON / HTML，HTML 将解密图片以 data URI 内嵌；支持多会话批量导出、13 组消息类型筛选与起止日期。</li>
-        <li>独立快照：将明文数据库、可选附件与清单归档，换机或无密钥环境也可离线打开阅读。</li>
-        <li>命令行与 TUI：会话、历史、搜索、统计、导出、联系人、群成员、收藏、未读与增量新消息。</li>
-        <li>全量基线审计：修复明文快照离线阅读、多账号缓存隔离、图片密钥校验、导出与界面状态等 7 类问题；20 项单元测试通过。</li>
-        <li>发布物：<code>wxread.exe</code>（Windows x64，单文件）与压缩包，附 SHA-256 校验值。</li>
+        <li>离线解密本机微信 4.x SQLCipher 数据库，兼容微信 4.1+ 的密钥混淆形式，并用数据库首页 HMAC 校验密钥；支持多账号扫描、一键切换与按账号隔离密钥/缓存。</li>
+        <li>本地图形界面：会话与未读、类型筛选、全局搜索与“搜本聊”、消息定位高亮、图片/语音/视频预览、聊天统计、阅读设置、多会话导出与独立快照。</li>
+        <li>命令行、TUI 与本地 MCP：<code>wxread mcp</code> 提供 12 个只读工具，不监听端口、不联网、不修改微信原库；同一 exe 内置桌面 GUI、CLI、TUI、独立快照与 MCP 服务。</li>
+        <li>导出 TXT / Markdown / JSON / HTML（HTML 内嵌解密图片），支持 13 组消息类型筛选、起止日期与多会话批量导出；独立快照可在无密钥环境离线打开。</li>
+        <li>全功能免费：不设付费墙、不卖功能、不接第三方广告 SDK、不收集聊天数据。图形界面侧栏与官网提供自愿赞助入口，默认不发起网络请求，点击安全 https 链接才打开外部页面。</li>
+        <li>新增 <code>sponsor.json</code> 配置与 <code>/api/sponsor</code> 接口；后端校验并过滤非 https 或不完整的赞助渠道，未配置链接时显示“赞助通道即将开放”。</li>
+        <li>发布物：桌面版 / CLI 版 / Agent 版压缩包与单文件 exe，以及 <code>agent.json</code>、<code>llms.txt</code>、安装脚本与 SHA-256 校验值。</li>
+        <li>实测：<code>cargo test</code> 22 项通过（1 项需本机数据的冒烟测试默认忽略）；界面服务、赞助接口、官网展示、下载校验与安装脚本验证通过。</li>
       </ul>
     </article>
 
     <div class="log-sub reveal">后续计划</div>
     <div class="roadmap-grid reveal">
-      <div class="roadmap-item"><b>v1.1.0</b><strong>安全与易用性</strong><p>本机敏感文件接入系统凭据加密，加密归档与增量快照，导出进度与取消；增量状态按账号隔离与缓存跨进程文件锁。</p></div>
-      <div class="roadmap-item"><b>v1.2.0</b><strong>搜索与性能</strong><p>SQLite FTS5 全文索引，类型 49 子类型 SQL 化过滤，大账号性能优化。</p></div>
-      <div class="roadmap-item"><b>v1.3.0</b><strong>跨平台与发布工程</strong><p>macOS / Linux 只读路径，安装包与自动更新，英文文档与 Windows CI。</p></div>
-      <div class="roadmap-item"><b>v1.4.0</b><strong>报告与集成</strong><p>定时报告模板、更多 MCP 工具与客户端接入示例、导出格式扩展。</p></div>
+      <div class="roadmap-item"><strong>安全与易用性</strong><p>本机敏感文件接入系统凭据加密，加密归档与增量快照，导出进度与取消；增量状态按账号隔离与缓存跨进程文件锁。</p></div>
+      <div class="roadmap-item"><strong>搜索与性能</strong><p>SQLite FTS5 全文索引，类型 49 子类型 SQL 化过滤，大账号性能优化。</p></div>
+      <div class="roadmap-item"><strong>跨平台与发布工程</strong><p>macOS / Linux 只读路径，安装包与自动更新，英文文档与 Windows CI。</p></div>
+      <div class="roadmap-item"><strong>报告与集成</strong><p>定时报告模板、更多 MCP 工具与客户端接入示例、导出格式扩展。</p></div>
     </div>
     <div class="callout" style="margin-top:22px">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
@@ -1482,8 +1806,12 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
     </div>
   </section>
   <div class="container prose">
-    <span class="updated">更新日期：2026-12-31 · 适用于 wxread 1.0.1</span>
+    <span class="updated">更新日期：2026-12-31 · 适用于 wxread 1.0.0</span>
     <p>wxread（下称“本软件”）是一款运行在用户本人 Windows 电脑上的本地微信聊天记录阅读工具。本说明解释本软件如何处理数据，以及使用本软件时的责任边界。使用本软件即表示你已阅读并理解本说明。</p>
+    <div class="callout warn">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      <p><strong>仅限个人合法使用：</strong>本软件仅用于读取你本人在自己设备上有权访问的微信数据。严禁读取他人设备或数据、未经授权访问、破解或绕过平台风控、批量抓取或出售他人信息、诈骗、骚扰及其他违法违规用途。违规使用产生的一切法律责任由使用者自行承担。</p>
+    </div>
 
     <h2>一、我们如何处理数据</h2>
     <ul>
@@ -1508,26 +1836,35 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
     <ul>
       <li>本软件内嵌语音解码器 <code>silkdec</code>，仅用于将微信语音数据转换为 WAV 供本地播放。</li>
       <li>对于微信 4.x 的 <code>wxgf</code> 封装图片，本软件可能调用你本机已安装的 <code>ffmpeg</code> 进行首帧转码；本软件不随包附带 ffmpeg。</li>
-      <li>本软件不集成广告、统计、崩溃上报或任何第三方 SDK。</li>
+      <li>本软件不集成第三方广告、统计、崩溃上报 SDK。软件内仅提供本地静态赞助入口；只有你主动点击时，才会通过系统浏览器打开外部赞助页面，wxread 不会上传聊天记录、数据库或密钥。</li>
     </ul>
 
-    <h2>四、免责声明与使用边界</h2>
+    <h2>四、仅限合法个人使用与免责声明</h2>
     <ol>
+      <li><strong>仅限个人合法使用：</strong>本软件只可用于读取你本人在自己设备上有权访问的微信数据，仅限个人学习、日常查看与合法备份等正当用途，不得用于任何非法目的。</li>
+      <li><strong>禁止的用途：</strong>严禁使用本软件读取他人设备或他人聊天记录、未经授权访问他人数据、破解或绕过平台风控及安全机制、批量抓取或出售个人信息、商业转售、诈骗、骚扰、敲诈、侵犯隐私，或从事其他违反所在地法律法规及平台规则的行为。</li>
       <li>本软件是本地离线只读工具，不实现微信私有协议，不登录微信、不发送消息、不自动回复，不提供远程读取、破解或绕过平台风控的能力。</li>
-      <li>本软件仅用于读取你本人设备上、你本人有权访问的数据。请勿用于读取他人设备或未经授权的数据，不得违反所在地法律法规。</li>
       <li>“微信”等名称仅用于说明数据格式兼容性。本软件为独立第三方工具，与腾讯公司无任何关联，未获腾讯授权或认可，不使用腾讯或微信官方标识。</li>
       <li>本软件当前版本未进行代码签名，可能被 Windows SmartScreen 或安全软件提示为未知发布者；请从可信来源获取发布文件，并在运行前核对 SHA-256 校验值。</li>
-      <li>使用第三方工具读取微信本地数据可能涉及微信服务条款等平台规则，相关风险由使用者自行评估与承担。在法律允许的最大范围内，因使用本软件产生的任何直接或间接损失，由使用者自行承担。</li>
+      <li>使用第三方工具读取微信本地数据可能涉及微信服务条款等平台规则，相关风险由使用者自行评估与承担。如你不同意上述声明，请立即停止使用并删除本软件。在法律允许的最大范围内，因使用本软件或违规使用产生的任何直接或间接损失及法律责任，均由使用者自行承担。</li>
     </ol>
 
     <h2>五、说明变更</h2>
-    <p>本说明可能随版本更新而调整，最新版本以本页面为准。wxread 1.0.1 的说明生效日期为 2026-12-31。后续将在 GitHub 仓库提供 Issues 等反馈入口。</p>
+    <p>本说明可能随版本更新而调整，最新版本以本页面为准。wxread 1.0.0 的说明生效日期为 2026-12-31。后续将在 GitHub 仓库提供 Issues 等反馈入口。</p>
     <hr class="divider">
     <p style="font-size:13px;color:var(--muted)">如需了解具体功能与已知限制，请查看 <a href="#/docs" style="color:var(--accent);font-weight:600">使用文档</a> 或返回 <a href="#/home" style="color:var(--accent);font-weight:600">首页</a>。</p>
   </div>
 </div>
 
 </main>
+
+<!-- ===================== Legal Notice ===================== -->
+<section class="legal-banner" aria-label="使用声明">
+  <div class="container legal-banner-inner">
+    <span class="legal-badge">使用声明</span>
+    <p><strong>wxread 仅限个人合法使用。</strong>本软件只可用于读取你本人在自己设备上有权访问的微信数据；严禁用于读取他人设备或数据、未经授权访问、破解或绕过平台风控、批量抓取他人信息、商业转售、诈骗、骚扰或其他任何违法违规用途。使用前请自行确认符合所在地法律法规及平台规则；如不同意本声明，请立即停止使用并删除本软件，因违规使用产生的一切责任由使用者自行承担。</p>
+  </div>
+</section>
 
 <!-- ===================== Footer ===================== -->
 <footer class="site-footer">
@@ -1537,7 +1874,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
         <a class="brand" href="#/home" aria-label="wxread 首页">
           <img src="assets/wxread-256.png" alt="wxread 图标" width="34" height="34">
           <span>wxread</span>
-          <span class="brand-pill">1.0.1</span>
+          <span class="brand-pill">1.0.0</span>
         </a>
         <p>Windows 本地离线微信聊天记录阅读器。不联网、不登录、不发送消息，把数据留在你自己的电脑里。</p>
       </div>
@@ -1546,8 +1883,9 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
         <ul>
           <li><a href="#/home?to=features">功能特性</a></li>
           <li><a href="#/home?to=showcase">界面一览</a></li>
-          <li><a href="#/home?to=download">下载 1.0.1（全部版本）</a></li>
+          <li><a href="#/home?to=download">下载 1.0.0（全部版本）</a></li>
           <li><a href="#/home?to=agent">AI Agent 接入</a></li>
+          <li><a href="#/home?to=sponsor">赞助与支持</a></li>
           <li><a href="#/changelog">更新日志</a></li>
         </ul>
       </div>
@@ -1578,6 +1916,8 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
     </div>
   </div>
 </footer>
+
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -1714,17 +2054,26 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
     }
     return Promise.resolve(fallbackCopy(text));
   }
+  function showToast(message) {
+    var toast = document.getElementById('copyToast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toast._toastTimer);
+    toast._toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
   function flashCopied(btn) {
     var label = btn.querySelector('span');
     if (!label) return;
     var old = label.textContent;
+    var copiedLabel = btn.getAttribute('data-copied-label') || '已复制';
     btn.classList.add('copied');
-    label.textContent = '已复制';
+    label.textContent = copiedLabel;
     clearTimeout(btn._copyTimer);
     btn._copyTimer = setTimeout(function () {
       btn.classList.remove('copied');
       label.textContent = old;
-    }, 1600);
+    }, 1900);
   }
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('[data-copy],[data-copy-code]') : null;
@@ -1732,7 +2081,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition agent</code></pr
     var text = btn.getAttribute('data-copy') || btn.getAttribute('data-copy-code') || '';
     if (!text) return;
     copyText(text).then(function (ok) {
-      if (ok) flashCopied(btn);
+      if (ok) {
+        flashCopied(btn);
+        showToast(btn.getAttribute('data-copy-toast') || '已复制到剪贴板');
+      }
     });
   });
 
