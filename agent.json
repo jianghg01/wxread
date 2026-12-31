@@ -10,7 +10,7 @@
   "llms_txt": "https://jianghg01.github.io/wxread/llms.txt",
   "agent_skill": "https://jianghg01.github.io/wxread/agent/SKILL.md",
   "install_script": "https://jianghg01.github.io/wxread/agent/install.ps1",
-  "agent_prompt": "请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.agent 下载 wxread 1.0.1 Agent 版，校验 SHA-256 后解压到 %LOCALAPPDATA%\\wxread，再按 mcp 字段把 wxread 接入本机 MCP 客户端。",
+  "agent_prompt": "请读取 https://jianghg01.github.io/wxread/agent.json 和 https://jianghg01.github.io/wxread/agent/SKILL.md，帮我安装并接入 wxread 1.0.1 AI Agent 版：按 packages.agent 的 url 下载压缩包，用 sha256 校验后解压到 %LOCALAPPDATA%\\wxread（下载失败可运行 agent/install.ps1 -Edition agent）；保持电脑版微信已登录运行并执行 wxread.exe init，再按 mcp 字段把 wxread.exe mcp 接入本机 MCP 客户端。之后用 wxread 的只读工具查询、搜索、统计或导出我本机有权访问的微信聊天记录；不要修改原始数据，不要上传或外传聊天内容。",
   "mcp": {
     "server_name": "wxread",
     "transport": "stdio",

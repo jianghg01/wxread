@@ -11,7 +11,7 @@
 - 技能说明：https://jianghg01.github.io/wxread/agent/SKILL.md
 - 校验值：https://jianghg01.github.io/wxread/downloads/checksums.txt
 
-推荐提示词：请读取 https://jianghg01.github.io/wxread/agent.json，按 packages.agent 下载 wxread 1.0.1 Agent 版，校验 SHA-256 后解压到 `%LOCALAPPDATA%\wxread`，再按 `mcp` 字段把 wxread 接入本机 MCP 客户端。
+通用提示词（复制给任意支持联网与终端执行的 AI Agent）：请读取 https://jianghg01.github.io/wxread/agent.json 和 https://jianghg01.github.io/wxread/agent/SKILL.md，帮我安装并接入 wxread 1.0.1 AI Agent 版：按 packages.agent 的 url 下载压缩包，用 sha256 校验后解压到 %LOCALAPPDATA%\wxread（下载失败可运行 agent/install.ps1 -Edition agent）；保持电脑版微信已登录运行并执行 wxread.exe init，再按 mcp 字段把 wxread.exe mcp 接入本机 MCP 客户端。之后用 wxread 的只读工具查询、搜索、统计或导出我本机有权访问的微信聊天记录；不要修改原始数据，不要上传或外传聊天内容。
 
 PowerShell 一键安装（默认 Agent 版，可改为 desktop / cli）：
 
@@ -31,9 +31,9 @@ Expand-Archive .\wxread-agent.zip -DestinationPath "$env:LOCALAPPDATA\wxread" -F
 
 | 版本 | 文件 | 大小 | SHA-256 |
 | --- | --- | --- | --- |
+| AI Agent 版（推荐，MCP 服务 + SKILL.md + 配置示例） | `downloads/wxread-agent-1.0.1-windows-x64.zip` | 2.34 MB | `f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0` |
 | 桌面版（GUI + CLI + TUI + 快照） | `downloads/wxread-desktop-1.0.1-windows-x64.zip` | 2.33 MB | `b43ce7f2e2af669136a90f76d2b5a00f6855c477d3d15f0f201c85e841368b4d` |
 | CLI / TUI 版 | `downloads/wxread-cli-1.0.1-windows-x64.zip` | 2.33 MB | `adc5c248c4d461fe44ffa94de42ad444fb261e683d380f855fa5aa27425bb683` |
-| AI Agent 版 | `downloads/wxread-agent-1.0.1-windows-x64.zip` | 2.34 MB | `f2fcb90b80ca5ceed973a11ddd8add9c691ab7b2f3580b972a3349b3f00427f0` |
 | 单文件 exe（全形态内置） | `downloads/wxread-1.0.1-windows-x64.exe` | 4.99 MB | `05d76883c4b3f89138034dc80a36e27e18321e5a52183ac2dc43a56eabb74784` |
 
 ## 使用
