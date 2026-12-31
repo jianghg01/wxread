@@ -11,7 +11,9 @@
 
 全部功能免费：不设付费墙、不卖功能、不接第三方广告 SDK、不收集聊天数据。赞助完全自愿，不影响任何功能，也不提供付费特权。
 
-- 官网赞助入口：<https://jianghg01.github.io/wxread/#/home?to=sponsor>（GitHub Sponsors、爱发电、微信赞赏；真实链接开放后可直接跳转）
+- 爱发电：<https://afdian.com/a/jianghg01>（按月赞助 ￥10/月，或自选金额）
+- 微信赞赏：<https://jianghg01.github.io/wxread/#/home?to=sponsor>（页面内扫码；赞助完全自愿，不影响任何功能）
+- 官网赞助入口：<https://jianghg01.github.io/wxread/#/home?to=sponsor>
 - 软件内：图形界面侧栏有本地静态“赞助 wxread”入口，默认不发起任何网络请求；只有主动点击安全的 https 链接时，才会通过系统浏览器打开外部页面。
 - 配置：软件内置配置为 `sponsor.json`，后端通过 `/api/sponsor` 输出并过滤非 https 链接；官网区块位于 `site/index.html`。
 - 非资金支持：在 GitHub 提交 Issue 反馈问题、建议适配的微信版本，或把 wxread 分享给需要本地备份与检索聊天记录的朋友。
