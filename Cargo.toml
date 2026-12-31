@@ -1,0 +1,46 @@
+[package]
+name = "wxread"
+version = "1.0.0"
+edition = "2021"
+description = "本地微信聊天记录阅读器（Rust）：离线解密、会话/消息/搜索/导出、图形界面 + 命令行 + TUI"
+license = "MIT"
+repository = "https://github.com/jianghg01/wxread"
+
+[dependencies]
+aes = "0.8"
+anyhow = "1"
+base64 = "0.22"
+cbc = "0.1"
+chrono = "0.4"
+clap = { version = "4", features = ["derive"] }
+dirs = "6"
+hmac = "0.12"
+md-5 = "0.10"
+ratatui = "0.29"
+roxmltree = "0.20"
+rusqlite = { version = "0.44", features = ["bundled"] }
+ruzstd = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+unicode-width = "0.2"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Console",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

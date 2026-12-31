@@ -1,0 +1,14 @@
+/target/
+/wxread.exe
+*.pdb
+.DS_Store
+Thumbs.db
+
+# 内部记录与商业方案，不进入公开仓库
+/AGENT_LOG.md
+/PRODUCT_PLAN.md
+/.local/
+/wxread-github-*.zip
+
+# 网站发布二进制由 gh-pages 分支托管
+/site/downloads/

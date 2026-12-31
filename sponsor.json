@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "title": "支持 wxread 持续更新",
+  "summary": "全部功能免费，不设付费墙、不接第三方广告 SDK、不收集聊天数据。",
+  "note": "赞助完全自愿，不影响任何功能。",
+  "website_url": "",
+  "channels": [
+    {
+      "label": "GitHub Sponsors",
+      "url": "",
+      "hint": "每月或一次性赞助"
+    },
+    {
+      "label": "爱发电",
+      "url": "",
+      "hint": "一次性支持"
+    },
+    {
+      "label": "微信赞赏",
+      "url": "",
+      "hint": "扫码赞赏"
+    }
+  ]
+}
