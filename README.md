@@ -137,6 +137,8 @@ wxread init
 ```powershell
 cargo test                          # 22 项通过、1 项需本机数据的冒烟默认忽略：加解密、类型拆分、消息渲染、时间解析、收藏摘要、快照明文历史与本人识别、密钥文件回退、密钥合并、4.1+ XOR 密钥解混淆、附件目录缓存失效、.dat 图片解密、图片密钥派生、HTML 转义、赞助配置过滤
 cargo test tui_smoke -- --ignored   # 离屏 TestBackend 模拟按键的 TUI 冒烟（需要本机数据与密钥）
+cargo fmt -- --check                # 格式检查
+cargo clippy --release --all-targets # 静态检查（0 警告）
 ```
 
 1.0.0 发布前已在 Windows + 微信 4.1.15.13 环境完成离线实测：`init` 密钥扫描、会话/历史/搜索/统计/导出、TUI、无头图形界面 API、浏览器交互、HTML 导出，以及双账号图片与视频读取、切换账号、明文快照无密钥离线打开。详细兼容范围见 [ROADMAP.md](ROADMAP.md)。
