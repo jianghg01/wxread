@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://jianghg01.github.io/wxread/sitemap.xml

@@ -4,14 +4,21 @@
 - GitHub 仓库：`https://github.com/jianghg01/wxread`
 - 站点分支：`gh-pages`（仓库根目录即本站全部静态文件）
 
-`wxread` 的静态产品官网：单文件 `index.html`（内联 CSS/JS，无构建步骤、无外部字体与 CDN 请求），hash 路由切换首页、使用文档、更新日志、隐私说明；同一目录同时作为公开下载站与 AI Agent 下载入口。
+`wxread` 的静态产品官网：单文件 `index.html`（内联 CSS/JS，无构建步骤、无外部字体与 CDN 请求），hash 路由切换首页、使用文档、更新日志、隐私说明；同时生成 `docs/`、`changelog/`、`privacy/` 三个独立入口页供搜索引擎收录。同一目录同时作为公开下载站与 AI Agent 下载入口。
 
 ## 目录
 
 ```
 site/
-├─ index.html                                  官网全部页面与样式、脚本
+├─ index.html                                  官网首页（含全部视图与样式、脚本）
+├─ docs/index.html                             使用文档独立页（canonical /docs/）
+├─ changelog/index.html                        更新日志独立页（canonical /changelog/）
+├─ privacy/index.html                          隐私说明与免责声明独立页（canonical /privacy/）
 ├─ assets/wxread-256.png                       品牌图标 / favicon
+├─ assets/og-wxread.png                        1200×630 社交分享图（OG / Twitter）
+├─ sitemap.xml                                 站点地图（4 个可收录页面）
+├─ googleab1f55ecab3b76ac.html                 Google Search Console HTML 验证文件
+├─ wxread20270101indexnowkey.txt               IndexNow 密钥文件
 ├─ downloads/
 │  ├─ wxread-desktop-1.0.0-windows-x64.zip     桌面版（wxread.exe + README.txt）
 │  ├─ wxread-cli-1.0.0-windows-x64.zip         CLI / TUI 版（wxread.exe + README-CLI.md）
@@ -52,6 +59,15 @@ powershell -ExecutionPolicy Bypass -File .\site\agent\install.ps1 -Edition agent
 - `#/docs`：使用文档（快速开始、命令速查、图形界面、AI Agent 接入、数据与缓存、注意事项）
 - `#/changelog`：更新日志与后续版本计划
 - `#/privacy`：隐私说明与免责声明
+
+## 搜索引擎收录
+
+- `robots.txt` 放行全站并声明 `Sitemap: https://jianghg01.github.io/wxread/sitemap.xml`。
+- `sitemap.xml` 列出首页、`docs/`、`changelog/`、`privacy/` 四个可收录页面；后三个为独立静态入口页，首屏直接呈现对应视图。
+- 页面已配置 canonical、robots、OG / Twitter 卡片、JSON-LD（Organization、WebSite、SoftwareApplication、FAQPage、WebPage、BreadcrumbList），以及 Google Search Console 与 Bing Webmaster 的 HTML 验证标记。
+- IndexNow 密钥为 `wxread20270101indexnowkey`，密钥文件位于站点根目录；部署后将 URL 列表提交到 `https://api.indexnow.org/indexnow`。
+- 百度搜索资源平台需在站长后台添加站点并完成验证后，将验证码补入页面 `<head>` 的 `baidu-site-verification` 标记并提交 sitemap。
+- 修改 `index.html` 的头部/页脚后，需同步重新生成 `docs/`、`changelog/`、`privacy/` 三个入口页，确保 canonical、标题、描述与相对路径一致。
 
 ## 部署到 GitHub Pages
 

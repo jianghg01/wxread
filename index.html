@@ -5,22 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>wxread — 给 AI Agent 用的本地微信记录阅读器</title>
 <meta name="description" content="wxread 是面向 Windows 与微信 4.x 的本地离线微信聊天记录阅读器。首页复制 AI 安装提示词，即可让 AI Agent 自动下载、校验并接入 CLI / MCP 版；不联网、不登录、不发送消息。">
-<meta name="keywords" content="wxread,微信聊天记录,本地离线阅读,聊天记录备份,Windows工具,聊天记录导出,CLI,TUI,MCP,AI Agent">
+<meta name="keywords" content="wxread,微信聊天记录,本地离线阅读,聊天记录备份,Windows工具,聊天记录导出,微信聊天记录查看器,CLI,TUI,MCP,AI Agent">
+<meta name="author" content="wxread">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="google-site-verification" content="v1kG2V9QBixU3_XP9L5RwXDZ7vj5YJOy5-0a7DyefSo">
+<meta name="msvalidate.01" content="AF65FC8A1D231BF337CE30ACFC4365FD">
 <meta name="theme-color" content="#070b14">
+<link rel="canonical" href="https://jianghg01.github.io/wxread/">
+<link rel="sitemap" type="application/xml" href="https://jianghg01.github.io/wxread/sitemap.xml">
+<link rel="alternate" type="text/markdown" href="https://jianghg01.github.io/wxread/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="wxread">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="wxread — 给 AI Agent 用的本地微信记录阅读器">
 <meta property="og:description" content="把微信聊天记录留在自己电脑里。复制 AI 安装提示词，Agent 自动装好 CLI / MCP；不联网、不登录、不发送消息。">
+<meta property="og:url" content="https://jianghg01.github.io/wxread/">
+<meta property="og:image" content="https://jianghg01.github.io/wxread/assets/og-wxread.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="wxread — 给 AI Agent 用的本地微信记录阅读器">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="wxread — 给 AI Agent 用的本地微信记录阅读器">
+<meta name="twitter:description" content="把微信聊天记录留在自己电脑里。复制 AI 安装提示词，Agent 自动装好 CLI / MCP；不联网、不登录、不发送消息。">
+<meta name="twitter:image" content="https://jianghg01.github.io/wxread/assets/og-wxread.png">
 <link rel="icon" type="image/png" href="assets/wxread-256.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "wxread",
-  "version": "1.0.0",
-  "operatingSystem": "Windows 10, Windows 11",
-  "applicationCategory": "UtilitiesApplication",
-  "description": "Windows 本地离线微信聊天记录阅读器：离线解密本机微信 4.x 数据，查看会话、全文搜索、统计与导出。",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://jianghg01.github.io/wxread/#organization",
+      "name": "wxread",
+      "url": "https://jianghg01.github.io/wxread/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jianghg01.github.io/wxread/assets/wxread-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "sameAs": [
+        "https://github.com/jianghg01/wxread"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jianghg01.github.io/wxread/#website",
+      "url": "https://jianghg01.github.io/wxread/",
+      "name": "wxread",
+      "inLanguage": "zh-CN",
+      "description": "wxread 是面向 Windows 与微信 4.x 的本地离线微信聊天记录阅读器。首页复制 AI 安装提示词，即可让 AI Agent 自动下载、校验并接入 CLI / MCP 版；不联网、不登录、不发送消息。",
+      "publisher": {
+        "@id": "https://jianghg01.github.io/wxread/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jianghg01.github.io/wxread/#software",
+      "name": "wxread",
+      "url": "https://jianghg01.github.io/wxread/",
+      "downloadUrl": "https://jianghg01.github.io/wxread/downloads/wxread-1.0.0-windows-x64.exe",
+      "softwareVersion": "1.0.0",
+      "operatingSystem": "Windows 10, Windows 11 (x64)",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "本地微信聊天记录阅读器",
+      "description": "Windows 本地离线微信聊天记录阅读器：离线解密本机微信 4.x 数据，查看会话、全文搜索、统计与导出；支持 CLI、TUI 与只读 MCP。",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "license": "https://github.com/jianghg01/wxread/blob/main/LICENSE",
+      "publisher": {
+        "@id": "https://jianghg01.github.io/wxread/#organization"
+      },
+      "image": "https://jianghg01.github.io/wxread/assets/og-wxread.png",
+      "featureList": [
+        "本地离线读取微信 4.x 聊天记录",
+        "会话浏览与全文搜索",
+        "图片、语音、视频、文件等消息类型呈现",
+        "多格式导出与独立快照",
+        "CLI、TUI 与内置只读 MCP",
+        "AI Agent 提示词自动安装"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jianghg01.github.io/wxread/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "wxread 会把我的聊天记录上传到网上吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。解密、搜索、统计、导出与快照全部在本机完成，程序不发起外部网络请求，也没有云端服务。图形界面只通过本机回环地址 127.0.0.1 提供给本机窗口使用，并带随机会话令牌。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "使用它需要登录微信吗？会不会导致封号？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "wxread 本身不登录微信、不注入、不修改原库，也不调用微信私有接口；首次初始化密钥时需要本机电脑版微信 4.x 已登录并运行。请仅用于读取本人设备上的本人数据；任何第三方工具都存在平台规则风险，使用前请自行评估。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么首次要执行 wxread init？以后每次都要吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "wxread init 负责从本机微信数据与进程中获取候选密钥，并用数据库首页的 HMAC 校验确认；通过后按账号保存到用户目录。之后日常打开不需要再执行，只有微信登录态变化导致密钥轮换时，保持微信运行重新执行一次即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "图片打不开、只显示“[图片]”怎么办？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "图片密钥按账号从当前已登录的微信进程提取。如果 wxread 指向的是未登录的旧账号，其 V2 图片会退回显示 [图片]，文字记录与导出不受影响。另外，微信 4.x 的部分图片解密后是 wxgf 私有封装，需要本机安装 ffmpeg 才能转成 JPG；可通过环境变量 WXREAD_FFMPEG 指定路径。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "wxread 收费吗？有广告吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当前 1.0.0 版本全功能免费，无内购、无第三方广告 SDK、无需注册账号。软件内只有一个本地静态赞助入口，点击后才会在系统浏览器打开外部赞助页面；不收集聊天数据，也不会通过出售或上传用户数据获利。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "CLI 版、AI Agent 版、桌面版有什么区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "四个安装包里的主程序都是同一个 wxread.exe，命令行、TUI、只读 MCP、独立快照与图形界面全部内置。AI 操作优先选 CLI / TUI 版（核心形态）；AI Agent 版额外附 SKILL.md 与 MCP 配置示例，便于 Agent 接入；桌面版是图形界面备用；单文件 exe是不想解压时的备用单文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI Agent 如何自己下载并接入 wxread？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "把首页首屏的通用提示词复制给支持联网与终端执行的 Agent，它会读取 agent.json 清单，按 packages.cli 下载并校验 CLI 版压缩包（同一个 exe 已内置 MCP），解压后执行 wxread init，再按 mcp 字段把 wxread.exe mcp 接入 MCP 客户端。Agent 也可直接运行 agent/install.ps1 -Edition cli 完成安装。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些消息类型？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "已支持文本、图片、语音、视频、表情、位置、名片、链接、文件、引用、小程序、视频号、聊天记录、通话以及系统消息与撤回提示的呈现；未知类型会保留占位，不会导致界面报错。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何清理本机数据或彻底卸载？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "执行 wxread clear-cache 可删除解密后的明文 SQLite 缓存；wxread 生成的配置、密钥、图片密钥、快照与工具都位于 %USERPROFILE%\\.wxread\\，删除整个目录后再删除 wxread.exe 即为彻底卸载。已导出的 HTML / Markdown / TXT / JSON 文件与快照需自行保管或删除。"
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 <style>
@@ -1895,13 +2044,13 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</code></pre>
           <li><a href="#/home?to=download">下载 1.0.0（全部版本）</a></li>
           <li><a href="#/home?to=agent">AI Agent 接入</a></li>
           <li><a href="#/home?to=sponsor">赞助与支持</a></li>
-          <li><a href="#/changelog">更新日志</a></li>
+          <li><a href="changelog/">更新日志</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>文档</h4>
         <ul>
-          <li><a href="#/docs">快速开始</a></li>
+          <li><a href="docs/">使用文档与快速开始</a></li>
           <li><a href="#/home?to=start">三步上手</a></li>
           <li><a href="#/home?to=compat">兼容与边界</a></li>
           <li><a href="#/home?to=faq">常见问题</a></li>
@@ -1916,7 +2065,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</code></pre>
           <li><a href="downloads/checksums.txt" target="_blank" rel="noopener">SHA-256 校验值</a></li>
           <li><a href="https://github.com/jianghg01/wxread" target="_blank" rel="noopener">GitHub 仓库</a></li>
           <li><a href="https://github.com/jianghg01/wxread/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可证</a></li>
-          <li><a href="#/privacy">隐私说明与免责声明</a></li>
+          <li><a href="privacy/">隐私说明与免责声明</a></li>
         </ul>
       </div>
     </div>
@@ -1937,10 +2086,10 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</code></pre>
 
   /* ---------- Router ---------- */
   var titles = {
-    home: 'wxread — 本地离线微信聊天记录阅读器',
-    docs: '使用文档 · wxread',
-    changelog: '更新日志 · wxread',
-    privacy: '隐私说明与免责声明 · wxread'
+    home: 'wxread — 给 AI Agent 用的本地微信记录阅读器',
+    docs: '使用文档 — wxread 本地微信聊天记录阅读器',
+    changelog: '更新日志 — wxread 1.0.0',
+    privacy: '隐私说明与免责声明 — wxread'
   };
   var views = Array.prototype.slice.call(document.querySelectorAll('.view'));
   var header = document.getElementById('siteHeader');
@@ -1950,7 +2099,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</code></pre>
 
   function parseHash() {
     var raw = (location.hash || '').replace(/^#\/?/, '');
-    if (!raw) return { name: 'home', to: '' };
+    if (!raw) return { name: window.__WXREAD_INITIAL_VIEW__ || 'home', to: '' };
     var parts = raw.split('?');
     var name = parts[0] || 'home';
     var to = '';
@@ -1958,7 +2107,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1 -Edition cli</code></pre>
       var params = new URLSearchParams(parts[1]);
       to = params.get('to') || '';
     }
-    if (!titles[name]) { name = 'home'; to = ''; }
+    if (!titles[name]) { name = window.__WXREAD_INITIAL_VIEW__ || 'home'; to = ''; }
     return { name: name, to: to };
   }
 
